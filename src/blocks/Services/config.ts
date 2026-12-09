@@ -5,9 +5,8 @@ import { toneOptions } from '@/fields/tone'
 export const serviceIconOptions = [
   { label: 'Counselling (chat)', value: 'counselling' },
   { label: 'Support (heart)', value: 'support' },
-  { label: 'CBT and mindfulness (brain)', value: 'cbt' },
-  { label: 'Child and adolescent (baby)', value: 'child' },
-  { label: 'Parent (people)', value: 'parent' },
+  { label: 'Adolescent (person)', value: 'adolescent' },
+  { label: 'Growth (plant)', value: 'growth' },
   { label: 'Behaviour (target)', value: 'behaviour' },
 ]
 

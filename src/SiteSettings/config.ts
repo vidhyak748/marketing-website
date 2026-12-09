@@ -7,7 +7,7 @@ export const SiteSettings = {
       name: 'practitionerName',
       type: 'text',
       required: true,
-      defaultValue: 'Aswathy',
+      defaultValue: 'Vidhya',
       admin: { description: 'First name used in the appointment request message.' },
     },
     {
@@ -23,7 +23,7 @@ export const SiteSettings = {
       type: 'text',
       admin: {
         description:
-          'Shown as written and dialled with spaces removed, so include the country code (e.g. "+91 82472 21236"). Used by the Contact section.',
+          'Shown as written and dialled with spaces removed, so include the country code (e.g. "+91 89210 09325"). Used by the Contact section.',
       },
     },
     {

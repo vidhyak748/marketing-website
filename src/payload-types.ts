@@ -135,10 +135,9 @@ export interface AreasOfSupportBlock {
       | 'mood'
       | 'relationship'
       | 'confidence'
-      | 'anger'
       | 'behaviour'
-      | 'child'
-      | 'learning'
+      | 'adolescent'
+      | 'transition'
       | 'growth'
     tone: Tone
     id?: string | null
@@ -161,7 +160,7 @@ export interface ServicesBlock {
   items: {
     title: string
     description: string
-    icon: 'counselling' | 'support' | 'cbt' | 'child' | 'parent' | 'behaviour'
+    icon: 'counselling' | 'support' | 'adolescent' | 'growth' | 'behaviour'
     tone: Tone
     featured?: boolean | null
     featuredLabel?: string | null
@@ -354,7 +353,7 @@ export interface SiteSettings {
   practitionerName: string
   /** International format, digits only (no "+"), e.g. "919800000000". Empty = WhatsApp booking disabled. */
   whatsappNumber?: string | null
-  /** Shown and dialled as written, e.g. "+91 82472 21236". */
+  /** Shown and dialled as written, e.g. "+91 89210 09325". */
   phone?: string | null
   email?: string | null
   updatedAt?: string | null

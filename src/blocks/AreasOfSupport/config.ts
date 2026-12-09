@@ -8,10 +8,9 @@ export const areaIconOptions = [
   { label: 'Mood (sun and cloud)', value: 'mood' },
   { label: 'Relationships (people)', value: 'relationship' },
   { label: 'Confidence (star)', value: 'confidence' },
-  { label: 'Anger (flame)', value: 'anger' },
   { label: 'Behaviour (puzzle)', value: 'behaviour' },
-  { label: 'Child (baby)', value: 'child' },
-  { label: 'Learning (book)', value: 'learning' },
+  { label: 'Adolescent (person)', value: 'adolescent' },
+  { label: 'Life transition (route)', value: 'transition' },
   { label: 'Growth (plant)', value: 'growth' },
 ]
 

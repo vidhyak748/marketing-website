@@ -2,15 +2,14 @@ import type { AreasOfSupportBlock, Page } from '@/payload-types'
 
 /** Declared once: feeds both the Areas of support cells and the appointment form's "Main concern" options. */
 const areasOfSupportItems: AreasOfSupportBlock['items'] = [
-  { id: 'anxiety', title: 'Anxiety and Stress Management', icon: 'anxiety', tone: 'blush' },
-  { id: 'mood', title: 'Emotional and Mood-related Concerns', icon: 'mood', tone: 'sand' },
-  { id: 'relationships', title: 'Relationship and Interpersonal Difficulties', icon: 'relationship', tone: 'coral' },
-  { id: 'self-esteem', title: 'Self-Esteem and Confidence', icon: 'confidence', tone: 'sand' },
-  { id: 'anger', title: 'Anger and Emotional Regulation', icon: 'anger', tone: 'coral' },
+  { id: 'stress-anxiety', title: 'Stress & Anxiety Management', icon: 'anxiety', tone: 'blush' },
+  { id: 'regulation', title: 'Emotional Regulation & Coping Skills', icon: 'mood', tone: 'sand' },
+  { id: 'growth', title: 'Personal Growth', icon: 'growth', tone: 'coral' },
   { id: 'behaviour', title: 'Behavioural Concerns', icon: 'behaviour', tone: 'blush' },
-  { id: 'child', title: 'Child and Adolescent Development', icon: 'child', tone: 'apricot' },
-  { id: 'learning', title: 'Academic and Learning-related Difficulties', icon: 'learning', tone: 'blush' },
-  { id: 'growth', title: 'Personal Growth and Adjustment', icon: 'growth', tone: 'sand' },
+  { id: 'adolescent', title: 'Adolescent Concerns', icon: 'adolescent', tone: 'apricot' },
+  { id: 'transitions', title: 'Life Transitions & Adjustment Difficulties', icon: 'transition', tone: 'sand' },
+  { id: 'self-esteem', title: 'Low Self-Esteem & Self-Confidence', icon: 'confidence', tone: 'coral' },
+  { id: 'relationships', title: 'Relationship & Interpersonal Concerns', icon: 'relationship', tone: 'blush' },
 ]
 
 export const home: Page = {
@@ -22,19 +21,19 @@ export const home: Page = {
   updatedAt: '2026-12-09T00:00:00.000Z',
   publishedAt: '2026-12-09T00:00:00.000Z',
   meta: {
-    title: 'Aswathy Venu · Consultant Psychologist',
+    title: 'Vidhya K · Consultant Psychologist & Therapist',
     description:
-      'Compassionate, personalised psychological support for individuals, children and families, in Malayalam or English.',
+      'Compassionate, personalised psychological support for individuals and adolescents, in Malayalam or English. Sessions available seven days a week.',
   },
   hero: {
     type: 'bento',
-    badge: 'Aswathy Venu · MSc Clinical Psychology · Consultant Psychologist',
+    badge: 'Vidhya K · MSc Applied Psychology · Consultant Psychologist & Therapist',
     heading: {
       before: 'A space to be',
       emphasis: 'heard, understood',
       after: '& supported',
       description:
-        'Compassionate, personalised psychological support for individuals, children and families — in Malayalam or English, seven days a week.',
+        'Compassionate, personalised psychological support for individuals and adolescents — in Malayalam or English, seven days a week.',
     },
     links: [
       {
@@ -55,7 +54,7 @@ export const home: Page = {
           { id: 'wellbeing', tag: 'wellbeing' },
         ],
         eyebrow: 'Our approach',
-        title: 'Being present: gentle, evidence-based care',
+        title: 'You are the expert on your own life',
       },
       {
         id: 'languages',
@@ -72,18 +71,18 @@ export const home: Page = {
         tone: 'apricot',
       },
       {
-        id: 'cbt',
+        id: 'one-to-one',
         blockType: 'featureChip',
         icon: 'flower',
-        title: 'CBT & Mindfulness',
-        text: 'Core therapeutic approach',
+        title: 'One-to-one sessions',
+        text: 'Each session is one hour',
       },
       {
         id: 'ages',
         blockType: 'featureChip',
         icon: 'heart',
-        title: 'Children to adults',
-        text: 'Individual, child & parent support',
+        title: 'Adolescents & adults',
+        text: 'Support for teens and grown-ups',
       },
       {
         id: 'quote',
@@ -107,11 +106,11 @@ export const home: Page = {
       paragraphs: [
         {
           id: 'intro',
-          text: 'I am a Consultant Psychologist with an MSc in Clinical Psychology and experience supporting people through emotional, behavioural, developmental and psychological challenges.',
+          text: 'I am Vidhya, a consultant psychologist with experience in supporting individuals through emotional challenges, stress, anxiety, personal growth and behavioural concerns.',
         },
         {
           id: 'approach',
-          text: 'I believe everyone deserves a safe, non-judgmental place to express themselves, understand their emotions and work towards personal growth. My approach starts with understanding you as an individual and offering support shaped around your needs.',
+          text: "I believe you are the expert on your own life. Therapy with me is not about fixing you — it's about sitting with what feels stuck, hidden or hard to hold, and finding space to listen.",
         },
       ],
       values: [
@@ -130,8 +129,8 @@ export const home: Page = {
         updatedAt: '2026-12-09T00:00:00.000Z',
       },
       highlight: {
-        title: 'Aswathy Venu',
-        text: 'MSc Clinical Psychology · Consultant Psychologist',
+        title: 'Vidhya K',
+        text: 'MSc Applied Psychology · Consultant Psychologist & Therapist',
       },
     },
     {
@@ -171,49 +170,34 @@ export const home: Page = {
       },
       items: [
         {
-          id: 'counselling',
-          title: 'Individual Counselling',
-          description: 'One-to-one sessions in a private, unhurried space to explore what you are feeling and why.',
+          id: 'individual',
+          title: 'Individual Therapy',
+          description: 'One-to-one, one-hour sessions in a private, unhurried space to explore what you are feeling and why.',
           icon: 'counselling',
-          tone: 'blush',
+          tone: 'coral',
+          featured: true,
+          featuredLabel: 'One-to-one',
         },
         {
-          id: 'support',
-          title: 'Psychological Support',
-          description: 'Steady, compassionate support through stressful, uncertain or emotionally heavy periods.',
+          id: 'adolescent',
+          title: 'Adolescent Support',
+          description: 'A listening space for teens navigating emotional, behavioural and adjustment concerns.',
+          icon: 'adolescent',
+          tone: 'apricot',
+        },
+        {
+          id: 'coping',
+          title: 'Stress & Emotional Coping',
+          description: 'Building emotional regulation and practical coping skills for stress and anxiety.',
           icon: 'support',
           tone: 'sand',
         },
         {
-          id: 'cbt',
-          title: 'CBT & Mindfulness Based Techniques',
-          description:
-            'Practical, evidence-based tools to understand thought patterns, calm the mind and build lasting coping skills.',
-          icon: 'cbt',
-          tone: 'coral',
-          featured: true,
-          featuredLabel: 'Core approach',
-        },
-        {
-          id: 'child',
-          title: 'Child and Adolescent Guidance',
-          description: 'Age-appropriate support for emotional, developmental and school-related concerns.',
-          icon: 'child',
-          tone: 'apricot',
-        },
-        {
-          id: 'parent',
-          title: 'Parent Counselling',
-          description: "Guidance for parents to understand their child's needs and respond with confidence and care.",
-          icon: 'parent',
+          id: 'growth',
+          title: 'Personal Growth & Life Transitions',
+          description: 'Support with self-esteem, confidence and the changes that ask you to adjust.',
+          icon: 'growth',
           tone: 'blush',
-        },
-        {
-          id: 'behaviour',
-          title: 'Behavioural Intervention',
-          description: 'Structured strategies to understand behaviour and encourage positive, lasting change.',
-          icon: 'behaviour',
-          tone: 'sand',
         },
       ],
     },
@@ -233,12 +217,12 @@ export const home: Page = {
         {
           id: 'choose-time',
           title: 'Choose a time',
-          description: 'Pick a one-hour slot that suits you, on weekday evenings or across the weekend.',
+          description: 'Pick a one-hour slot that suits you — 11 AM to 7 PM on weekdays, or until 10 PM at weekends.',
         },
         {
           id: 'begin',
           title: 'Begin your session',
-          description: 'Meet in a calm, confidential space in Malayalam or English and set the pace together.',
+          description: 'Begin in a calm, confidential setting, in Malayalam or English, and set the pace together.',
         },
       ],
     },
@@ -258,8 +242,8 @@ export const home: Page = {
           id: 'weekdays',
           label: 'Weekdays',
           days: ['mon', 'tue', 'wed', 'thu', 'fri'],
-          startHour: 19,
-          endHour: 22,
+          startHour: 11,
+          endHour: 19,
           slotMinutes: 60,
           tone: 'blush',
         },
@@ -267,8 +251,8 @@ export const home: Page = {
           id: 'weekends',
           label: 'Weekends',
           days: ['sat', 'sun'],
-          startHour: 9,
-          endHour: 17,
+          startHour: 11,
+          endHour: 22,
           slotMinutes: 60,
           tone: 'sand',
         },
@@ -281,13 +265,13 @@ export const home: Page = {
       heading: {
         before: 'Request an',
         emphasis: 'appointment',
-        description: 'Your request goes to Aswathy on WhatsApp. A session is confirmed once she replies.',
+        description: 'Your request goes to Vidhya on WhatsApp. A session is confirmed once she replies.',
       },
       labels: {
         dayLegend: 'Choose a day',
         timeLegend: 'Choose a time',
         timeHint: 'Pick a day first to see the available hours.',
-        aboutLegend: 'Tell Aswathy a little about you',
+        aboutLegend: 'Tell Vidhya a little about you',
         nameLabel: 'Your name',
         namePlaceholder: 'Enter your name',
         sessionForLabel: 'Session is for',
@@ -313,8 +297,8 @@ export const home: Page = {
       // Invented option lists (the design only shows the defaults "Myself", "Not sure yet", "English").
       sessionForOptions: [
         { id: 'myself', label: 'Myself', value: 'myself' },
-        { id: 'child', label: 'My child', value: 'child' },
-        { id: 'family', label: 'My partner / family member', value: 'family' },
+        { id: 'teenager', label: 'My teenager', value: 'teenager' },
+        { id: 'someone-else', label: 'Someone else', value: 'someone-else' },
       ],
       concernOptions: ['Not sure yet', ...areasOfSupportItems.map((item) => item.title)],
       languageOptions: ['English', 'Malayalam'],

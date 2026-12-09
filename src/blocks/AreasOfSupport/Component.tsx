@@ -1,14 +1,13 @@
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
-  BabyIcon,
-  BookOpen01Icon,
   BrainIcon,
-  Fire02Icon,
   Plant01Icon,
   PuzzleIcon,
+  Route01Icon,
   StarIcon,
   SunCloud01Icon,
   UserGroupIcon,
+  UserIcon,
 } from '@hugeicons/core-free-icons'
 
 import { CMSLink } from '@/components/cms-link'
@@ -27,10 +26,9 @@ const areaIcons: Record<AreaIcon, typeof BrainIcon> = {
   mood: SunCloud01Icon,
   relationship: UserGroupIcon,
   confidence: StarIcon,
-  anger: Fire02Icon,
   behaviour: PuzzleIcon,
-  child: BabyIcon,
-  learning: BookOpen01Icon,
+  adolescent: UserIcon,
+  transition: Route01Icon,
   growth: Plant01Icon,
 }
 
@@ -103,13 +101,13 @@ export function AreasOfSupport({ anchor, heading, items, cta }: Props) {
           </ul>
 
           {hasCta && cta?.link ? (
-            <div className={cn('flex flex-col justify-between gap-4 bg-primary text-primary-foreground md:min-h-40 md:gap-6 lg:min-h-44', cellPadding)}>
+            <div className={cn('flex flex-col justify-between gap-4 bg-primary text-primary-foreground md:col-span-2 md:min-h-40 md:gap-6 lg:min-h-44', cellPadding)}>
               {cta.text ? <p className="text-lg leading-snug font-medium text-balance">{cta.text}</p> : null}
               <CMSLink link={cta.link} variant="secondary" size="lg" className="self-start" />
             </div>
           ) : (
             // Keeps the ruled grid a clean rectangle when no CTA is set (empty slot would otherwise show the border colour).
-            <div aria-hidden="true" className="hidden bg-background md:block" />
+            <div aria-hidden="true" className="hidden bg-background md:col-span-2 md:block" />
           )}
         </div>
       </Container>

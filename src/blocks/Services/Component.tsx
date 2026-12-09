@@ -1,13 +1,6 @@
 import Image from 'next/image'
 import { HugeiconsIcon } from '@hugeicons/react'
-import {
-  BabyIcon,
-  BrainIcon,
-  Chat01Icon,
-  FavouriteIcon,
-  Target01Icon,
-  UserMultiple02Icon,
-} from '@hugeicons/core-free-icons'
+import { Chat01Icon, FavouriteIcon, Plant01Icon, Target01Icon, UserIcon } from '@hugeicons/core-free-icons'
 
 import { Container } from '@/components/container'
 import { SectionHeading } from '@/components/section-heading'
@@ -19,12 +12,11 @@ type Props = Omit<ServicesBlock, 'blockType' | 'id' | 'blockName'>
 type ServiceIcon = ServicesBlock['items'][number]['icon']
 
 /** `icon` select value -> hugeicons export. */
-const serviceIcons: Record<ServiceIcon, typeof BrainIcon> = {
+const serviceIcons: Record<ServiceIcon, typeof Chat01Icon> = {
   counselling: Chat01Icon,
   support: FavouriteIcon,
-  cbt: BrainIcon,
-  child: BabyIcon,
-  parent: UserMultiple02Icon,
+  adolescent: UserIcon,
+  growth: Plant01Icon,
   behaviour: Target01Icon,
 }
 
@@ -79,7 +71,7 @@ export function Services({ anchor, heading, backgroundImage, items }: Props) {
             />
           ) : null}
 
-          <ul role="list" className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <ul role="list" className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {items.map((item, i) => {
               const featured = Boolean(item.featured)
               return (
