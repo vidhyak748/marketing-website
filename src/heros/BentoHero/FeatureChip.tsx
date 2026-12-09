@@ -1,5 +1,5 @@
 import { HugeiconsIcon } from '@hugeicons/react'
-import { FlowerIcon, HeartIcon } from '@hugeicons/core-free-icons'
+import { Calendar03Icon, FlowerIcon, HeartIcon, TranslateIcon } from '@hugeicons/core-free-icons'
 
 import { Card, CardContent, CardDescription, CardTitle } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
@@ -7,7 +7,7 @@ import type { FeatureChipBlock } from '@/payload-types'
 
 type Props = Omit<FeatureChipBlock, 'blockType' | 'id' | 'blockName'> & { className?: string }
 
-const icons = { flower: FlowerIcon, heart: HeartIcon }
+const icons = { flower: FlowerIcon, heart: HeartIcon, language: TranslateIcon, calendar: Calendar03Icon }
 
 export function FeatureChip({ icon, title, text, className }: Props) {
   return (

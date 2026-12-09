@@ -41,6 +41,8 @@ export const FeatureChip = {
       options: [
         { label: 'Flower', value: 'flower' },
         { label: 'Heart', value: 'heart' },
+        { label: 'Languages', value: 'language' },
+        { label: 'Calendar', value: 'calendar' },
       ],
     },
     { name: 'title', type: 'text', required: true },

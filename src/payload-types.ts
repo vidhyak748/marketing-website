@@ -66,7 +66,7 @@ export interface StatTileBlock {
 }
 
 export interface FeatureChipBlock {
-  icon: 'flower' | 'heart'
+  icon: 'flower' | 'heart' | 'language' | 'calendar'
   title: string
   text: string
   id?: string | null
@@ -285,6 +285,8 @@ export type LayoutBlock =
   | AppointmentRequestBlock
   | ContactBlock
 
+export type HeroOrnamentPlacement = 'left' | 'topRight' | 'bottomRight'
+
 export interface Page {
   id: string
   title: string
@@ -296,6 +298,13 @@ export interface Page {
     links?:
       | {
           link: LinkField
+          id?: string | null
+        }[]
+      | null
+    ornaments?:
+      | {
+          image: Media
+          placement: HeroOrnamentPlacement
           id?: string | null
         }[]
       | null

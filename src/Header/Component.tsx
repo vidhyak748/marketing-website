@@ -1,6 +1,4 @@
 import Link from "next/link"
-import { HugeiconsIcon } from "@hugeicons/react"
-import { Leaf01Icon } from "@hugeicons/core-free-icons"
 
 import { ArrowPillLink } from "@/components/arrow-pill-link"
 import { Container } from "@/components/container"
@@ -31,10 +29,9 @@ export async function Header() {
       <Container className="flex h-16 items-center justify-between gap-2 md:grid lg:gap-4 md:grid-cols-[1fr_auto_1fr]">
         <Link
           href="/"
-          className="flex items-center gap-2 justify-self-start rounded-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="flex items-center justify-self-start rounded-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
-          <HugeiconsIcon icon={Leaf01Icon} size={22} strokeWidth={1.75} className="text-terracotta" aria-hidden="true" />
-          <span className="font-serif text-2xl leading-none whitespace-nowrap md:text-xl lg:text-2xl">{header.brand}</span>
+          <span className="font-heading text-xl leading-none font-bold tracking-tight whitespace-nowrap md:text-lg lg:text-xl">{header.brand}</span>
         </Link>
 
         <NavigationMenu aria-label="Main" className="hidden justify-self-center md:flex">

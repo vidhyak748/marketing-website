@@ -3,7 +3,7 @@
 import Link from "next/link"
 import * as React from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { ArrowRight01Icon, Leaf01Icon, Menu01Icon } from "@hugeicons/core-free-icons"
+import { ArrowRight01Icon, Menu01Icon } from "@hugeicons/core-free-icons"
 
 import { ArrowPillLink } from "@/components/arrow-pill-link"
 import { Button } from "@/components/ui/button"
@@ -40,8 +40,7 @@ function MobileNav({ brand, items, cta }: MobileNavProps) {
       </SheetTrigger>
       <SheetContent side="right">
         <SheetHeader className="pr-14">
-          <SheetTitle className="flex items-center gap-2 font-serif text-xl font-normal">
-            <HugeiconsIcon icon={Leaf01Icon} size={20} strokeWidth={1.75} className="text-terracotta" aria-hidden="true" />
+          <SheetTitle className="font-heading text-lg font-bold tracking-tight">
             {brand}
           </SheetTitle>
           <SheetDescription className="sr-only">Site navigation</SheetDescription>
