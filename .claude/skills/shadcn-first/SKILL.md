@@ -16,7 +16,7 @@ This project uses shadcn/ui for every component. The reason: shadcn components c
 - `components.json`: style **`base-maia`**, base **`base`** → components are built on **Base UI (`@base-ui/react`), not Radix**. Docs and snippets written for Radix are wrong here (see "Base UI rules").
 - Icons: **hugeicons** (`@hugeicons/react` + `@hugeicons/core-free-icons`) — not lucide.
 - Tailwind v4; CSS file `src/app/globals.css`; `cssVariables: true`. Aliases: `@/components`, `@/components/ui`, `@/lib/utils`, `@/lib`, `@/hooks`.
-- `cn` comes from the `cn` package via `@/lib/utils` (`import { cn } from "@/lib/utils"`). Don't add `clsx`/`tailwind-merge`.
+- `cn` is the `cn` package (compiled class merging). Installed registry files import it as `from "cn"`; your own code imports `from "@/lib/utils"`, which re-exports it — both work, use the alias in new code. Don't add `clsx`/`tailwind-merge`.
 - Installed so far: only `button` — run `ls src/components/ui` for the current list; never assume something is installed.
 - Only the default `@shadcn` registry is configured (`registries: {}`).
 
@@ -63,6 +63,8 @@ pnpm exec shadcn info                            # project config, as above
 - **Links that look like buttons: do not use `<Button render={<a />}>`** — Base UI's `Button` forces `role="button"`, which breaks the link's semantics. Use the exported `buttonVariants` on a plain `<a>` (or Next's `<Link>`): `<a href="…" className={buttonVariants({ variant: "outline" })}>Get in touch</a>`. This is the pattern from the shadcn Button docs; actions that aren't navigation (submit, copy, toggle) use `<Button>`.
 - Never import from `@radix-ui/*`. Primitives come from `@base-ui/react/<name>`, wrapped by the installed `components/ui/<name>.tsx`.
 - Icons: `import { HugeiconsIcon } from "@hugeicons/react"` and `import { ArrowDown01Icon } from "@hugeicons/core-free-icons"`, used as `<HugeiconsIcon icon={ArrowDown01Icon} strokeWidth={2} />`. Docs snippets show lucide (`<ArrowUpIcon />`) — translate them; search icon names in `@hugeicons/core-free-icons`.
+- **Selected/pressed state comes from `aria-pressed` / `data-pressed`, not `data-[state=on]`.** Some registry files still contain Radix-style selectors (the installed `toggle-group` has `data-[state=on]:bg-muted`, which never matches under Base UI); the working selector is `aria-pressed:` (the `toggle` variants already use it). Read installed files once after `add`, and when the design needs a different selected look, override with `aria-pressed:` utilities in `className` (e.g. `aria-pressed:bg-primary aria-pressed:text-primary-foreground`) — use tokens, since `--primary` is dark brown in light mode but light peach in dark mode.
+- **Base UI values are arrays.** `ToggleGroup` is single-select by default (`multiple` is false) but `value` / `onValueChange` use arrays: `value={[day]}`, `onValueChange={(v) => …v[0]}`. Clicking the active chip emits an empty array; whether "nothing selected" is allowed is a product choice (the appointment form starts with nothing selected and disables Send until a day and time are chosen) — don't silently block deselection.
 - Tailwind v4 buttons use `cursor: default`; if the design needs pointer cursors, add the base-layer rule from the Button docs to `globals.css` once, don't override per component.
 - Keep the project's existing look when composing: border radius, spacing and variants come from the installed component (`rounded-4xl` pills on Button, etc.). Change appearance through `variant`/`size`/`className`, not by forking the file.
 
