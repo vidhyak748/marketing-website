@@ -65,8 +65,8 @@ export function Services({ anchor, heading, backgroundImage, items }: Props) {
           />
         </div>
 
-        {/* The art is positioned against this wrapper, placed off-centre to the right. On lg+ it is sized from the grid's height (not width) so it never runs past the section's bottom edge; the mask fades every edge so nothing is ever cut with a hard line. */}
-        <div className="relative">
+        {/* The art is positioned against this wrapper, placed off-centre to the right. On lg+ the wrapper is static, so the art is positioned against the section: large, top-right beside the heading, overlapping the right-hand cards; the mask fades every edge so nothing is ever cut with a hard line. */}
+        <div className="relative lg:static">
           {art?.url ? (
             <Image
               src={art.url}
@@ -75,7 +75,7 @@ export function Services({ anchor, heading, backgroundImage, items }: Props) {
               width={art.width ?? 1344}
               height={art.height ?? 768}
               sizes="(min-width: 1024px) 90vw, (min-width: 768px) 130vw, 220vw"
-              className="pointer-events-none absolute top-1/2 left-[70%] -z-10 h-[80%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 mix-blend-multiply select-none [mask-image:radial-gradient(ellipse_closest-side,black_80%,transparent),linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)] [mask-composite:intersect] md:h-auto md:w-[120%] lg:left-[78%] lg:h-[115%] lg:w-auto dark:hidden"
+              className="pointer-events-none absolute top-1/2 left-[70%] -z-10 h-[80%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 mix-blend-multiply select-none [mask-image:radial-gradient(ellipse_closest-side,black_80%,transparent),linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)] [mask-composite:intersect] md:h-auto md:w-[120%] lg:top-0 lg:left-[76%] lg:h-[92%] 2xl:left-[78%] lg:w-auto lg:translate-y-0 dark:hidden"
             />
           ) : null}
 
@@ -90,8 +90,8 @@ export function Services({ anchor, heading, backgroundImage, items }: Props) {
                       'w-full justify-start gap-4 rounded-3xl border border-background/70 px-6 ring-0 backdrop-blur-xl backdrop-saturate-150 [--card-spacing:--spacing(6)] md:px-7 md:[--card-spacing:--spacing(7)]',
                       'transition-colors duration-300 ease-out motion-reduce:transition-none',
                       featured
-                        ? // Featured: dark espresso glass, a different surface, not just a different border.
-                          'border-primary-foreground/10 bg-primary/85 text-primary-foreground hover:bg-primary/90 contrast-more:bg-primary'
+                        ? // Featured: warm petal->coral->apricot glass, a different surface in the site palette.
+                          'bg-linear-to-br from-petal/75 via-coral/90 to-apricot hover:from-petal/85 contrast-more:bg-coral contrast-more:bg-none'
                         : cn(glassClasses[item.tone], 'contrast-more:border-border contrast-more:bg-background'),
                     )}
                   >
@@ -101,13 +101,13 @@ export function Services({ anchor, heading, backgroundImage, items }: Props) {
                         aria-hidden="true"
                         className={cn(
                           'grid size-11 shrink-0 place-items-center rounded-full',
-                          featured ? 'bg-primary-foreground/12 text-primary-foreground' : 'bg-background/70 text-terracotta',
+                          'bg-background/70 text-terracotta',
                         )}
                       >
                         <HugeiconsIcon icon={serviceIcons[item.icon]} size={22} strokeWidth={1.5} />
                       </span>
                       {featured && item.featuredLabel ? (
-                        <p className="self-center text-xs font-medium tracking-wide text-petal uppercase">
+                        <p className="self-center text-xs font-semibold tracking-wide text-foreground uppercase">
                           {item.featuredLabel}
                         </p>
                       ) : null}
@@ -118,7 +118,7 @@ export function Services({ anchor, heading, backgroundImage, items }: Props) {
                       <p
                         className={cn(
                           'text-sm leading-relaxed md:text-[0.95rem]',
-                          featured ? 'text-primary-foreground/80' : 'text-muted-foreground',
+                          featured ? 'text-foreground/80' : 'text-muted-foreground',
                         )}
                       >
                         {item.description}
