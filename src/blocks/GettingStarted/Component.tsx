@@ -10,7 +10,7 @@ export function GettingStarted({ anchor, heading, steps }: Props) {
     <section id={anchor || undefined} className="bg-cream pt-0 pb-16 md:pb-20 lg:pb-24">
       <Container>
         {/* One frosted panel; tinted glass with the same hairline edge as the service cards. */}
-        <Card className="gap-8 rounded-3xl border border-border/50 bg-coral/30 px-6 shadow-lg shadow-foreground/5 ring-1 ring-background/60 backdrop-blur-xl backdrop-saturate-150 [--card-spacing:--spacing(8)] md:gap-10 md:px-10 md:[--card-spacing:--spacing(10)] lg:px-14">
+        <Card className="gap-8 rounded-3xl border border-background/70 bg-coral/35 px-6 ring-0 backdrop-blur-xl contrast-more:bg-blush backdrop-saturate-150 [--card-spacing:--spacing(8)] md:gap-10 md:px-10 md:[--card-spacing:--spacing(10)] lg:px-14">
           <div className="flex flex-col gap-2">
             {heading.eyebrow ? <p className="font-serif text-lg text-terracotta italic">{heading.eyebrow}</p> : null}
             <SectionHeading

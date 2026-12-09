@@ -5,7 +5,6 @@ import {
   BrainIcon,
   Chat01Icon,
   FavouriteIcon,
-  SparklesIcon,
   Target01Icon,
   UserMultiple02Icon,
 } from '@hugeicons/core-free-icons'
@@ -29,12 +28,17 @@ const serviceIcons: Record<ServiceIcon, typeof BrainIcon> = {
   behaviour: Target01Icon,
 }
 
-/** Tone -> translucent icon-chip fill. Full literal class names so Tailwind can see them. */
-const chipClasses: Record<Tone, string> = {
-  blush: 'bg-blush/70',
-  sand: 'bg-sand/70',
-  coral: 'bg-coral/70',
-  apricot: 'bg-apricot/70',
+/**
+ * Toned frosted glass (no shadows): each card is tinted with its tone so it reads
+ * against the cream and the art without a drop shadow. Stronger on mobile, where
+ * the darker centre of the art sits behind the text. Full literal class names so
+ * Tailwind sees them.
+ */
+const glassClasses: Record<Tone, string> = {
+  blush: 'bg-blush/75 hover:bg-blush/85 md:bg-blush/55 md:hover:bg-blush/70',
+  sand: 'bg-sand/75 hover:bg-sand/85 md:bg-sand/55 md:hover:bg-sand/70',
+  coral: 'bg-coral/60 hover:bg-coral/70 md:bg-coral/45 md:hover:bg-coral/60',
+  apricot: 'bg-apricot/70 hover:bg-apricot/80 md:bg-apricot/50 md:hover:bg-apricot/65',
 }
 
 /** `upload` fields are an id until populated; only render when the doc is present. */
@@ -61,7 +65,7 @@ export function Services({ anchor, heading, backgroundImage, items }: Props) {
           />
         </div>
 
-        {/* The art is positioned against this wrapper, so it stays centred on the cards at every width. */}
+        {/* The art is positioned against this wrapper, placed off-centre to the right (cropped by the section's overflow-hidden). */}
         <div className="relative">
           {art?.url ? (
             <Image
@@ -71,7 +75,7 @@ export function Services({ anchor, heading, backgroundImage, items }: Props) {
               width={art.width ?? 1344}
               height={art.height ?? 768}
               sizes="(min-width: 1024px) 90vw, (min-width: 768px) 130vw, 220vw"
-              className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[80%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 mix-blend-multiply select-none [mask-image:radial-gradient(ellipse_closest-side,black_82%,transparent)] md:h-auto md:w-[130%] lg:w-[110%] dark:hidden"
+              className="pointer-events-none absolute top-1/2 left-[70%] -z-10 h-[80%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 mix-blend-multiply select-none [mask-image:radial-gradient(ellipse_closest-side,black_82%,transparent)] md:h-auto md:w-[120%] lg:left-[78%] lg:w-[95%] dark:hidden"
             />
           ) : null}
 
@@ -82,12 +86,13 @@ export function Services({ anchor, heading, backgroundImage, items }: Props) {
                 <li key={item.id ?? i} className="flex">
                   <Card
                     className={cn(
-                      // Glass: translucent fill + blur/saturate of whatever is behind + light hairline edge.
-                      'w-full justify-start gap-4 rounded-3xl border border-border/50 bg-background/65 px-6 md:bg-background/45 shadow-lg shadow-foreground/5 ring-1 ring-background/60 backdrop-blur-xl backdrop-saturate-150 [--card-spacing:--spacing(6)] md:px-7 md:[--card-spacing:--spacing(7)]',
-                      'transition-[background-color,transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none motion-reduce:hover:translate-y-0',
+                      // Glass: toned translucent fill + blur/saturate of what is behind + a 1px light edge. No shadow.
+                      'w-full justify-start gap-4 rounded-3xl border border-background/70 px-6 ring-0 backdrop-blur-xl backdrop-saturate-150 [--card-spacing:--spacing(6)] md:px-7 md:[--card-spacing:--spacing(7)]',
+                      'transition-colors duration-300 ease-out motion-reduce:transition-none',
                       featured
-                        ? 'border-terracotta/15 bg-linear-to-br from-coral/40 to-blush/30 ring-terracotta/25 hover:shadow-xl'
-                        : 'hover:bg-background/60',
+                        ? // Featured: dark espresso glass, a different surface, not just a different border.
+                          'border-primary-foreground/10 bg-primary/85 text-primary-foreground hover:bg-primary/90 contrast-more:bg-primary'
+                        : cn(glassClasses[item.tone], 'contrast-more:border-border contrast-more:bg-background'),
                     )}
                   >
                     {/* Top row: icon chip left, optional featured label right (uses space the chip row already occupies). */}
@@ -95,15 +100,14 @@ export function Services({ anchor, heading, backgroundImage, items }: Props) {
                       <span
                         aria-hidden="true"
                         className={cn(
-                          'grid size-11 shrink-0 place-items-center rounded-full text-foreground',
-                          chipClasses[item.tone],
+                          'grid size-11 shrink-0 place-items-center rounded-full',
+                          featured ? 'bg-primary-foreground/12 text-primary-foreground' : 'bg-background/70 text-terracotta',
                         )}
                       >
                         <HugeiconsIcon icon={serviceIcons[item.icon]} size={22} strokeWidth={1.5} />
                       </span>
                       {featured && item.featuredLabel ? (
-                        <p className="flex items-center gap-1.5 self-center text-xs font-medium tracking-wide text-terracotta uppercase">
-                          <HugeiconsIcon icon={SparklesIcon} size={14} strokeWidth={1.75} aria-hidden="true" />
+                        <p className="self-center text-xs font-medium tracking-wide text-petal uppercase">
                           {item.featuredLabel}
                         </p>
                       ) : null}
@@ -111,7 +115,14 @@ export function Services({ anchor, heading, backgroundImage, items }: Props) {
 
                     <div className="flex flex-col gap-2">
                       <h3 className="text-lg leading-snug font-medium text-balance">{item.title}</h3>
-                      <p className="text-sm leading-relaxed text-muted-foreground md:text-[0.95rem]">{item.description}</p>
+                      <p
+                        className={cn(
+                          'text-sm leading-relaxed md:text-[0.95rem]',
+                          featured ? 'text-primary-foreground/80' : 'text-muted-foreground',
+                        )}
+                      >
+                        {item.description}
+                      </p>
                     </div>
                   </Card>
                 </li>
