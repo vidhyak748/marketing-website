@@ -15,13 +15,13 @@ Contents: shared fields · globals · hero · areasOfSupport · services · gett
 - **`header`** / **`footer`**: `navItems` array of `link` (template shape).
 
 ## Hero — a `hero` group field on `pages`, not a block
-`type` select (`none | bento | lowImpact`), `badge` (text: practitioner · credentials line), `heading` (sectionHeading), `links` (linkGroup, max 2: primary "Book an appointment", outline "Get in touch"), `tiles` (blocks field with small blocks):
+`type` select (`none | bento`; add variants only when one is designed), `badge` (text: practitioner · credentials line), `heading` (sectionHeading), `links` (linkGroup, max 2: primary "Book an appointment", outline "Get in touch"), `tiles` (blocks field with small blocks):
 - `approachTile`: `tags` (array of text; first styled outline, second filled), `eyebrow` ("Our approach"), `title`, optional background `media`.
 - `statTile`: `value` ("2", "7 days"), `label`, `tone`.
 - `featureChip`: `icon` (select), `title`, `text`.
 - `quoteTile`: `text` (serif italic), `tone`.
-- `photoTile`: `image` (upload → media, with `alt`).
-Decorative flowers/asterisk ornaments are presentational — keep them in the component.
+- ~~`photoTile`~~ — dropped: the user removed the practitioner photo from the hero (2026-12-09). Desktop bento is 3 equal columns: approach | stats | chips + quote.
+Decorative flowers/asterisk ornaments are presentational and are handled separately by the user — do not add them to the hero unasked.
 
 ## `areasOfSupport` block
 `heading` (sectionHeading), `items` array `{ title, tone }`. Currently 9 items. Items are plain titles; if later each needs a detail page, change to a relationship — don't pre-build that.

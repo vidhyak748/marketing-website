@@ -84,7 +84,7 @@
   --chart-3: oklch(0.894 0.057 65.3);
   --chart-4: oklch(0.593 0.138 34.9);
   --chart-5: oklch(0.455 0.04 34.5);
-  --radius: 0.625rem;
+  --radius: 0.875rem;
   --sidebar: oklch(0.979 0.011 45.7);
   --sidebar-foreground: oklch(0.242 0.026 30.9);
   --sidebar-primary: oklch(0.242 0.026 30.9);
@@ -154,6 +154,6 @@
     @apply bg-background text-foreground;
   }
   html {
-    @apply font-sans;
+    @apply scroll-pt-20 font-sans;
   }
 }
