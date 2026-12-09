@@ -3,6 +3,7 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { UserIcon } from '@hugeicons/core-free-icons'
 
 import { Container } from '@/components/container'
+import { Reveal, RevealGroup, RevealItem } from '@/components/motion/reveal'
 import { SectionHeading } from '@/components/section-heading'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
@@ -40,58 +41,73 @@ export function AboutMe({ anchor, heading, paragraphs, values, image, highlight 
     <section id={anchor || 'about'} className="bg-cream py-16 md:py-20 lg:py-24">
       <Container className="grid items-center gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-12 xl:gap-16">
         {/* Text column (left on desktop, first on mobile) */}
-        <div className="flex flex-col gap-6">
+        <RevealGroup className="flex flex-col gap-6">
           <div className="flex flex-col gap-3">
-            {heading.eyebrow ? <p className="font-serif text-xl text-terracotta italic">{heading.eyebrow}</p> : null}
+            {heading.eyebrow ? (
+              <RevealItem as="p" y={12} className="font-serif text-xl text-terracotta italic">
+                {heading.eyebrow}
+              </RevealItem>
+            ) : null}
             <SectionHeading
               as="h2"
               heading={heading}
               emphasisClassName="whitespace-nowrap"
               className="text-[clamp(2.25rem,1rem+3vw,4rem)] leading-[1.05] font-medium tracking-tight text-balance"
+              reveal={{ delay: 0.1 }}
             />
           </div>
 
           {heading.description || paragraphs?.length ? (
             <div className="flex max-w-[60ch] flex-col gap-4 text-base text-pretty text-muted-foreground lg:text-lg">
-              {heading.description ? <p>{heading.description}</p> : null}
-              {paragraphs?.map((item, i) => <p key={item.id ?? i}>{item.text}</p>)}
+              {heading.description ? <RevealItem as="p">{heading.description}</RevealItem> : null}
+              {paragraphs?.map((item, i) => (
+                <RevealItem as="p" key={item.id ?? i}>
+                  {item.text}
+                </RevealItem>
+              ))}
             </div>
           ) : null}
 
           {values?.length ? (
-            <ul className="flex flex-wrap gap-2">
+            // The pills are their own small group: they start just after the copy and pop in one by one.
+            <RevealGroup as="ul" delay={0.15} stagger={0.06} className="flex flex-wrap gap-2">
               {values.map((item, i) => (
-                <li key={item.id ?? i}>
+                <RevealItem as="li" key={item.id ?? i} y={10} scale={0.94}>
                   <Badge className={cn('h-8 px-4 text-sm text-foreground', toneClasses[item.tone])}>{item.label}</Badge>
-                </li>
+                </RevealItem>
               ))}
-            </ul>
+            </RevealGroup>
           ) : null}
-        </div>
+        </RevealGroup>
 
         {/* Photo frame with caption overlay */}
-        <Card className="relative gap-0 overflow-hidden rounded-3xl p-0">
-          <div className="relative aspect-4/3 sm:aspect-16/11 lg:aspect-square 2xl:aspect-4/3">
-            {photo?.url ? (
-              <Image
-                src={photo.url}
-                alt={photo.alt}
-                fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover object-[center_30%]"
-              />
-            ) : (
-              <PortraitPlaceholder />
-            )}
-          </div>
-
-          {highlight?.title ? (
-            <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-1 bg-linear-to-t from-primary/85 via-primary/45 to-transparent px-6 pt-20 pb-6 text-center text-primary-foreground md:pb-8">
-              <p className="text-xl font-medium md:text-2xl">{highlight.title}</p>
-              {highlight.text ? <p className="text-sm opacity-85">{highlight.text}</p> : null}
+        <Reveal y={28} duration={1} delay={0.1}>
+          <Card className="relative gap-0 overflow-hidden rounded-3xl p-0">
+            <div className="relative aspect-4/3 sm:aspect-16/11 lg:aspect-square 2xl:aspect-4/3">
+              {/* "Image settle": the picture eases from 1.06x down to 1x inside the clipped frame. */}
+              <Reveal y={0} scale={1.06} duration={1.8} className="absolute inset-0">
+                {photo?.url ? (
+                  <Image
+                    src={photo.url}
+                    alt={photo.alt}
+                    fill
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="object-cover object-[center_30%]"
+                  />
+                ) : (
+                  <PortraitPlaceholder />
+              )}
+              </Reveal>
             </div>
-          ) : null}
-        </Card>
+
+            {highlight?.title ? (
+              <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-1 bg-linear-to-t from-primary/85 via-primary/45 to-transparent px-6 pt-20 pb-6 text-center text-primary-foreground md:pb-8">
+                <p className="text-xl font-medium md:text-2xl">{highlight.title}</p>
+                {highlight.text ? <p className="text-sm opacity-85">{highlight.text}</p> : null}
+              </div>
+            ) : null}
+          </Card>
+        </Reveal>
       </Container>
     </section>
   )

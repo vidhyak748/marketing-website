@@ -157,3 +157,13 @@
     @apply scroll-pt-20 font-sans;
   }
 }
+/*
+  Reduced motion: every animated element (tagged data-m by src/components/motion) is shown in its final
+  state straight away. Beats the inline opacity/transform that motion (and the server render) write.
+*/
+@media (prefers-reduced-motion: reduce) {
+  [data-m] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -4,6 +4,8 @@ import { cacheLife } from 'next/cache'
 import Image from 'next/image'
 
 import { Container } from '@/components/container'
+import { Breathe } from '@/components/motion/float'
+import { Reveal, RevealText } from '@/components/motion/reveal'
 import type { PlainLinkField } from '@/payload-types'
 import { getGlobal } from '@/utilities/getGlobal'
 import { getLinkHref } from '@/utilities/getLinkHref'
@@ -50,21 +52,24 @@ export async function Footer() {
     <footer className="border-t border-border bg-cream">
       <Container className="flex flex-col items-center pt-14 pb-8 text-center md:pt-16 lg:pt-20">
         {footer.illustration?.url ? (
-          <Image
-            src={footer.illustration.url}
-            alt=""
-            aria-hidden="true"
-            width={footer.illustration.width ?? 637}
-            height={footer.illustration.height ?? 640}
-            sizes="(min-width: 1024px) 224px, (min-width: 768px) 192px, 160px"
-            className="pointer-events-none mb-6 h-auto w-40 select-none md:mb-8 md:w-48 lg:w-56"
+          // Rises in once, then "breathes" (slow 1 -> 1.03 scale) while it is on screen.
+          <Breathe className="mb-6 md:mb-8">
+            <Image
+              src={footer.illustration.url}
+              alt=""
+              aria-hidden="true"
+              width={footer.illustration.width ?? 637}
+              height={footer.illustration.height ?? 640}
+              sizes="(min-width: 1024px) 224px, (min-width: 768px) 192px, 160px"
+              className="pointer-events-none h-auto w-40 select-none md:w-48 lg:w-56"
           />
+          </Breathe>
         ) : null}
         <p className="max-w-3xl font-serif text-[clamp(1.875rem,1rem+2.6vw,3.25rem)] leading-[1.12] text-balance italic">
-          {footer.quote}
+          <RevealText text={footer.quote} margin="0px" stagger={0.035} />
         </p>
 
-        <div className="mt-8 flex max-w-2xl items-start gap-3 rounded-2xl bg-blush/60 px-5 py-4 text-left md:mt-10">
+        <Reveal margin="0px" amount={0.1} y={16} className="mt-8 flex max-w-2xl items-start gap-3 rounded-2xl bg-blush/60 px-5 py-4 text-left md:mt-10">
           <HugeiconsIcon
             icon={InformationCircleIcon}
             size={20}
@@ -75,9 +80,15 @@ export async function Footer() {
           <p className="text-sm leading-relaxed text-foreground/80">
             <CrisisNote text={footer.crisisNote} phone={footer.crisisPhone} />
           </p>
-        </div>
+        </Reveal>
 
-        <div className="mt-12 flex w-full flex-col items-center gap-5 border-t border-border pt-6 md:mt-14 lg:flex-row lg:justify-between lg:gap-10">
+        {/* Pinned to the very end of the page, so no bottom margin on the trigger (it could never fire at max scroll). */}
+        <Reveal
+          margin="0px"
+          amount={0.1}
+          y={12}
+          className="mt-12 flex w-full flex-col items-center gap-5 border-t border-border pt-6 md:mt-14 lg:flex-row lg:justify-between lg:gap-10"
+        >
           <p className="text-sm text-muted-foreground text-pretty lg:text-left">
             {footer.copyright.replace('{year}', String(year))}
           </p>
@@ -98,7 +109,7 @@ export async function Footer() {
               <HugeiconsIcon icon={ArrowUp02Icon} size={16} strokeWidth={2} aria-hidden="true" />
             </a>
           </nav>
-        </div>
+        </Reveal>
       </Container>
     </footer>
   )

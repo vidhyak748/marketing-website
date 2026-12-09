@@ -2,6 +2,7 @@ import Link from "next/link"
 
 import { ArrowPillLink } from "@/components/arrow-pill-link"
 import { Container } from "@/components/container"
+import { Reveal } from "@/components/motion/reveal"
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -25,7 +26,8 @@ export async function Header() {
   const cta = toNavLink(header.cta)
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
+    // Soft fade-down once on load. Settles to `transform: none`, so sticky and the backdrop blur behave as before.
+    <Reveal as="header" on="mount" y={-8} duration={0.9} className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
       <Container className="flex h-16 items-center justify-between gap-2 md:grid lg:gap-4 md:grid-cols-[1fr_auto_1fr]">
         <Link
           href="/"
@@ -58,6 +60,6 @@ export async function Header() {
           <MobileNav brand={header.brand} items={items} cta={cta} />
         </div>
       </Container>
-    </header>
+    </Reveal>
   )
 }

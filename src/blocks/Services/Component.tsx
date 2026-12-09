@@ -3,8 +3,9 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { Chat01Icon, FavouriteIcon, Plant01Icon, Target01Icon, UserIcon } from '@hugeicons/core-free-icons'
 
 import { Container } from '@/components/container'
+import { Parallax } from '@/components/motion/parallax'
+import { Reveal, RevealCard, RevealGroup } from '@/components/motion/reveal'
 import { SectionHeading } from '@/components/section-heading'
-import { Card } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 import type { Media, ServicesBlock, Tone } from '@/payload-types'
 
@@ -48,35 +49,50 @@ export function Services({ anchor, heading, backgroundImage, items }: Props) {
     >
       <Container>
         <div className="mb-10 flex flex-col gap-3 md:mb-12 lg:mb-14">
-          {heading.eyebrow ? <p className="font-serif text-xl text-terracotta italic">{heading.eyebrow}</p> : null}
+          {heading.eyebrow ? (
+            <Reveal as="p" y={12} className="font-serif text-xl text-terracotta italic">
+              {heading.eyebrow}
+            </Reveal>
+          ) : null}
           <SectionHeading
             as="h2"
             heading={heading}
             emphasisClassName="whitespace-nowrap"
             className="text-[clamp(2.25rem,1rem+3vw,4rem)] leading-[1.05] font-medium tracking-tight text-balance"
+            reveal={{ delay: 0.1 }}
           />
         </div>
 
         {/* The art is positioned against this wrapper, placed off-centre to the right. On lg+ the wrapper is static, so the art is positioned against the section: large, top-right beside the heading, overlapping the right-hand cards; the mask fades every edge so nothing is ever cut with a hard line. */}
         <div className="relative lg:static">
           {art?.url ? (
-            <Image
-              src={art.url}
-              alt=""
-              aria-hidden="true"
-              width={art.width ?? 1344}
-              height={art.height ?? 768}
-              sizes="(min-width: 1024px) 90vw, (min-width: 768px) 130vw, 220vw"
-              className="pointer-events-none absolute top-1/2 left-[70%] -z-10 h-[80%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 mix-blend-multiply select-none [mask-image:radial-gradient(ellipse_closest-side,black_80%,transparent),linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)] [mask-composite:intersect] md:h-auto md:w-[120%] lg:top-0 lg:left-[76%] lg:h-[92%] 2xl:left-[78%] lg:w-auto lg:translate-y-0 dark:hidden"
-            />
+            // The moving wrapper owns position, stacking and the blend mode, so the multiply still blends with the section
+            // (a transformed parent would otherwise isolate a blending child). The edge mask stays on the picture itself.
+            <Parallax
+              y={36}
+              rotate={4}
+              className="pointer-events-none absolute inset-0 -z-10 mix-blend-multiply select-none dark:hidden"
+            >
+              <Image
+                src={art.url}
+                alt=""
+                aria-hidden="true"
+                width={art.width ?? 1344}
+                height={art.height ?? 768}
+                sizes="(min-width: 1024px) 90vw, (min-width: 768px) 130vw, 220vw"
+                className="absolute top-1/2 left-[70%] h-[80%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 [mask-image:radial-gradient(ellipse_closest-side,black_80%,transparent),linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)] [mask-composite:intersect] md:h-auto md:w-[120%] lg:top-0 lg:left-[76%] lg:h-[92%] 2xl:left-[78%] lg:w-auto lg:translate-y-0"
+              />
+            </Parallax>
           ) : null}
 
-          <ul role="list" className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <RevealGroup as="ul" role="list" stagger={0.09} className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {items.map((item, i) => {
               const featured = Boolean(item.featured)
               return (
                 <li key={item.id ?? i} className="flex">
-                  <Card
+                  <RevealCard
+                    grouped
+                    y={24}
                     className={cn(
                       // Glass: toned translucent fill + blur/saturate of what is behind + a 1px light edge. No shadow.
                       'w-full justify-start gap-4 rounded-3xl border border-background/70 px-6 ring-0 backdrop-blur-xl backdrop-saturate-150 [--card-spacing:--spacing(6)] md:px-7 md:[--card-spacing:--spacing(7)]',
@@ -116,11 +132,11 @@ export function Services({ anchor, heading, backgroundImage, items }: Props) {
                         {item.description}
                       </p>
                     </div>
-                  </Card>
+                  </RevealCard>
                 </li>
               )
             })}
-          </ul>
+          </RevealGroup>
         </div>
       </Container>
     </section>

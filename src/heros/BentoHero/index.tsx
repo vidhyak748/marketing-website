@@ -2,6 +2,8 @@ import Image from 'next/image'
 
 import { CMSLink } from '@/components/cms-link'
 import { Container } from '@/components/container'
+import { Float } from '@/components/motion/float'
+import { Reveal, RevealGroup, RevealItem } from '@/components/motion/reveal'
 import { SectionHeading } from '@/components/section-heading'
 import { Badge } from '@/components/ui/badge'
 import type { HeroOrnamentPlacement, HeroTile, Page } from '@/payload-types'
@@ -40,29 +42,37 @@ export function BentoHero({ badge, heading, links, ornaments, tiles }: Page['her
         <div className="relative flex w-full flex-col items-center gap-6 text-center">
           {ornaments?.map(({ image, placement, id }, i) =>
             image?.url ? (
-              <Image
+              // Positioning lives on the Float wrapper; each symbol drifts at its own tempo so they never move in step.
+              <Float
                 key={id ?? i}
-                src={image.url}
-                alt=""
-                aria-hidden="true"
-                width={image.width ?? 400}
-                height={image.height ?? 400}
-                sizes="(min-width: 1536px) 96px, (min-width: 768px) 80px, 48px"
-                className={cn(
-                  'pointer-events-none absolute -z-10 object-contain select-none',
-                  ornamentClasses[placement],
-                )}
-              />
+                className={cn('pointer-events-none absolute -z-10 select-none', ornamentClasses[placement])}
+                duration={[7.5, 9, 6.5][i % 3]}
+                delay={0.25 + i * 0.25}
+                distance={[10, 8, 12][i % 3]}
+                tilt={[3, 2.5, 4][i % 3]}
+              >
+                <Image
+                  src={image.url}
+                  alt=""
+                  aria-hidden="true"
+                  width={image.width ?? 400}
+                  height={image.height ?? 400}
+                  sizes="(min-width: 1536px) 96px, (min-width: 768px) 80px, 48px"
+                  className="size-full object-contain"
+                />
+              </Float>
             ) : null,
           )}
 
           {badge ? (
-            <Badge
-              variant="outline"
-              className="h-auto max-w-full border-blush bg-cream px-4 py-1.5 text-sm font-medium whitespace-normal text-terracotta"
-            >
-              {badge}
-            </Badge>
+            <Reveal on="mount" y={12} className="max-w-full">
+              <Badge
+                variant="outline"
+                className="h-auto max-w-full border-blush bg-cream px-4 py-1.5 text-sm font-medium whitespace-normal text-terracotta"
+              >
+                {badge}
+              </Badge>
+            </Reveal>
           ) : null}
 
           {heading ? (
@@ -72,40 +82,40 @@ export function BentoHero({ badge, heading, links, ornaments, tiles }: Page['her
               className="max-w-[16em] text-[2.6rem] sm:text-[clamp(2.25rem,1.25rem+4.5vw,4.5rem)] leading-[1.08] font-medium tracking-tight text-balance sm:text-wrap"
               emphasisClassName="sm:whitespace-nowrap"
               afterClassName="whitespace-nowrap"
+              reveal={{ on: 'mount', delay: 0.12 }}
             />
           ) : null}
 
           {heading?.description ? (
-            <p className="max-w-[60ch] text-base text-pretty text-muted-foreground md:text-lg">
+            <Reveal as="p" on="mount" delay={0.5} className="max-w-[60ch] text-base text-pretty text-muted-foreground md:text-lg">
               {heading.description}
-            </p>
+            </Reveal>
           ) : null}
 
           {links?.length ? (
-            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <Reveal on="mount" delay={0.62} className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
               {links.map(({ link, id }, i) => (
                 <CMSLink key={id ?? i} link={link} size="lg" className="h-11 px-6" />
               ))}
-            </div>
+            </Reveal>
           ) : null}
         </div>
 
         {all.length ? (
-          <div className="grid w-full gap-4 md:grid-cols-2 lg:grid-cols-3">
+          // Tiles rise one after another; each wrapper is a grid so its card still stretches to the row/column height.
+          <RevealGroup delay={0.45} stagger={0.07} className="grid w-full gap-4 md:grid-cols-2 lg:grid-cols-3">
             {approach.map((tile, i) => (
-              <ApproachTile
-                key={tile.id ?? i}
-                tags={tile.tags}
-                eyebrow={tile.eyebrow}
-                title={tile.title}
-                className="md:col-span-2 lg:col-span-1"
-              />
+              <RevealItem key={tile.id ?? i} className="grid md:col-span-2 lg:col-span-1">
+                <ApproachTile tags={tile.tags} eyebrow={tile.eyebrow} title={tile.title} />
+              </RevealItem>
             ))}
 
             {stats.length ? (
               <div className="flex flex-col gap-4">
                 {stats.map((tile, i) => (
-                  <StatTile key={tile.id ?? i} value={tile.value} label={tile.label} tone={tile.tone} />
+                  <RevealItem key={tile.id ?? i} className="grid flex-auto">
+                    <StatTile value={tile.value} label={tile.label} tone={tile.tone} />
+                  </RevealItem>
                 ))}
               </div>
             ) : null}
@@ -113,14 +123,18 @@ export function BentoHero({ badge, heading, links, ornaments, tiles }: Page['her
             {chips.length || quotes.length ? (
               <div className="flex flex-col gap-4">
                 {chips.map((tile, i) => (
-                  <FeatureChip key={tile.id ?? i} icon={tile.icon} title={tile.title} text={tile.text} />
+                  <RevealItem key={tile.id ?? i} className="grid flex-auto">
+                    <FeatureChip icon={tile.icon} title={tile.title} text={tile.text} />
+                  </RevealItem>
                 ))}
                 {quotes.map((tile, i) => (
-                  <QuoteTile key={tile.id ?? i} text={tile.text} tone={tile.tone} />
+                  <RevealItem key={tile.id ?? i} className="grid flex-auto">
+                    <QuoteTile text={tile.text} tone={tile.tone} />
+                  </RevealItem>
                 ))}
               </div>
             ) : null}
-          </div>
+          </RevealGroup>
         ) : null}
       </Container>
     </section>

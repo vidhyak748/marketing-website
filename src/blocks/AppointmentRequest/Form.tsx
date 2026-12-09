@@ -38,6 +38,10 @@ const COPIED_MS = 2000
 const pillClass =
   'bg-background px-4 hover:bg-blush hover:text-foreground aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary/90 aria-pressed:hover:text-primary-foreground'
 
+/** Fast (<= 250ms) fade + small rise for time pills when a day is chosen; CSS-only, so the buttons are live from frame one. */
+const pillEnterClass =
+  'animate-in fade-in-0 slide-in-from-bottom-1 duration-200 ease-out fill-mode-backwards motion-reduce:animate-none'
+
 function fillTemplate(template: string, values: Record<string, string>) {
   return template.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match)
 }
@@ -178,6 +182,8 @@ export function AppointmentForm({
         <FieldLegend>{labels.timeLegend}</FieldLegend>
         {day ? (
           <ToggleGroup
+            // Keyed by day so the pills re-enter (quick stagger) each time a different day is chosen.
+            key={day}
             ref={timeGroupRef}
             aria-label={labels.timeLegend}
             aria-invalid={shown.time ? true : undefined}
@@ -191,8 +197,13 @@ export function AppointmentForm({
             spacing={2}
             className="w-full flex-wrap"
           >
-            {timeSlots.map((slot) => (
-              <ToggleGroupItem key={slot.value} value={slot.value} className={pillClass}>
+            {timeSlots.map((slot, i) => (
+              <ToggleGroupItem
+                key={slot.value}
+                value={slot.value}
+                className={cn(pillClass, pillEnterClass)}
+                style={{ animationDelay: `${Math.min(i, 8) * 30}ms` }}
+              >
                 {slot.label}
               </ToggleGroupItem>
             ))}

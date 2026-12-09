@@ -1,3 +1,4 @@
+import { RevealText } from '@/components/motion/reveal'
 import { cn } from '@/lib/utils'
 import type { SectionHeading as SectionHeadingData } from '@/payload-types'
 
@@ -8,11 +9,18 @@ type Props = {
   className?: string
   emphasisClassName?: string
   afterClassName?: string
+  /** Word-by-word entrance. `on: 'mount'` for above-the-fold headings, otherwise once when scrolled into view. */
+  reveal?: { delay?: number; on?: 'view' | 'mount' }
 }
+
+const WORD_GAP = 0.04
+
+const wordCount = (text?: string | null) => (text ? text.split(/\s+/).filter(Boolean).length : 0)
 
 /**
  * Renders `before <em>emphasis</em> after` with the serif-italic emphasis.
  * Fixture strings carry no outer spaces; this component supplies them.
+ * With `reveal`, the words rise in sequence across the three segments (a single continuous stagger).
  */
 export function SectionHeading({
   heading,
@@ -20,15 +28,26 @@ export function SectionHeading({
   className,
   emphasisClassName,
   afterClassName,
+  reveal,
 }: Props) {
+  const { before, emphasis, after } = heading
+  const text = (value: string, offset: number) =>
+    reveal ? (
+      <RevealText text={value} on={reveal.on} delay={(reveal.delay ?? 0) + offset * WORD_GAP} stagger={WORD_GAP} />
+    ) : (
+      value
+    )
+
   return (
     <Tag className={className}>
-      {heading.before}{' '}
-      <em className={cn('font-serif font-normal italic', emphasisClassName)}>{heading.emphasis}</em>
-      {heading.after ? (
+      {text(before, 0)}{' '}
+      <em className={cn('font-serif font-normal italic', emphasisClassName)}>
+        {text(emphasis, wordCount(before))}
+      </em>
+      {after ? (
         <>
           {' '}
-          <span className={afterClassName}>{heading.after}</span>
+          <span className={afterClassName}>{text(after, wordCount(before) + wordCount(emphasis))}</span>
         </>
       ) : null}
     </Tag>

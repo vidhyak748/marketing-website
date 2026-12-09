@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono, Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { MotionProvider } from "@/components/motion/motion-provider";
 import { Footer } from "@/Footer/Component";
 import { Header } from "@/Header/Component";
 
@@ -37,9 +38,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn("h-full", "antialiased", plusJakarta.variable, instrumentSerif.variable, geistMono.variable)}
     >
       <body className="min-h-full flex flex-col">
-        <Header />
-        {children}
-        <Footer />
+        {/* Safety net: if JS never runs, reveal-animated content must not stay hidden. */}
+        <noscript>
+          <style>{"[data-m]{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
+        <MotionProvider>
+          <Header />
+          {children}
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );
