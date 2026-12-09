@@ -1,26 +1,159 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-heading: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
+  --color-cream: var(--cream);
+  --color-blush: var(--blush);
+  --color-sand: var(--sand);
+  --color-coral: var(--coral);
+  --color-apricot: var(--apricot);
+  --color-petal: var(--petal);
+  --color-terracotta: var(--terracotta);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Surfaces */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.242 0.026 30.9);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.242 0.026 30.9);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.242 0.026 30.9);
+  /* Primary = espresso (dark pill buttons / active day chips) */
+  --primary: oklch(0.242 0.026 30.9);
+  --primary-foreground: oklch(0.979 0.011 45.7);
+  /* Secondary = blush, Accent = sand */
+  --secondary: oklch(0.937 0.03 38.6);
+  --secondary-foreground: oklch(0.242 0.026 30.9);
+  --muted: oklch(0.979 0.011 45.7);
+  --muted-foreground: oklch(0.455 0.04 34.5);
+  --accent: oklch(0.948 0.031 72.2);
+  --accent-foreground: oklch(0.242 0.026 30.9);
+  --destructive: oklch(0.577 0.215 27.3);
+  --border: oklch(0.917 0.034 43.5);
+  --input: oklch(0.917 0.034 43.5);
+  --ring: oklch(0.754 0.119 35.8);
+  /* Chart: petal, coral, apricot, terracotta, soft brown */
+  --chart-1: oklch(0.754 0.119 35.8);
+  --chart-2: oklch(0.875 0.065 37.5);
+  --chart-3: oklch(0.894 0.057 65.3);
+  --chart-4: oklch(0.593 0.138 34.9);
+  --chart-5: oklch(0.455 0.04 34.5);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.979 0.011 45.7);
+  --sidebar-foreground: oklch(0.242 0.026 30.9);
+  --sidebar-primary: oklch(0.242 0.026 30.9);
+  --sidebar-primary-foreground: oklch(0.979 0.011 45.7);
+  --sidebar-accent: oklch(0.937 0.03 38.6);
+  --sidebar-accent-foreground: oklch(0.242 0.026 30.9);
+  --sidebar-border: oklch(0.917 0.034 43.5);
+  --sidebar-ring: oklch(0.754 0.119 35.8);
+
+  /* Brand palette from the design reference */
+  --cream: oklch(0.979 0.011 45.7); /* section background  #FFF6F2 */
+  --blush: oklch(0.937 0.03 38.6); /* light pink card     #FDE4DC */
+  --sand: oklch(0.948 0.031 72.2); /* light cream card    #FBEBD8 */
+  --coral: oklch(0.875 0.065 37.5); /* salmon card         #FDC8B8 */
+  --apricot: oklch(0.894 0.057 65.3); /* apricot card        #F7D5B5 */
+  --petal: oklch(0.754 0.119 35.8); /* flower icons        #F0937A */
+  --terracotta: oklch(0.593 0.138 34.9); /* eyebrow / italic labels #C25B42 */
+}
+
+.dark {
+  --background: oklch(0.205 0.019 30.4);
+  --foreground: oklch(0.965 0.014 45.7);
+  --card: oklch(0.247 0.023 32.4);
+  --card-foreground: oklch(0.965 0.014 45.7);
+  --popover: oklch(0.247 0.023 32.4);
+  --popover-foreground: oklch(0.965 0.014 45.7);
+  --primary: oklch(0.875 0.065 37.5);
+  --primary-foreground: oklch(0.242 0.026 30.9);
+  --secondary: oklch(0.302 0.025 34.4);
+  --secondary-foreground: oklch(0.965 0.014 45.7);
+  --muted: oklch(0.275 0.024 33);
+  --muted-foreground: oklch(0.774 0.033 40);
+  --accent: oklch(0.302 0.025 34.4);
+  --accent-foreground: oklch(0.965 0.014 45.7);
+  --destructive: oklch(0.704 0.191 22.2);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.754 0.119 35.8);
+  --chart-1: oklch(0.754 0.119 35.8);
+  --chart-2: oklch(0.875 0.065 37.5);
+  --chart-3: oklch(0.894 0.057 65.3);
+  --chart-4: oklch(0.693 0.138 34.9);
+  --chart-5: oklch(0.774 0.033 40);
+  --sidebar: oklch(0.247 0.023 32.4);
+  --sidebar-foreground: oklch(0.965 0.014 45.7);
+  --sidebar-primary: oklch(0.875 0.065 37.5);
+  --sidebar-primary-foreground: oklch(0.242 0.026 30.9);
+  --sidebar-accent: oklch(0.302 0.025 34.4);
+  --sidebar-accent-foreground: oklch(0.965 0.014 45.7);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.754 0.119 35.8);
+
+  --cream: oklch(0.247 0.023 32.4);
+  --blush: oklch(0.32 0.03 34);
+  --sand: oklch(0.33 0.032 62);
+  --coral: oklch(0.42 0.06 36);
+  --apricot: oklch(0.4 0.055 62);
+  --petal: oklch(0.754 0.119 35.8);
+  --terracotta: oklch(0.754 0.119 35.8);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }
