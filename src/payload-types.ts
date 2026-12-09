@@ -122,8 +122,36 @@ export interface AboutMeBlock {
   blockType: 'aboutMe'
 }
 
+export interface AreasOfSupportBlock {
+  /** DOM id for in-page links (defaults to "support"). */
+  anchor?: string | null
+  heading: SectionHeading
+  items: {
+    title: string
+    icon:
+      | 'anxiety'
+      | 'mood'
+      | 'relationship'
+      | 'confidence'
+      | 'anger'
+      | 'behaviour'
+      | 'child'
+      | 'learning'
+      | 'growth'
+    tone: Tone
+    id?: string | null
+  }[]
+  cta?: {
+    text?: string | null
+    link: PlainLinkField
+  }
+  id?: string | null
+  blockName?: string | null
+  blockType: 'areasOfSupport'
+}
+
 /** Union of every block allowed in `Page['layout']`; extend as sections are added. */
-export type LayoutBlock = AboutMeBlock
+export type LayoutBlock = AboutMeBlock | AreasOfSupportBlock
 
 export interface Page {
   id: string

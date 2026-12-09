@@ -121,5 +121,32 @@ export const home: Page = {
         text: 'MSc Clinical Psychology · Consultant Psychologist',
       },
     },
+    {
+      id: 'support',
+      blockType: 'areasOfSupport',
+      anchor: 'support',
+      heading: {
+        eyebrow: 'How I can help',
+        before: 'Areas of',
+        emphasis: 'support',
+        description:
+          'Whatever you are carrying, you do not have to work it out alone. Here are some of the concerns I work with.',
+      },
+      items: [
+        { id: 'anxiety', title: 'Anxiety and Stress Management', icon: 'anxiety', tone: 'blush' },
+        { id: 'mood', title: 'Emotional and Mood-related Concerns', icon: 'mood', tone: 'sand' },
+        { id: 'relationships', title: 'Relationship and Interpersonal Difficulties', icon: 'relationship', tone: 'coral' },
+        { id: 'self-esteem', title: 'Self-Esteem and Confidence', icon: 'confidence', tone: 'sand' },
+        { id: 'anger', title: 'Anger and Emotional Regulation', icon: 'anger', tone: 'coral' },
+        { id: 'behaviour', title: 'Behavioural Concerns', icon: 'behaviour', tone: 'blush' },
+        { id: 'child', title: 'Child and Adolescent Development', icon: 'child', tone: 'apricot' },
+        { id: 'learning', title: 'Academic and Learning-related Difficulties', icon: 'learning', tone: 'blush' },
+        { id: 'growth', title: 'Personal Growth and Adjustment', icon: 'growth', tone: 'sand' },
+      ],
+      cta: {
+        text: 'Not sure where you fit?',
+        link: { type: 'custom', url: '#appointment', label: 'Book a session' },
+      },
+    },
   ],
 }

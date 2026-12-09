@@ -1,11 +1,13 @@
 import type { ComponentType } from 'react'
 
 import { AboutMe } from '@/blocks/AboutMe/Component'
+import { AreasOfSupport } from '@/blocks/AreasOfSupport/Component'
 import type { LayoutBlock, Page } from '@/payload-types'
 
 // Registry: blockType -> component.
 const blockComponents: { [K in LayoutBlock['blockType']]: ComponentType<Extract<LayoutBlock, { blockType: K }>> } = {
   aboutMe: AboutMe,
+  areasOfSupport: AreasOfSupport,
 }
 
 export function RenderBlocks({ blocks }: { blocks?: Page['layout'] | null }) {
@@ -14,7 +16,8 @@ export function RenderBlocks({ blocks }: { blocks?: Page['layout'] | null }) {
   return (
     <>
       {blocks.map((block, i) => {
-        const Block = blockComponents[block.blockType]
+        // The registry is typed per blockType, but TS cannot correlate it with the union member here.
+        const Block = blockComponents[block.blockType] as ComponentType<LayoutBlock> | undefined
         return Block ? <Block key={block.id ?? i} {...block} /> : null
       })}
     </>
