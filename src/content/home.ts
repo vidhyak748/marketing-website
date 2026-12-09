@@ -1,4 +1,17 @@
-import type { Page } from '@/payload-types'
+import type { AreasOfSupportBlock, Page } from '@/payload-types'
+
+/** Declared once: feeds both the Areas of support cells and the appointment form's "Main concern" options. */
+const areasOfSupportItems: AreasOfSupportBlock['items'] = [
+  { id: 'anxiety', title: 'Anxiety and Stress Management', icon: 'anxiety', tone: 'blush' },
+  { id: 'mood', title: 'Emotional and Mood-related Concerns', icon: 'mood', tone: 'sand' },
+  { id: 'relationships', title: 'Relationship and Interpersonal Difficulties', icon: 'relationship', tone: 'coral' },
+  { id: 'self-esteem', title: 'Self-Esteem and Confidence', icon: 'confidence', tone: 'sand' },
+  { id: 'anger', title: 'Anger and Emotional Regulation', icon: 'anger', tone: 'coral' },
+  { id: 'behaviour', title: 'Behavioural Concerns', icon: 'behaviour', tone: 'blush' },
+  { id: 'child', title: 'Child and Adolescent Development', icon: 'child', tone: 'apricot' },
+  { id: 'learning', title: 'Academic and Learning-related Difficulties', icon: 'learning', tone: 'blush' },
+  { id: 'growth', title: 'Personal Growth and Adjustment', icon: 'growth', tone: 'sand' },
+]
 
 export const home: Page = {
   id: 'home',
@@ -132,17 +145,7 @@ export const home: Page = {
         description:
           'Whatever you are carrying, you do not have to work it out alone. Here are some of the concerns I work with.',
       },
-      items: [
-        { id: 'anxiety', title: 'Anxiety and Stress Management', icon: 'anxiety', tone: 'blush' },
-        { id: 'mood', title: 'Emotional and Mood-related Concerns', icon: 'mood', tone: 'sand' },
-        { id: 'relationships', title: 'Relationship and Interpersonal Difficulties', icon: 'relationship', tone: 'coral' },
-        { id: 'self-esteem', title: 'Self-Esteem and Confidence', icon: 'confidence', tone: 'sand' },
-        { id: 'anger', title: 'Anger and Emotional Regulation', icon: 'anger', tone: 'coral' },
-        { id: 'behaviour', title: 'Behavioural Concerns', icon: 'behaviour', tone: 'blush' },
-        { id: 'child', title: 'Child and Adolescent Development', icon: 'child', tone: 'apricot' },
-        { id: 'learning', title: 'Academic and Learning-related Difficulties', icon: 'learning', tone: 'blush' },
-        { id: 'growth', title: 'Personal Growth and Adjustment', icon: 'growth', tone: 'sand' },
-      ],
+      items: areasOfSupportItems,
       cta: {
         text: 'Not sure where you fit?',
         link: { type: 'custom', url: '#appointment', label: 'Book a session' },
@@ -238,6 +241,86 @@ export const home: Page = {
           description: 'Meet in a calm, confidential space in Malayalam or English and set the pace together.',
         },
       ],
+    },
+    {
+      id: 'sessions',
+      blockType: 'sessionTimings',
+      anchor: 'sessions',
+      heading: {
+        eyebrow: 'Find your time',
+        before: 'Session',
+        emphasis: 'timings',
+        description:
+          'Sessions run every day of the week in one-hour slots. Choose a day and time below and send your request in a few taps.',
+      },
+      schedules: [
+        {
+          id: 'weekdays',
+          label: 'Weekdays',
+          days: ['mon', 'tue', 'wed', 'thu', 'fri'],
+          startHour: 19,
+          endHour: 22,
+          slotMinutes: 60,
+          tone: 'blush',
+        },
+        {
+          id: 'weekends',
+          label: 'Weekends',
+          days: ['sat', 'sun'],
+          startHour: 9,
+          endHour: 17,
+          slotMinutes: 60,
+          tone: 'sand',
+        },
+      ],
+    },
+    {
+      id: 'appointment',
+      blockType: 'appointmentRequest',
+      anchor: 'appointment',
+      heading: {
+        before: 'Request an',
+        emphasis: 'appointment',
+        description: 'Your request goes to Aswathy on WhatsApp. A session is confirmed once she replies.',
+      },
+      labels: {
+        dayLegend: 'Choose a day',
+        timeLegend: 'Choose a time',
+        timeHint: 'Pick a day first to see the available hours.',
+        aboutLegend: 'Tell Aswathy a little about you',
+        nameLabel: 'Your name',
+        namePlaceholder: 'Enter your name',
+        sessionForLabel: 'Session is for',
+        concernLabel: 'Main concern',
+        languageLabel: 'Preferred language',
+        sendButton: 'Send request on WhatsApp',
+        copyButton: 'Copy request',
+        // Invented copy below (not in the design): button state and reassurance line.
+        copiedButton: 'Copied',
+        helperText: 'Opens WhatsApp with your message ready. Nothing is sent until you press send there.',
+      },
+      messages: {
+        // Invented copy: validation and status messages.
+        dayRequired: 'Please choose a day.',
+        timeRequired: 'Please choose a time.',
+        nameRequired: 'Please enter your name.',
+        nameTooShort: 'Name should be at least 2 characters.',
+        nameTooLong: 'Name should be 60 characters or fewer.',
+        whatsappMissing:
+          "WhatsApp booking isn't set up yet. Please use Copy request and send it to us directly.",
+        copyFailed: "We couldn't copy automatically. Please select the text below and copy it yourself.",
+      },
+      // Invented option lists (the design only shows the defaults "Myself", "Not sure yet", "English").
+      sessionForOptions: [
+        { id: 'myself', label: 'Myself', value: 'myself' },
+        { id: 'child', label: 'My child', value: 'child' },
+        { id: 'family', label: 'My partner / family member', value: 'family' },
+      ],
+      concernOptions: ['Not sure yet', ...areasOfSupportItems.map((item) => item.title)],
+      languageOptions: ['English', 'Malayalam'],
+      // Invented message wording.
+      messageTemplate:
+        'Hello {practitioner}, I would like to request a session.\n\nName: {name}\nDay: {day}\nTime: {time}\nSession is for: {for}\nMain concern: {concern}\nPreferred language: {language}\n\nPlease let me know if this slot is available. Thank you!',
     },
   ],
 }

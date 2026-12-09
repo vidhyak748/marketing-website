@@ -14,3 +14,13 @@ export const header: Config['globals']['header'] = {
   createdAt: '2026-12-09T00:00:00.000Z',
   updatedAt: '2026-12-09T00:00:00.000Z',
 }
+
+export const siteSettings: Config['globals']['siteSettings'] = {
+  id: 'siteSettings',
+  practitionerName: 'Aswathy',
+  // Intentionally empty until the real number is supplied (international format, digits only).
+  // While empty, "Send request on WhatsApp" explains that booking is not set up and "Copy request" still works.
+  whatsappNumber: '',
+  createdAt: '2026-12-09T00:00:00.000Z',
+  updatedAt: '2026-12-09T00:00:00.000Z',
+}

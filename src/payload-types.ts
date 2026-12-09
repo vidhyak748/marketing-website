@@ -10,6 +10,7 @@ export type Tone = 'blush' | 'sand' | 'coral' | 'apricot'
 export interface Config {
   globals: {
     header: Header
+    siteSettings: SiteSettings
   }
 }
 
@@ -184,8 +185,81 @@ export interface GettingStartedBlock {
   blockType: 'gettingStarted'
 }
 
+export type DayValue = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun'
+
+export interface SessionTimingsBlock {
+  /** DOM id for in-page links (defaults to "sessions"). */
+  anchor?: string | null
+  heading: SectionHeading
+  schedules: {
+    /** Card title, e.g. "Weekdays". */
+    label: string
+    days: DayValue[]
+    /** 24-hour clock, e.g. 19 for 7 PM. */
+    startHour: number
+    /** 24-hour clock; the last session ends here. */
+    endHour: number
+    slotMinutes: number
+    /** Optional override of the derived "Monday to Friday · 3 sessions each evening" line. */
+    note?: string | null
+    tone: Tone
+    id?: string | null
+  }[]
+  id?: string | null
+  blockName?: string | null
+  blockType: 'sessionTimings'
+}
+
+export interface AppointmentRequestBlock {
+  /** DOM id for the card (defaults to "appointment"; the header CTA links to "#appointment"). */
+  anchor?: string | null
+  heading: SectionHeading
+  labels: {
+    dayLegend: string
+    timeLegend: string
+    timeHint: string
+    aboutLegend: string
+    nameLabel: string
+    namePlaceholder: string
+    sessionForLabel: string
+    concernLabel: string
+    languageLabel: string
+    sendButton: string
+    copyButton: string
+    copiedButton: string
+    helperText: string
+  }
+  messages: {
+    dayRequired: string
+    timeRequired: string
+    nameRequired: string
+    nameTooShort: string
+    nameTooLong: string
+    whatsappMissing: string
+    copyFailed: string
+  }
+  sessionForOptions: {
+    label: string
+    value: string
+    id?: string | null
+  }[]
+  concernOptions: string[]
+  languageOptions: string[]
+  /** Placeholders: {practitioner} {name} {day} {time} {for} {concern} {language}. */
+  messageTemplate: string
+  id?: string | null
+  blockName?: string | null
+  blockType: 'appointmentRequest'
+}
+
 /** Union of every block allowed in `Page['layout']`; extend as sections are added. */
-export type LayoutBlock = AboutMeBlock | AreasOfSupportBlock | ServicesBlock | GettingStartedBlock
+export type LayoutBlock =
+  | AboutMeBlock
+  | AreasOfSupportBlock
+  | ServicesBlock
+  | GettingStartedBlock
+  | SessionTimingsBlock
+  | AppointmentRequestBlock
 
 export interface Page {
   id: string
@@ -226,6 +300,16 @@ export interface Header {
       }[]
     | null
   cta: PlainLinkField
+  updatedAt?: string | null
+  createdAt?: string | null
+}
+
+export interface SiteSettings {
+  id: string
+  /** First name used in the request message and copy. */
+  practitionerName: string
+  /** International format, digits only (no "+"), e.g. "919800000000". Empty = WhatsApp booking disabled. */
+  whatsappNumber?: string | null
   updatedAt?: string | null
   createdAt?: string | null
 }
