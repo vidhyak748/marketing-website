@@ -77,7 +77,7 @@ export function AreasOfSupport({ anchor, heading, items, cta }: Props) {
             and `role="list"` restores list semantics that some browsers drop for display: contents.
             Intro and CTA stay outside the list because they are not areas of support.
           */}
-          <ol role="list" className="contents">
+          <ul role="list" className="contents">
             {items.map((item, i) => (
               <li
                 key={item.id ?? i}
@@ -96,14 +96,11 @@ export function AreasOfSupport({ anchor, heading, items, cta }: Props) {
                   >
                     <HugeiconsIcon icon={areaIcons[item.icon]} size={22} strokeWidth={1.5} />
                   </span>
-                  <span className="order-last ml-auto text-sm text-muted-foreground tabular-nums md:order-none md:ml-0">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
                 </div>
                 <h3 className="text-base leading-snug font-medium text-pretty md:text-lg md:text-balance">{item.title}</h3>
               </li>
             ))}
-          </ol>
+          </ul>
 
           {hasCta && cta?.link ? (
             <div className={cn('flex flex-col justify-between gap-4 bg-primary text-primary-foreground md:min-h-40 md:gap-6 lg:min-h-44', cellPadding)}>
