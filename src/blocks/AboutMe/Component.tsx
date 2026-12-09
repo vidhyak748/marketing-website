@@ -1,12 +1,11 @@
 import Image from 'next/image'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Mortarboard01Icon, UserIcon } from '@hugeicons/core-free-icons'
+import { UserIcon } from '@hugeicons/core-free-icons'
 
 import { Container } from '@/components/container'
 import { SectionHeading } from '@/components/section-heading'
-import { AspectRatio } from '@/components/ui/aspect-ratio'
 import { Badge } from '@/components/ui/badge'
-import { Card, CardContent, CardDescription, CardTitle } from '@/components/ui/card'
+import { Card } from '@/components/ui/card'
 import { toneClasses } from '@/lib/tones'
 import { cn } from '@/lib/utils'
 import type { AboutMeBlock, Media } from '@/payload-types'
@@ -39,54 +38,16 @@ export function AboutMe({ anchor, heading, paragraphs, values, image, highlight 
 
   return (
     <section id={anchor || 'about'} className="bg-cream py-16 md:py-20 lg:py-24">
-      <Container className="grid items-center gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 lg:gap-16 2xl:grid-cols-[minmax(0,32rem)_minmax(0,1fr)] 2xl:gap-20">
-        {/* Image column */}
-        <div className="mx-auto w-full max-w-md md:mx-0 md:max-w-none">
-          {/* Padding reserves room for the backdrop panel and floating card, so nothing sits outside the column. */}
-          <div className="relative pr-4 pb-12 sm:pr-6">
-            <div aria-hidden="true" className="absolute top-6 right-0 bottom-0 left-6 rounded-3xl bg-blush" />
-
-            <AspectRatio ratio={4 / 5} className="overflow-hidden rounded-3xl bg-blush">
-              {photo?.url ? (
-                <Image
-                  src={photo.url}
-                  alt={photo.alt}
-                  fill
-                  sizes="(min-width: 1024px) 32rem, (min-width: 448px) 28rem, 100vw"
-                  className="object-cover"
-                />
-              ) : (
-                <PortraitPlaceholder />
-              )}
-            </AspectRatio>
-
-            {highlight?.title ? (
-              <Card
-                size="sm"
-                className="absolute right-0 bottom-4 w-72 md:w-56 lg:w-72 max-w-[calc(100%-1rem)] shadow-lg shadow-foreground/10"
-              >
-                <CardContent className="flex items-center gap-4">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-petal/25 text-terracotta md:hidden lg:grid">
-                    <HugeiconsIcon icon={Mortarboard01Icon} size={22} strokeWidth={1.75} aria-hidden="true" />
-                  </span>
-                  <div className="flex min-w-0 flex-col gap-0.5">
-                    <CardTitle className="text-base font-semibold">{highlight.title}</CardTitle>
-                    {highlight.text ? <CardDescription>{highlight.text}</CardDescription> : null}
-                  </div>
-                </CardContent>
-              </Card>
-            ) : null}
-          </div>
-        </div>
-
-        {/* Text column */}
+      <Container className="grid items-center gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-12 xl:gap-16">
+        {/* Text column (left on desktop, first on mobile) */}
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-3">
             {heading.eyebrow ? <p className="font-serif text-xl text-terracotta italic">{heading.eyebrow}</p> : null}
             <SectionHeading
               as="h2"
               heading={heading}
-              className="text-[clamp(2rem,1.2rem+3vw,3.5rem)] leading-[1.1] font-medium tracking-tight text-balance"
+              emphasisClassName="whitespace-nowrap"
+              className="text-[clamp(2.25rem,1rem+3vw,4rem)] leading-[1.05] font-medium tracking-tight text-balance"
             />
           </div>
 
@@ -107,6 +68,30 @@ export function AboutMe({ anchor, heading, paragraphs, values, image, highlight 
             </ul>
           ) : null}
         </div>
+
+        {/* Photo frame with caption overlay */}
+        <Card className="relative gap-0 overflow-hidden rounded-3xl p-0">
+          <div className="relative aspect-4/3 sm:aspect-16/11 lg:aspect-square 2xl:aspect-4/3">
+            {photo?.url ? (
+              <Image
+                src={photo.url}
+                alt={photo.alt}
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover object-[center_30%]"
+              />
+            ) : (
+              <PortraitPlaceholder />
+            )}
+          </div>
+
+          {highlight?.title ? (
+            <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-1 bg-linear-to-t from-primary/85 via-primary/45 to-transparent px-6 pt-20 pb-6 text-center text-primary-foreground md:pb-8">
+              <p className="text-xl font-medium md:text-2xl">{highlight.title}</p>
+              {highlight.text ? <p className="text-sm opacity-85">{highlight.text}</p> : null}
+            </div>
+          ) : null}
+        </Card>
       </Container>
     </section>
   )

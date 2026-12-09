@@ -38,7 +38,7 @@ export const AboutMe = {
     {
       name: 'highlight',
       type: 'group',
-      admin: { description: 'Small card overlapping the photo (e.g. qualification).' },
+      admin: { description: 'Caption over the bottom of the photo (name and role).' },
       fields: [
         { name: 'title', type: 'text' },
         { name: 'text', type: 'text' },
