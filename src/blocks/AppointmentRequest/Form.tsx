@@ -7,7 +7,7 @@ import { CheckmarkCircle02Icon, Copy01Icon, MessageCircleIcon } from '@hugeicons
 import { Button } from '@/components/ui/button'
 import { Field, FieldError, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
-import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import type { Slot } from '@/lib/schedule'
@@ -207,7 +207,7 @@ export function AppointmentForm({
 
       <FieldSet className="gap-0">
         <FieldLegend>{labels.aboutLegend}</FieldLegend>
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-[1fr_1fr_1.35fr_1fr]">
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-[1fr_1fr_1.35fr_1fr] [&>*]:min-w-0">
           <Field data-invalid={shown.name ? true : undefined} className="gap-2">
             <FieldLabel htmlFor={`${uid}-name`}>{labels.nameLabel}</FieldLabel>
             <Input
@@ -229,35 +229,27 @@ export function AppointmentForm({
 
           <Field className="gap-2">
             <FieldLabel htmlFor={`${uid}-for`}>{labels.sessionForLabel}</FieldLabel>
-            <SelectField id={`${uid}-for`} value={sessionFor} onChange={setSessionFor}>
-              {sessionForOptions.map((o) => (
-                <NativeSelectOption key={o.value} value={o.value}>
-                  {o.label}
-                </NativeSelectOption>
-              ))}
-            </SelectField>
+            <SelectField id={`${uid}-for`} value={sessionFor} onChange={setSessionFor} options={sessionForOptions} />
           </Field>
 
           <Field className="gap-2">
             <FieldLabel htmlFor={`${uid}-concern`}>{labels.concernLabel}</FieldLabel>
-            <SelectField id={`${uid}-concern`} value={concern} onChange={setConcern}>
-              {concernOptions.map((o) => (
-                <NativeSelectOption key={o} value={o}>
-                  {o}
-                </NativeSelectOption>
-              ))}
-            </SelectField>
+            <SelectField
+              id={`${uid}-concern`}
+              value={concern}
+              onChange={setConcern}
+              options={concernOptions.map((o) => ({ value: o, label: o }))}
+            />
           </Field>
 
           <Field className="gap-2">
             <FieldLabel htmlFor={`${uid}-language`}>{labels.languageLabel}</FieldLabel>
-            <SelectField id={`${uid}-language`} value={language} onChange={setLanguage}>
-              {languageOptions.map((o) => (
-                <NativeSelectOption key={o} value={o}>
-                  {o}
-                </NativeSelectOption>
-              ))}
-            </SelectField>
+            <SelectField
+              id={`${uid}-language`}
+              value={language}
+              onChange={setLanguage}
+              options={languageOptions.map((o) => ({ value: o, label: o }))}
+            />
           </Field>
         </div>
       </FieldSet>
@@ -317,21 +309,33 @@ function SelectField({
   id,
   value,
   onChange,
-  children,
+  options,
 }: {
   id: string
   value: string
   onChange: (value: string) => void
-  children: React.ReactNode
+  options: { value: string; label: string }[]
 }) {
   return (
-    <NativeSelect
-      className="w-full [&_select]:h-11 [&_select]:bg-background [&_select]:px-4 [&_select]:pr-10 [&_select]:text-base md:[&_select]:h-10 md:[&_select]:text-sm [&_svg]:right-4"
-      id={id}
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-    >
-      {children}
-    </NativeSelect>
+    <Select items={options} value={value} onValueChange={(next) => next != null && onChange(String(next))}>
+      <SelectTrigger
+        id={id}
+        className="w-full min-w-0 bg-background px-4 text-base hover:bg-blush/30 data-popup-open:border-ring data-[size=default]:h-11 md:text-sm md:data-[size=default]:h-10"
+      >
+        <SelectValue className="block! min-w-0 truncate" />
+      </SelectTrigger>
+      {/* Themed list: hairline border instead of a drop shadow; grows to fit long labels, wraps if the screen is narrow. */}
+      <SelectContent className="w-auto max-w-(--available-width) min-w-(--anchor-width) border border-border p-1 shadow-none ring-0">
+        {options.map((o) => (
+          <SelectItem
+            key={o.value}
+            value={o.value}
+            className="py-2.5 pr-9 pl-3 focus:bg-blush/60 data-selected:font-medium [&>span:first-child]:whitespace-normal"
+          >
+            {o.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   )
 }
