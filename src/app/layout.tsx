@@ -24,7 +24,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Absolute base for link-preview images: explicit site URL, else Vercel's production domain, else local dev.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000')
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  openGraph: { type: 'website', siteName: 'Vidhya K', locale: 'en_IN' },
+  twitter: { card: 'summary_large_image' },
   // Site-wide fallback; the home page's own title/description come from its `meta` fixture via generateMetadata.
   title: "Vidhya K · Consultant Psychologist & Therapist",
   description:
