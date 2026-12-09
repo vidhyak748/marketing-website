@@ -65,7 +65,7 @@ export function Services({ anchor, heading, backgroundImage, items }: Props) {
           />
         </div>
 
-        {/* The art is positioned against this wrapper, placed off-centre to the right (cropped by the section's overflow-hidden). */}
+        {/* The art is positioned against this wrapper, placed off-centre to the right. On lg+ it is sized from the grid's height (not width) so it never runs past the section's bottom edge; the mask fades every edge so nothing is ever cut with a hard line. */}
         <div className="relative">
           {art?.url ? (
             <Image
@@ -75,7 +75,7 @@ export function Services({ anchor, heading, backgroundImage, items }: Props) {
               width={art.width ?? 1344}
               height={art.height ?? 768}
               sizes="(min-width: 1024px) 90vw, (min-width: 768px) 130vw, 220vw"
-              className="pointer-events-none absolute top-1/2 left-[70%] -z-10 h-[80%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 mix-blend-multiply select-none [mask-image:radial-gradient(ellipse_closest-side,black_82%,transparent)] md:h-auto md:w-[120%] lg:left-[78%] lg:w-[95%] dark:hidden"
+              className="pointer-events-none absolute top-1/2 left-[70%] -z-10 h-[80%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 mix-blend-multiply select-none [mask-image:radial-gradient(ellipse_closest-side,black_80%,transparent),linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)] [mask-composite:intersect] md:h-auto md:w-[120%] lg:left-[78%] lg:h-[115%] lg:w-auto dark:hidden"
             />
           ) : null}
 
