@@ -322,5 +322,33 @@ export const home: Page = {
       messageTemplate:
         'Hello {practitioner}, I would like to request a session.\n\nName: {name}\nDay: {day}\nTime: {time}\nSession is for: {for}\nMain concern: {concern}\nPreferred language: {language}\n\nPlease let me know if this slot is available. Thank you!',
     },
+    {
+      id: 'contact',
+      blockType: 'contact',
+      anchor: 'contact',
+      heading: {
+        eyebrow: "Let's talk",
+        before: 'Contact for',
+        emphasis: 'appointments',
+        // Invented supporting line (not in the design).
+        description: 'Reach out whichever way feels easiest: a call, an email or a message.',
+      },
+      labels: {
+        phoneLabel: 'Phone',
+        callAction: 'Call',
+        copyPhoneAction: 'Copy number',
+        emailLabel: 'Email',
+        emailAction: 'Write an email',
+        copyEmailAction: 'Copy email',
+        // Invented: button state after copying.
+        copiedLabel: 'Copied',
+      },
+      languages: {
+        // "Sessions in" is invented as a small label; the value and sentence are from the design.
+        label: 'Sessions in',
+        value: 'Malayalam & English',
+        text: 'Sessions are offered in either language, whichever feels most natural for you.',
+      },
+    },
   ],
 }

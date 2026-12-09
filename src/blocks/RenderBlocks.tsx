@@ -4,6 +4,7 @@ import { AboutMe } from '@/blocks/AboutMe/Component'
 import { AppointmentRequest } from '@/blocks/AppointmentRequest/Component'
 import { AreasOfSupport } from '@/blocks/AreasOfSupport/Component'
 import type { BlockContext } from '@/blocks/context'
+import { Contact } from '@/blocks/Contact/Component'
 import { GettingStarted } from '@/blocks/GettingStarted/Component'
 import { Services } from '@/blocks/Services/Component'
 import { SessionTimings } from '@/blocks/SessionTimings/Component'
@@ -21,6 +22,7 @@ const blockComponents: { [K in LayoutBlock['blockType']]: ComponentType<BlockPro
   gettingStarted: GettingStarted,
   sessionTimings: SessionTimings,
   appointmentRequest: AppointmentRequest,
+  contact: Contact,
 }
 
 export function RenderBlocks({ blocks }: { blocks?: Page['layout'] | null }) {

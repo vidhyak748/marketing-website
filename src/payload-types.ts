@@ -10,6 +10,7 @@ export type Tone = 'blush' | 'sand' | 'coral' | 'apricot'
 export interface Config {
   globals: {
     header: Header
+    footer: Footer
     siteSettings: SiteSettings
   }
 }
@@ -252,6 +253,29 @@ export interface AppointmentRequestBlock {
   blockType: 'appointmentRequest'
 }
 
+export interface ContactBlock {
+  /** DOM id for in-page links (defaults to "contact"; the header nav links to "#contact"). */
+  anchor?: string | null
+  heading: SectionHeading
+  labels: {
+    phoneLabel: string
+    callAction: string
+    copyPhoneAction: string
+    emailLabel: string
+    emailAction: string
+    copyEmailAction: string
+    copiedLabel: string
+  }
+  languages: {
+    label: string
+    value: string
+    text?: string | null
+  }
+  id?: string | null
+  blockName?: string | null
+  blockType: 'contact'
+}
+
 /** Union of every block allowed in `Page['layout']`; extend as sections are added. */
 export type LayoutBlock =
   | AboutMeBlock
@@ -260,6 +284,7 @@ export type LayoutBlock =
   | GettingStartedBlock
   | SessionTimingsBlock
   | AppointmentRequestBlock
+  | ContactBlock
 
 export interface Page {
   id: string
@@ -304,12 +329,34 @@ export interface Header {
   createdAt?: string | null
 }
 
+export interface Footer {
+  id: string
+  quote: string
+  /** Plain text. If it contains `crisisPhone`, that number becomes a tel: link. */
+  crisisNote: string
+  crisisPhone?: string | null
+  /** Placeholder: {year} (the current year, filled in by the component). */
+  copyright: string
+  navItems?:
+    | {
+        link: PlainLinkField
+        id?: string | null
+      }[]
+    | null
+  backToTopLabel: string
+  updatedAt?: string | null
+  createdAt?: string | null
+}
+
 export interface SiteSettings {
   id: string
   /** First name used in the request message and copy. */
   practitionerName: string
   /** International format, digits only (no "+"), e.g. "919800000000". Empty = WhatsApp booking disabled. */
   whatsappNumber?: string | null
+  /** Shown and dialled as written, e.g. "+91 82472 21236". */
+  phone?: string | null
+  email?: string | null
   updatedAt?: string | null
   createdAt?: string | null
 }
