@@ -6,7 +6,7 @@ function Container({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="container"
-      className={cn("mx-auto w-full max-w-[120rem] px-5 md:px-8 lg:px-12", className)}
+      className={cn("mx-auto w-full max-w-[120rem] px-7 md:px-12 lg:px-20 xl:px-40", className)}
       {...props}
     />
   )

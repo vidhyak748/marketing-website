@@ -39,7 +39,7 @@ export function AboutMe({ anchor, heading, paragraphs, values, image, highlight 
 
   return (
     <section id={anchor || 'about'} className="bg-cream py-16 md:py-20 lg:py-24">
-      <Container className="grid items-center gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 lg:gap-16 xl:grid-cols-[minmax(0,32rem)_minmax(0,1fr)] xl:gap-20">
+      <Container className="grid items-center gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 lg:gap-16 2xl:grid-cols-[minmax(0,32rem)_minmax(0,1fr)] 2xl:gap-20">
         {/* Image column */}
         <div className="mx-auto w-full max-w-md md:mx-0 md:max-w-none">
           {/* Padding reserves room for the backdrop panel and floating card, so nothing sits outside the column. */}
@@ -86,7 +86,7 @@ export function AboutMe({ anchor, heading, paragraphs, values, image, highlight 
             <SectionHeading
               as="h2"
               heading={heading}
-              className="text-[clamp(2rem,1.2rem+3vw,3.5rem)] leading-[1.1] font-medium tracking-tight text-balance lg:text-wrap"
+              className="text-[clamp(2rem,1.2rem+3vw,3.5rem)] leading-[1.1] font-medium tracking-tight text-balance"
             />
           </div>
 

@@ -34,7 +34,7 @@ export async function Header() {
           className="flex items-center gap-2 justify-self-start rounded-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
           <HugeiconsIcon icon={Leaf01Icon} size={22} strokeWidth={1.75} className="text-terracotta" aria-hidden="true" />
-          <span className="font-serif text-2xl leading-none whitespace-nowrap">{header.brand}</span>
+          <span className="font-serif text-2xl leading-none whitespace-nowrap md:text-xl lg:text-2xl">{header.brand}</span>
         </Link>
 
         <NavigationMenu aria-label="Main" className="hidden justify-self-center md:flex">
@@ -43,7 +43,7 @@ export async function Header() {
               <NavigationMenuItem key={item.href + item.label}>
                 <NavigationMenuLink
                   href={item.href}
-                  className="h-9 rounded-4xl px-2.5 py-2 font-medium lg:px-4"
+                  className="h-9 rounded-4xl px-2 py-2 font-medium lg:px-4"
                 >
                   {item.label}
                 </NavigationMenuLink>
