@@ -263,35 +263,38 @@ export function AppointmentForm({
       </FieldSet>
 
       <div className="flex flex-col gap-3">
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <Button type="submit" size="lg" className="h-11 w-full px-6 sm:w-auto md:h-10">
-            <HugeiconsIcon icon={MessageCircleIcon} strokeWidth={2} data-icon="inline-start" />
-            {labels.sendButton}
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="lg"
-            onClick={handleCopy}
-            className={cn('h-11 w-full bg-background px-6 sm:w-auto md:h-10', copied && 'border-primary/40')}
-          >
-            <HugeiconsIcon
-              icon={copied ? CheckmarkCircle02Icon : Copy01Icon}
-              strokeWidth={2}
-              data-icon="inline-start"
-            />
-            {copied ? labels.copiedButton : labels.copyButton}
-          </Button>
+        {/* Helper sits left, actions right (primary rightmost) on lg+; on phones the
+            primary stacks on top via flex-col-reverse while DOM/tab order stays Copy -> Send. */}
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+          <p className="order-last text-sm text-muted-foreground lg:order-none">{labels.helperText}</p>
+          <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              onClick={handleCopy}
+              className={cn('h-11 w-full bg-background px-6 sm:w-auto md:h-10', copied && 'border-primary/40')}
+            >
+              <HugeiconsIcon
+                icon={copied ? CheckmarkCircle02Icon : Copy01Icon}
+                strokeWidth={2}
+                data-icon="inline-start"
+              />
+              {copied ? labels.copiedButton : labels.copyButton}
+            </Button>
+            <Button type="submit" size="lg" className="h-11 w-full px-6 sm:w-auto md:h-10">
+              <HugeiconsIcon icon={MessageCircleIcon} strokeWidth={2} data-icon="inline-start" />
+              {labels.sendButton}
+            </Button>
+          </div>
         </div>
-
-        <p className="text-sm text-muted-foreground">{labels.helperText}</p>
 
         {/* Polite announcement for the copy confirmation; the visible feedback is the button label. */}
         <p role="status" className="sr-only">
           {copied ? labels.copiedButton : ''}
         </p>
         {notice ? (
-          <p role="alert" className="text-sm text-destructive">
+          <p role="alert" className="text-sm text-destructive lg:text-right">
             {notice.text}
           </p>
         ) : null}
