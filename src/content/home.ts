@@ -148,5 +148,96 @@ export const home: Page = {
         link: { type: 'custom', url: '#appointment', label: 'Book a session' },
       },
     },
+    {
+      id: 'services',
+      blockType: 'services',
+      anchor: 'services',
+      heading: {
+        eyebrow: 'What you can expect',
+        before: 'Services',
+        emphasis: 'offered',
+      },
+      backgroundImage: {
+        id: 'services-bg',
+        alt: '',
+        url: '/media/services-bg.webp',
+        width: 1344,
+        height: 768,
+        createdAt: '2026-12-09T00:00:00.000Z',
+        updatedAt: '2026-12-09T00:00:00.000Z',
+      },
+      items: [
+        {
+          id: 'counselling',
+          title: 'Individual Counselling',
+          description: 'One-to-one sessions in a private, unhurried space to explore what you are feeling and why.',
+          icon: 'counselling',
+          tone: 'blush',
+        },
+        {
+          id: 'support',
+          title: 'Psychological Support',
+          description: 'Steady, compassionate support through stressful, uncertain or emotionally heavy periods.',
+          icon: 'support',
+          tone: 'sand',
+        },
+        {
+          id: 'cbt',
+          title: 'CBT & Mindfulness Based Techniques',
+          description:
+            'Practical, evidence-based tools to understand thought patterns, calm the mind and build lasting coping skills.',
+          icon: 'cbt',
+          tone: 'coral',
+          featured: true,
+          featuredLabel: 'Core approach',
+        },
+        {
+          id: 'child',
+          title: 'Child and Adolescent Guidance',
+          description: 'Age-appropriate support for emotional, developmental and school-related concerns.',
+          icon: 'child',
+          tone: 'apricot',
+        },
+        {
+          id: 'parent',
+          title: 'Parent Counselling',
+          description: "Guidance for parents to understand their child's needs and respond with confidence and care.",
+          icon: 'parent',
+          tone: 'blush',
+        },
+        {
+          id: 'behaviour',
+          title: 'Behavioural Intervention',
+          description: 'Structured strategies to understand behaviour and encourage positive, lasting change.',
+          icon: 'behaviour',
+          tone: 'sand',
+        },
+      ],
+    },
+    {
+      id: 'getting-started',
+      blockType: 'gettingStarted',
+      heading: {
+        before: 'Getting started is',
+        emphasis: 'simple',
+      },
+      steps: [
+        {
+          id: 'reach-out',
+          title: 'Reach out',
+          description: 'Send a request on WhatsApp, call or write an email. Share a little about what you are looking for.',
+        },
+        {
+          id: 'choose-time',
+          title: 'Choose a time',
+          description: 'Pick a one-hour slot that suits you, on weekday evenings or across the weekend.',
+        },
+        {
+          id: 'begin',
+          title: 'Begin your session',
+          description: 'Meet in a calm, confidential space in Malayalam or English and set the pace together.',
+        },
+      ],
+    },
   ],
 }

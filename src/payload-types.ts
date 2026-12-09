@@ -150,8 +150,42 @@ export interface AreasOfSupportBlock {
   blockType: 'areasOfSupport'
 }
 
+export interface ServicesBlock {
+  /** DOM id for in-page links (defaults to "services"). */
+  anchor?: string | null
+  heading: SectionHeading
+  /** Decorative artwork behind the cards. */
+  backgroundImage?: (string | null) | Media
+  items: {
+    title: string
+    description: string
+    icon: 'counselling' | 'support' | 'cbt' | 'child' | 'parent' | 'behaviour'
+    tone: Tone
+    featured?: boolean | null
+    featuredLabel?: string | null
+    id?: string | null
+  }[]
+  id?: string | null
+  blockName?: string | null
+  blockType: 'services'
+}
+
+export interface GettingStartedBlock {
+  /** Optional DOM id for in-page links. */
+  anchor?: string | null
+  heading: SectionHeading
+  steps: {
+    title: string
+    description: string
+    id?: string | null
+  }[]
+  id?: string | null
+  blockName?: string | null
+  blockType: 'gettingStarted'
+}
+
 /** Union of every block allowed in `Page['layout']`; extend as sections are added. */
-export type LayoutBlock = AboutMeBlock | AreasOfSupportBlock
+export type LayoutBlock = AboutMeBlock | AreasOfSupportBlock | ServicesBlock | GettingStartedBlock
 
 export interface Page {
   id: string
