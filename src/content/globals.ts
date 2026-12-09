@@ -17,6 +17,15 @@ export const header: Config['globals']['header'] = {
 
 export const footer: Config['globals']['footer'] = {
   id: 'footer',
+  illustration: {
+    id: 'footer-hands',
+    alt: '',
+    url: '/media/footer-hands.webp',
+    width: 637,
+    height: 640,
+    createdAt: '2026-12-09T00:00:00.000Z',
+    updatedAt: '2026-12-09T00:00:00.000Z',
+  },
   quote: "Seeking support isn't a sign of weakness. It's an act of self-understanding.",
   crisisNote:
     'If you are in immediate danger or crisis, please contact your local emergency services or call Tele-MANAS on 14416. Counselling here is not an emergency service.',

@@ -339,6 +339,8 @@ export interface Header {
 
 export interface Footer {
   id: string
+  /** Decorative; rendered with empty alt. */
+  illustration?: Media | null
   quote: string
   /** Plain text. If it contains `crisisPhone`, that number becomes a tel: link. */
   crisisNote: string

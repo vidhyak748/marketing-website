@@ -5,6 +5,12 @@ export const Footer = {
   slug: 'footer',
   access: { read: () => true },
   fields: [
+    {
+      name: 'illustration',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { description: 'Optional decorative artwork above the quote (transparent image).' },
+    },
     { name: 'quote', type: 'text', required: true, admin: { description: 'Closing line, shown in the serif italic.' } },
     {
       name: 'crisisNote',

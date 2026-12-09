@@ -1,6 +1,7 @@
 import { HugeiconsIcon } from '@hugeicons/react'
 import { ArrowUp02Icon, InformationCircleIcon } from '@hugeicons/core-free-icons'
 import { cacheLife } from 'next/cache'
+import Image from 'next/image'
 
 import { Container } from '@/components/container'
 import type { PlainLinkField } from '@/payload-types'
@@ -48,6 +49,17 @@ export async function Footer() {
   return (
     <footer className="border-t border-border bg-cream">
       <Container className="flex flex-col items-center pt-14 pb-8 text-center md:pt-16 lg:pt-20">
+        {footer.illustration?.url ? (
+          <Image
+            src={footer.illustration.url}
+            alt=""
+            aria-hidden="true"
+            width={footer.illustration.width ?? 637}
+            height={footer.illustration.height ?? 640}
+            sizes="(min-width: 1024px) 224px, (min-width: 768px) 192px, 160px"
+            className="pointer-events-none mb-6 h-auto w-40 select-none md:mb-8 md:w-48 lg:w-56"
+          />
+        ) : null}
         <p className="max-w-3xl font-serif text-[clamp(1.875rem,1rem+2.6vw,3.25rem)] leading-[1.12] text-balance italic">
           {footer.quote}
         </p>
