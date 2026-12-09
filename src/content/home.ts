@@ -80,5 +80,38 @@ export const home: Page = {
       },
     ],
   },
-  layout: [],
+  layout: [
+    {
+      id: 'about',
+      blockType: 'aboutMe',
+      anchor: 'about',
+      heading: {
+        eyebrow: 'A little about me',
+        before: 'A calm,',
+        emphasis: 'personal space',
+        after: 'to talk things through',
+      },
+      paragraphs: [
+        {
+          id: 'intro',
+          text: 'I am a Consultant Psychologist with an MSc in Clinical Psychology and experience supporting people through emotional, behavioural, developmental and psychological challenges.',
+        },
+        {
+          id: 'approach',
+          text: 'I believe everyone deserves a safe, non-judgmental place to express themselves, understand their emotions and work towards personal growth. My approach starts with understanding you as an individual and offering support shaped around your needs.',
+        },
+      ],
+      values: [
+        { id: 'safe', label: 'Safe', tone: 'blush' },
+        { id: 'supportive', label: 'Supportive', tone: 'sand' },
+        { id: 'non-judgmental', label: 'Non-judgmental', tone: 'blush' },
+        { id: 'personalised', label: 'Personalised', tone: 'sand' },
+      ],
+      image: null,
+      highlight: {
+        title: 'MSc Clinical Psychology',
+        text: 'Consultant Psychologist · Malayalam & English',
+      },
+    },
+  ],
 }

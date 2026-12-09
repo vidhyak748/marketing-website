@@ -2,7 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { cn } from '@/lib/utils'
 import type { StatTileBlock } from '@/payload-types'
 
-import { toneClasses } from './tones'
+import { toneClasses } from '@/lib/tones'
 
 type Props = Omit<StatTileBlock, 'blockType' | 'id' | 'blockName'> & { className?: string }
 

@@ -1,9 +1,12 @@
 import type { ComponentType } from 'react'
 
-import type { LayoutBlockPlaceholder, Page } from '@/payload-types'
+import { AboutMe } from '@/blocks/AboutMe/Component'
+import type { LayoutBlock, Page } from '@/payload-types'
 
-// Registry: blockType -> component. Empty until the first layout block is built.
-const blockComponents: Partial<Record<LayoutBlockPlaceholder['blockType'], ComponentType<LayoutBlockPlaceholder>>> = {}
+// Registry: blockType -> component.
+const blockComponents: { [K in LayoutBlock['blockType']]: ComponentType<Extract<LayoutBlock, { blockType: K }>> } = {
+  aboutMe: AboutMe,
+}
 
 export function RenderBlocks({ blocks }: { blocks?: Page['layout'] | null }) {
   if (!blocks?.length) return null

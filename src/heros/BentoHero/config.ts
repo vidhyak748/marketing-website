@@ -1,9 +1,4 @@
-const toneOptions = [
-  { label: 'Blush', value: 'blush' },
-  { label: 'Sand', value: 'sand' },
-  { label: 'Coral', value: 'coral' },
-  { label: 'Apricot', value: 'apricot' },
-]
+import { toneOptions } from '@/fields/tone'
 
 export const ApproachTile = {
   slug: 'approachTile',

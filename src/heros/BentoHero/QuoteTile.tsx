@@ -2,7 +2,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 import type { QuoteTileBlock } from '@/payload-types'
 
-import { toneClasses } from './tones'
+import { toneClasses } from '@/lib/tones'
 
 type Props = Omit<QuoteTileBlock, 'blockType' | 'id' | 'blockName'> & { className?: string }
 

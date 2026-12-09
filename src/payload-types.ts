@@ -84,16 +84,46 @@ export type HeroTile = ApproachTileBlock | StatTileBlock | FeatureChipBlock | Qu
 
 /* --------------------------------- Pages -------------------------------- */
 
-/**
- * Placeholder until the first `layout` block exists. Replace with the union of
- * block interfaces (e.g. `AreasOfSupportBlock | ServicesBlock`) when the first
- * section is added, and register it in `RenderBlocks.tsx`.
- */
-export interface LayoutBlockPlaceholder {
+/** Shaped like Payload's generated `Media` (the `media` upload collection). */
+export interface Media {
+  id: string
+  alt: string
+  url?: string | null
+  width?: number | null
+  height?: number | null
+  updatedAt: string
+  createdAt: string
+}
+
+export interface AboutMeBlock {
+  /** DOM id for in-page links (defaults to "about"). */
+  anchor?: string | null
+  heading: SectionHeading
+  paragraphs?:
+    | {
+        text: string
+        id?: string | null
+      }[]
+    | null
+  values?:
+    | {
+        label: string
+        tone: Tone
+        id?: string | null
+      }[]
+    | null
+  image?: (string | null) | Media
+  highlight?: {
+    title?: string | null
+    text?: string | null
+  }
   id?: string | null
   blockName?: string | null
-  blockType: 'placeholder'
+  blockType: 'aboutMe'
 }
+
+/** Union of every block allowed in `Page['layout']`; extend as sections are added. */
+export type LayoutBlock = AboutMeBlock
 
 export interface Page {
   id: string
@@ -111,7 +141,7 @@ export interface Page {
       | null
     tiles?: HeroTile[] | null
   }
-  layout: LayoutBlockPlaceholder[]
+  layout: LayoutBlock[]
   meta?: {
     title?: string | null
     description?: string | null
