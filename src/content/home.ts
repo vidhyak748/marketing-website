@@ -71,7 +71,7 @@ export const home: Page = {
       emphasis: 'navigate emotions',
       after: 'and grow at your own pace',
       description:
-        'Compassionate, personalised psychological support for individuals and adolescents — in Malayalam or English, seven days a week.',
+        'Compassionate, personalised psychological support for adults and adolescents — in Malayalam or English, seven days a week.',
     },
     links: [
       {
@@ -160,6 +160,7 @@ export const home: Page = {
         { id: 'supportive', label: 'Supportive', tone: 'sand' },
         { id: 'non-judgmental', label: 'Non-judgmental', tone: 'blush' },
         { id: 'personalised', label: 'Personalised', tone: 'sand' },
+        { id: 'active-listening', label: 'Active listening', tone: 'blush' },
       ],
       image: {
         id: 'about-portrait',
@@ -214,11 +215,9 @@ export const home: Page = {
         {
           id: 'individual',
           title: 'Individual Therapy',
-          description: 'One-to-one, one-hour sessions in a private, unhurried space to explore what you are feeling and why.',
+          description: 'One-to-one psychological support',
           icon: 'counselling',
           tone: 'coral',
-          featured: true,
-          featuredLabel: 'One-to-one',
         },
         {
           id: 'adolescent',
@@ -254,17 +253,20 @@ export const home: Page = {
         {
           id: 'reach-out',
           title: 'Reach out',
-          description: 'Send a request on WhatsApp, call or write an email. Share a little about what you are looking for.',
+          description:
+            'Send a request on WhatsApp, give a call or write an email. Share a little about what you are looking for, and Vidhya will reply to plan the next step with you.',
         },
         {
           id: 'choose-time',
           title: 'Choose a time',
-          description: 'Pick a one-hour slot that suits you — 11 AM to 7 PM on weekdays, or until 10 PM at weekends.',
+          description:
+            'Pick a one-hour slot that suits you, from 11 AM to 7 PM on weekdays or until 10 PM at weekends. Sessions run every day, so choose what fits your week.',
         },
         {
           id: 'begin',
           title: 'Begin your session',
-          description: 'Begin in a calm, confidential setting, in Malayalam or English, and set the pace together.',
+          description:
+            'Start with a conversation. Share what you are experiencing in a supportive space where you can feel heard and understood. Sessions are available in Malayalam and English.',
         },
       ],
     },
