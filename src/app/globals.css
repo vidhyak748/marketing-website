@@ -57,93 +57,104 @@
 }
 
 :root {
+  /*
+    Pistachio & ivory theme (client, 2026-12-10; tuned the same day).
+    The first pass used pistachio at full strength (#A9D39E) and a yellow ivory (#FFFFE3); on cards it was
+    harsh. These values keep the lightness/chroma ladder of the original warm palette (pale, low-chroma
+    surfaces; one stronger accent) and only change the hue: pistachio ~137deg, ivory ~100deg (near #FFFFF0).
+    WCAG AA checked: foreground >= 11.4:1, muted-foreground >= 5.6:1, deep-pistachio accent >= 4.6:1 on
+    every surface.
+  */
   /* Surfaces */
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.242 0.026 30.9);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.242 0.026 30.9);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.242 0.026 30.9);
-  /* Primary = espresso (dark pill buttons / active day chips) */
-  --primary: oklch(0.242 0.026 30.9);
-  --primary-foreground: oklch(0.979 0.011 45.7);
-  /* Secondary = blush, Accent = sand */
-  --secondary: oklch(0.937 0.03 38.6);
-  --secondary-foreground: oklch(0.242 0.026 30.9);
-  --muted: oklch(0.979 0.011 45.7);
-  --muted-foreground: oklch(0.455 0.04 34.5);
-  --accent: oklch(0.948 0.031 72.2);
-  --accent-foreground: oklch(0.242 0.026 30.9);
+  --background: oklch(0.995 0.007 100); /* ivory white        #FEFEF8 */
+  --foreground: oklch(0.255 0.028 150); /* deep green ink     #18271C */
+  --card: oklch(0.995 0.007 100);
+  --card-foreground: oklch(0.255 0.028 150);
+  --popover: oklch(0.995 0.007 100);
+  --popover-foreground: oklch(0.255 0.028 150);
+  /* Primary = forest (dark pill buttons / active day chips) */
+  --primary: oklch(0.31 0.045 150);
+  --primary-foreground: oklch(0.985 0.012 100);
+  /* Secondary = pistachio mist, Accent = ivory linen */
+  --secondary: oklch(0.947 0.028 137);
+  --secondary-foreground: oklch(0.255 0.028 150);
+  --muted: oklch(0.979 0.016 100);
+  --muted-foreground: oklch(0.44 0.035 148);
+  --accent: oklch(0.955 0.026 98);
+  --accent-foreground: oklch(0.255 0.028 150);
   --destructive: oklch(0.577 0.215 27.3);
-  --border: oklch(0.917 0.034 43.5);
-  --input: oklch(0.917 0.034 43.5);
-  --ring: oklch(0.754 0.119 35.8);
-  /* Chart: petal, coral, apricot, terracotta, soft brown */
-  --chart-1: oklch(0.754 0.119 35.8);
-  --chart-2: oklch(0.875 0.065 37.5);
-  --chart-3: oklch(0.894 0.057 65.3);
-  --chart-4: oklch(0.593 0.138 34.9);
-  --chart-5: oklch(0.455 0.04 34.5);
+  --border: oklch(0.915 0.024 120); /* #E1E6D4 */
+  --input: oklch(0.915 0.024 120);
+  --ring: oklch(0.76 0.085 140);
+  /* Chart: pistachio, soft pistachio, celery, deep pistachio, moss */
+  --chart-1: oklch(0.76 0.085 140);
+  --chart-2: oklch(0.892 0.052 137);
+  --chart-3: oklch(0.918 0.04 112);
+  --chart-4: oklch(0.48 0.08 145);
+  --chart-5: oklch(0.44 0.035 148);
   --radius: 0.875rem;
-  --sidebar: oklch(0.979 0.011 45.7);
-  --sidebar-foreground: oklch(0.242 0.026 30.9);
-  --sidebar-primary: oklch(0.242 0.026 30.9);
-  --sidebar-primary-foreground: oklch(0.979 0.011 45.7);
-  --sidebar-accent: oklch(0.937 0.03 38.6);
-  --sidebar-accent-foreground: oklch(0.242 0.026 30.9);
-  --sidebar-border: oklch(0.917 0.034 43.5);
-  --sidebar-ring: oklch(0.754 0.119 35.8);
+  --sidebar: oklch(0.979 0.016 100);
+  --sidebar-foreground: oklch(0.255 0.028 150);
+  --sidebar-primary: oklch(0.31 0.045 150);
+  --sidebar-primary-foreground: oklch(0.985 0.012 100);
+  --sidebar-accent: oklch(0.947 0.028 137);
+  --sidebar-accent-foreground: oklch(0.255 0.028 150);
+  --sidebar-border: oklch(0.915 0.024 120);
+  --sidebar-ring: oklch(0.76 0.085 140);
 
-  /* Brand palette from the design reference */
-  --cream: oklch(0.979 0.011 45.7); /* section background  #FFF6F2 */
-  --blush: oklch(0.937 0.03 38.6); /* light pink card     #FDE4DC */
-  --sand: oklch(0.948 0.031 72.2); /* light cream card    #FBEBD8 */
-  --coral: oklch(0.875 0.065 37.5); /* salmon card         #FDC8B8 */
-  --apricot: oklch(0.894 0.057 65.3); /* apricot card        #F7D5B5 */
-  --petal: oklch(0.754 0.119 35.8); /* flower icons        #F0937A */
-  --terracotta: oklch(0.593 0.138 34.9); /* eyebrow / italic labels #C25B42 */
+  /*
+    Brand palette. Token names are kept from the first (warm) design because they are also the
+    CMS `tone` select values ('blush' | 'sand' | 'coral' | 'apricot'); the comments give today's colour.
+  */
+  --cream: oklch(0.979 0.016 100); /* section band: ivory           #FAF9ED */
+  --blush: oklch(0.947 0.028 137); /* light card: pistachio mist    #E5F2E0 */
+  --sand: oklch(0.955 0.026 98); /* light card: ivory linen         #F4F1DD */
+  --coral: oklch(0.892 0.052 137); /* stronger card: soft pistachio #CCE4C2 */
+  --apricot: oklch(0.918 0.04 112); /* mid card: pistachio cream     #E4E7C9 */
+  --petal: oklch(0.76 0.085 140); /* dots / highlights: pistachio    #95BF8B */
+  --terracotta: oklch(0.48 0.08 145); /* eyebrows / icons: deep pistachio #3F6A41 */
 }
 
 .dark {
-  --background: oklch(0.205 0.019 30.4);
-  --foreground: oklch(0.965 0.014 45.7);
-  --card: oklch(0.247 0.023 32.4);
-  --card-foreground: oklch(0.965 0.014 45.7);
-  --popover: oklch(0.247 0.023 32.4);
-  --popover-foreground: oklch(0.965 0.014 45.7);
-  --primary: oklch(0.875 0.065 37.5);
-  --primary-foreground: oklch(0.242 0.026 30.9);
-  --secondary: oklch(0.302 0.025 34.4);
-  --secondary-foreground: oklch(0.965 0.014 45.7);
-  --muted: oklch(0.275 0.024 33);
-  --muted-foreground: oklch(0.774 0.033 40);
-  --accent: oklch(0.302 0.025 34.4);
-  --accent-foreground: oklch(0.965 0.014 45.7);
+  --background: oklch(0.2 0.02 150);
+  --foreground: oklch(0.97 0.025 106);
+  --card: oklch(0.245 0.025 150);
+  --card-foreground: oklch(0.97 0.025 106);
+  --popover: oklch(0.245 0.025 150);
+  --popover-foreground: oklch(0.97 0.025 106);
+  --primary: oklch(0.823 0.085 139.2);
+  --primary-foreground: oklch(0.255 0.03 150);
+  --secondary: oklch(0.3 0.03 148);
+  --secondary-foreground: oklch(0.97 0.025 106);
+  --muted: oklch(0.27 0.028 148);
+  --muted-foreground: oklch(0.8 0.04 130);
+  --accent: oklch(0.3 0.03 148);
+  --accent-foreground: oklch(0.97 0.025 106);
   --destructive: oklch(0.704 0.191 22.2);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.754 0.119 35.8);
-  --chart-1: oklch(0.754 0.119 35.8);
-  --chart-2: oklch(0.875 0.065 37.5);
-  --chart-3: oklch(0.894 0.057 65.3);
-  --chart-4: oklch(0.693 0.138 34.9);
-  --chart-5: oklch(0.774 0.033 40);
-  --sidebar: oklch(0.247 0.023 32.4);
-  --sidebar-foreground: oklch(0.965 0.014 45.7);
-  --sidebar-primary: oklch(0.875 0.065 37.5);
-  --sidebar-primary-foreground: oklch(0.242 0.026 30.9);
-  --sidebar-accent: oklch(0.302 0.025 34.4);
-  --sidebar-accent-foreground: oklch(0.965 0.014 45.7);
+  --ring: oklch(0.7 0.11 146);
+  --chart-1: oklch(0.7 0.11 146);
+  --chart-2: oklch(0.823 0.085 139.2);
+  --chart-3: oklch(0.9 0.065 122);
+  --chart-4: oklch(0.6 0.1 148);
+  --chart-5: oklch(0.8 0.04 130);
+  --sidebar: oklch(0.245 0.025 150);
+  --sidebar-foreground: oklch(0.97 0.025 106);
+  --sidebar-primary: oklch(0.823 0.085 139.2);
+  --sidebar-primary-foreground: oklch(0.255 0.03 150);
+  --sidebar-accent: oklch(0.3 0.03 148);
+  --sidebar-accent-foreground: oklch(0.97 0.025 106);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.754 0.119 35.8);
+  --sidebar-ring: oklch(0.7 0.11 146);
 
-  --cream: oklch(0.247 0.023 32.4);
-  --blush: oklch(0.32 0.03 34);
-  --sand: oklch(0.33 0.032 62);
-  --coral: oklch(0.42 0.06 36);
-  --apricot: oklch(0.4 0.055 62);
-  --petal: oklch(0.754 0.119 35.8);
-  --terracotta: oklch(0.754 0.119 35.8);
+  --cream: oklch(0.245 0.025 150);
+  --blush: oklch(0.31 0.035 145);
+  --sand: oklch(0.32 0.035 110);
+  --coral: oklch(0.42 0.06 142);
+  --apricot: oklch(0.4 0.05 122);
+  --petal: oklch(0.7 0.11 146);
+  --terracotta: oklch(0.78 0.1 146);
 }
 
 @layer base {

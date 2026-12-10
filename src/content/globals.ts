@@ -30,7 +30,7 @@ export const footer: Config['globals']['footer'] = {
   illustration: {
     id: 'footer-hands',
     alt: '',
-    url: '/media/footer-hands.webp',
+    url: '/media/footer-hands-tonal-v2.webp',
     width: 637,
     height: 640,
     createdAt: '2026-12-09T00:00:00.000Z',

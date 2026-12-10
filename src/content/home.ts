@@ -34,7 +34,7 @@ export const home: Page = {
         image: {
           id: 'hero-petal',
           alt: '',
-          url: '/media/hero-petal.webp',
+          url: '/media/hero-petal-tonal.webp',
           width: 320,
           height: 320,
           createdAt: '2026-12-09T00:00:00.000Z',
@@ -46,7 +46,7 @@ export const home: Page = {
         image: {
           id: 'hero-blossom',
           alt: '',
-          url: '/media/hero-blossom.webp',
+          url: '/media/hero-blossom-tonal.webp',
           width: 320,
           height: 320,
           createdAt: '2026-12-09T00:00:00.000Z',
@@ -58,7 +58,7 @@ export const home: Page = {
         image: {
           id: 'hero-star',
           alt: '',
-          url: '/media/hero-star.webp',
+          url: '/media/hero-star-tonal.webp',
           width: 320,
           height: 320,
           createdAt: '2026-12-09T00:00:00.000Z',
@@ -205,7 +205,7 @@ export const home: Page = {
       backgroundImage: {
         id: 'services-bg',
         alt: '',
-        url: '/media/services-bg.webp',
+        url: '/media/services-bg-tonal.webp',
         width: 1344,
         height: 768,
         createdAt: '2026-12-09T00:00:00.000Z',
