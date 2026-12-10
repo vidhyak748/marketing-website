@@ -2,7 +2,17 @@ import type { Config } from '@/payload-types'
 
 export const header: Config['globals']['header'] = {
   id: 'header',
-  brand: 'Vidhya K',
+  brand: 'Unfolding Within',
+  byline: 'by Vidhya K',
+  logo: {
+    id: 'brand-mark',
+    alt: 'Unfolding Within logo',
+    url: '/media/brand-mark.webp',
+    width: 401,
+    height: 401,
+    createdAt: '2026-12-10T00:00:00.000Z',
+    updatedAt: '2026-12-10T00:00:00.000Z',
+  },
   navItems: [
     { id: 'about', link: { type: 'custom', url: '#about', label: 'About' } },
     { id: 'support', link: { type: 'custom', url: '#support', label: 'Support' } },

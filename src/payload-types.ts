@@ -325,7 +325,12 @@ export interface Page {
 
 export interface Header {
   id: string
+  /** Brand name shown in the header, e.g. "Unfolding Within". */
   brand: string
+  /** Small line under the brand name, e.g. "by Vidhya K". */
+  byline?: string | null
+  /** Logo mark shown before the brand name (rendered as-is, never tinted). */
+  logo?: (string | null) | Media
   navItems?:
     | {
         link: PlainLinkField

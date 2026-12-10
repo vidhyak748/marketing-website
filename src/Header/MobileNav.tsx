@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import * as React from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
@@ -20,14 +21,17 @@ import {
 
 type MobileNavLink = { label: string; href: string; newTab?: boolean | null }
 
+type MobileNavLogo = { url?: string | null; width?: number | null; height?: number | null }
+
 type MobileNavProps = {
   brand: string
+  logo?: MobileNavLogo | null
   items: MobileNavLink[]
   cta: MobileNavLink | null
 }
 
 /** Mobile (<md) navigation: a Sheet that closes itself when a link is tapped. */
-function MobileNav({ brand, items, cta }: MobileNavProps) {
+function MobileNav({ brand, logo, items, cta }: MobileNavProps) {
   const [open, setOpen] = React.useState(false)
   const close = () => setOpen(false)
 
@@ -40,7 +44,17 @@ function MobileNav({ brand, items, cta }: MobileNavProps) {
       </SheetTrigger>
       <SheetContent side="right">
         <SheetHeader className="pr-14">
-          <SheetTitle className="font-heading text-lg font-bold tracking-tight">
+          <SheetTitle className="flex items-center gap-2 font-heading text-lg leading-none font-bold tracking-tight">
+            {logo?.url ? (
+              <Image
+                src={logo.url}
+                alt=""
+                width={logo.width ?? 401}
+                height={logo.height ?? 401}
+                sizes="40px"
+                className="size-10 shrink-0 object-contain"
+              />
+            ) : null}
             {brand}
           </SheetTitle>
           <SheetDescription className="sr-only">Site navigation</SheetDescription>
