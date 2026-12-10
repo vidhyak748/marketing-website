@@ -13,41 +13,45 @@ import { getPage } from '@/utilities/getPage'
  *
  * To regenerate after the name/phone/credentials change: copy this file to `src/app/opengraph-image.tsx`,
  * open http://localhost:3000/opengraph-image, save it, convert with
- *   magick card.png -background '#FFF6F2' -flatten -quality 86 -strip src/app/opengraph-image.jpg
+ *   magick card.png -background '#FAF9ED' -flatten -quality 86 -strip src/app/opengraph-image.jpg
  * and delete the copied .tsx again.
  */
 
-export const alt = 'Vidhya K, Consultant Psychologist & Therapist: contact and session details'
+export const alt = 'Unfolding Within by Vidhya K, Consultant Psychologist & Therapist: contact and session details'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
-// Theme colours (hex equivalents of the globals.css tokens; Satori has no CSS variables).
+// Theme colours (hex equivalents of the globals.css pistachio & ivory tokens; Satori has no CSS variables).
 const color = {
-  cream: '#FFF6F2',
-  blush: '#FDE4DC',
-  coral: '#FDC8B8',
-  terracotta: '#C25B42',
-  foreground: '#2B1D19',
-  muted: '#6E534B',
+  cream: '#FAF9ED', // ivory section band
+  blush: '#E5F2E0', // pistachio mist
+  coral: '#CCE4C2', // soft pistachio
+  terracotta: '#3F6A41', // deep pistachio
+  foreground: '#18271C', // deep green ink
+  primary: '#1C3723', // forest (pill buttons)
+  muted: '#445946',
 }
 
 const asset = (file: string) => readFile(join(process.cwd(), 'src/app/_og', file))
 
 export default async function Image() {
-  const [jakarta700, jakarta500, serifItalic, flower, header, settings, page] = await Promise.all([
+  const [jakarta700, jakarta500, serifItalic, flower, mark, header, settings, page] = await Promise.all([
     asset('plus-jakarta-sans-latin-700-normal.woff'),
     asset('plus-jakarta-sans-latin-500-normal.woff'),
     asset('instrument-serif-latin-400-italic.woff'),
-    asset('flower.png'),
+    asset('flower-tonal.png'),
+    asset('brand-mark.png'),
     getGlobal('header'),
     getGlobal('siteSettings'),
     getPage('home'),
   ])
 
   // Badge is "Name · Degree · Role" — reuse its parts instead of repeating the copy here.
-  const [, degree, role] = (page?.hero.badge ?? '').split(' · ')
+  const [name, degree, role] = (page?.hero.badge ?? '').split(' · ')
   const heading = page?.hero.heading
+  const tagline = heading ? [heading.before, heading.emphasis, heading.after].filter(Boolean).join(' ') : ''
   const flowerSrc = `data:image/png;base64,${flower.toString('base64')}`
+  const markSrc = `data:image/png;base64,${mark.toString('base64')}`
 
   return new ImageResponse(
     (
@@ -82,26 +86,22 @@ export default async function Image() {
           }}
         >
           <div style={{ display: 'flex', flexDirection: 'column' }}>
-            {role ? (
-              <div style={{ fontFamily: 'Serif', fontStyle: 'italic', fontSize: 36, color: color.terracotta, lineHeight: 1 }}>{role}</div>
-            ) : null}
-            <div style={{ fontSize: 96, fontWeight: 700, letterSpacing: -3, lineHeight: 1, marginTop: 14 }}>
-              {header.brand}
+            {/* Brand: logo mark + name, as in the site header */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+              <img src={markSrc} alt="" width={54} height={54} />
+              <div style={{ fontSize: 30, fontWeight: 700, letterSpacing: -0.6, lineHeight: 1 }}>{header.brand}</div>
             </div>
-            {heading ? (
-              <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  fontFamily: 'Serif',
-                  fontStyle: 'italic',
-                  fontSize: 40,
-                  lineHeight: 1.15,
-                  marginTop: 18,
-                }}
-              >
-                <span>{[heading.before, heading.emphasis].filter(Boolean).join(' ')}</span>
-                {heading.after ? <span>{heading.after}</span> : null}
+            {name ? (
+              <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: -3, lineHeight: 1, marginTop: 28 }}>{name}</div>
+            ) : null}
+            {role ? (
+              <div style={{ fontFamily: 'Serif', fontStyle: 'italic', fontSize: 34, color: color.terracotta, lineHeight: 1, marginTop: 12 }}>
+                {role}
+              </div>
+            ) : null}
+            {tagline ? (
+              <div style={{ display: 'flex', fontFamily: 'Serif', fontStyle: 'italic', fontSize: 34, lineHeight: 1.18, marginTop: 20, color: color.muted, maxWidth: 600 }}>
+                {tagline}
               </div>
             ) : null}
           </div>
@@ -118,7 +118,7 @@ export default async function Image() {
                     whiteSpace: 'nowrap',
                     flexShrink: 0,
                     borderRadius: 999,
-                    background: 'rgba(255,255,255,0.75)',
+                    background: 'rgba(255,255,255,0.7)',
                     border: `1.5px solid ${color.coral}`,
                     color: color.muted,
                   }}
@@ -140,7 +140,7 @@ export default async function Image() {
                     whiteSpace: 'nowrap',
                     flexShrink: 0,
                     borderRadius: 999,
-                    background: color.foreground,
+                    background: color.primary,
                     color: color.cream,
                     fontSize: 34,
                     fontWeight: 700,
