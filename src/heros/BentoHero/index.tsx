@@ -79,9 +79,7 @@ export function BentoHero({ badge, heading, links, ornaments, tiles }: Page['her
             <SectionHeading
               as="h1"
               heading={heading}
-              className="max-w-[16em] text-[2.2rem] sm:text-[clamp(2.25rem,1.25rem+4.5vw,4.5rem)] leading-[1.08] font-medium tracking-tight text-balance sm:text-wrap"
-              emphasisClassName="sm:whitespace-nowrap"
-              afterClassName="sm:whitespace-nowrap"
+              className="max-w-[16em] text-[2.2rem] sm:text-[clamp(2.25rem,1.25rem+4.5vw,4.5rem)] leading-[1.08] font-medium tracking-tight text-balance"
               reveal={{ on: 'mount', delay: 0.12 }}
             />
           ) : null}
@@ -103,7 +101,10 @@ export function BentoHero({ badge, heading, links, ornaments, tiles }: Page['her
 
         {all.length ? (
           // Tiles rise one after another; each wrapper is a grid so its card still stretches to the row/column height.
-          <RevealGroup delay={0.45} stagger={0.07} className="grid w-full gap-4 md:grid-cols-2 lg:grid-cols-3">
+          // On mount, not in view: on phones the stacked tiles are far taller than the screen, so the view threshold
+          // was never met at load and the first tile's visible top stayed blank until the user scrolled.
+          // Delay 0.95s: after the title words (~0.72s), description (0.5s) and buttons (0.62s) have started.
+          <RevealGroup on="mount" delay={0.95} stagger={0.07} className="grid w-full gap-4 md:grid-cols-2 lg:grid-cols-3">
             {approach.map((tile, i) => (
               <RevealItem key={tile.id ?? i} className="grid md:col-span-2 lg:col-span-1">
                 <ApproachTile tags={tile.tags} eyebrow={tile.eyebrow} title={tile.title} />

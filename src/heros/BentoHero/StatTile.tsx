@@ -13,7 +13,7 @@ export function StatTile({ value, label, tone, className }: Props) {
         <CardTitle
           className={cn(
             'leading-none font-medium tracking-tight text-balance',
-            value.length > 8 ? 'text-4xl leading-[1.05] sm:text-[2.75rem]' : 'text-5xl sm:text-6xl',
+            value.length > 8 ? 'text-3xl leading-[1.05] sm:text-4xl' : 'text-4xl sm:text-5xl',
           )}
         >
           {value}

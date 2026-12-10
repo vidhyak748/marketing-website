@@ -15,10 +15,16 @@ type Props = {
 
 const WORD_GAP = 0.04
 
+/**
+ * Whole title is set in the serif (Instrument Serif, 400 only). Upright for now; to try italic, add `italic` here.
+ * Applied after the caller's className so it wins over their sans weight/tracking.
+ */
+const TITLE_FONT = 'font-serif font-normal tracking-normal'
+
 const wordCount = (text?: string | null) => (text ? text.split(/\s+/).filter(Boolean).length : 0)
 
 /**
- * Renders `before <em>emphasis</em> after` with the serif-italic emphasis.
+ * Renders `before <em>emphasis</em> after`, all in the serif face (see TITLE_FONT).
  * Fixture strings carry no outer spaces; this component supplies them.
  * With `reveal`, the words rise in sequence across the three segments (a single continuous stagger).
  */
@@ -39,9 +45,9 @@ export function SectionHeading({
     )
 
   return (
-    <Tag className={className}>
+    <Tag className={cn(className, TITLE_FONT)}>
       {text(before, 0)}{' '}
-      <em className={cn('font-serif font-normal italic', emphasisClassName)}>
+      <em className={cn('not-italic', emphasisClassName)}>
         {text(emphasis, wordCount(before))}
       </em>
       {after ? (

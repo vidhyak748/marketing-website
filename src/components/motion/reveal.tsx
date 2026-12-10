@@ -36,10 +36,12 @@ type Shape = {
   duration?: number
 }
 
-function itemVariants({ y = reveal.y, scale = 1, duration = reveal.duration, delay = 0 }: Shape): Variants {
+function itemVariants({ y = reveal.y, scale = 1, duration = reveal.duration, delay }: Shape): Variants {
   return {
     hidden: { opacity: 0, y, scale },
-    show: { opacity: 1, y: 0, scale: 1, transition: { duration, delay, ease: reveal.ease } },
+    // `delay` only when given: an item's own transition delay (even 0) replaces the delay its RevealGroup hands
+    // down, which silently disabled every group's startDelay and stagger.
+    show: { opacity: 1, y: 0, scale: 1, transition: { duration, ease: reveal.ease, ...(delay !== undefined && { delay }) } },
   }
 }
 
@@ -152,7 +154,7 @@ type CardProps = React.ComponentProps<typeof Card> &
  * `Card` that reveals by itself. Used where the card owns a `backdrop-filter`: an ancestor at opacity < 1
  * would cut the blur off until the fade ends, so the fading element has to be the card itself.
  */
-export function RevealCard({ grouped = false, delay = 0, y, scale, duration, ...rest }: CardProps) {
+export function RevealCard({ grouped = false, delay, y, scale, duration, ...rest }: CardProps) {
   const variants = React.useMemo(() => itemVariants({ y, scale, duration, delay }), [y, scale, duration, delay])
   const trigger = grouped ? {} : { initial: 'hidden', whileInView: 'show', viewport: reveal.viewport }
   const Comp = MotionCard as unknown as AnyMotion
