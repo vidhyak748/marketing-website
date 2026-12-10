@@ -67,11 +67,11 @@ export const home: Page = {
       },
     ],
     heading: {
-      before: 'A space to be',
-      emphasis: 'heard, understood',
-      after: '& supported',
+      before: 'A safe space to understand yourself,',
+      emphasis: 'navigate emotions',
+      after: 'and grow at your own pace',
       description:
-        'A safe space to understand yourself, navigate emotions and grow at your own pace.',
+        'Compassionate, personalised psychological support for individuals and adolescents — in Malayalam or English, seven days a week.',
     },
     links: [
       {

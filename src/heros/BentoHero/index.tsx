@@ -79,9 +79,9 @@ export function BentoHero({ badge, heading, links, ornaments, tiles }: Page['her
             <SectionHeading
               as="h1"
               heading={heading}
-              className="max-w-[16em] text-[2.6rem] sm:text-[clamp(2.25rem,1.25rem+4.5vw,4.5rem)] leading-[1.08] font-medium tracking-tight text-balance sm:text-wrap"
+              className="max-w-[16em] text-[2.2rem] sm:text-[clamp(2.25rem,1.25rem+4.5vw,4.5rem)] leading-[1.08] font-medium tracking-tight text-balance sm:text-wrap"
               emphasisClassName="sm:whitespace-nowrap"
-              afterClassName="whitespace-nowrap"
+              afterClassName="sm:whitespace-nowrap"
               reveal={{ on: 'mount', delay: 0.12 }}
             />
           ) : null}
