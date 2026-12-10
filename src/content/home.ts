@@ -136,7 +136,7 @@ export const home: Page = {
       blockType: 'aboutMe',
       anchor: 'about',
       heading: {
-        eyebrow: 'A little about me',
+        eyebrow: 'About me',
         before: 'A calm,',
         emphasis: 'personal space',
         after: 'to talk things through',
@@ -144,11 +144,15 @@ export const home: Page = {
       paragraphs: [
         {
           id: 'intro',
-          text: 'I am Vidhya, a consultant psychologist with experience in supporting individuals through emotional challenges, stress, anxiety, personal growth and behavioural concerns.',
+          text: 'Hello, I am Vidhya, a consultant psychologist and therapist with an M.Sc. in Applied Psychology and training in the Fundamentals of Counselling.',
+        },
+        {
+          id: 'belief',
+          text: "I believe you are the expert on your own life. Therapy with me is not about fixing you — it's about sitting with what feels stuck, hidden or hard to hold, and finding space to listen.",
         },
         {
           id: 'approach',
-          text: "I believe you are the expert on your own life. Therapy with me is not about fixing you — it's about sitting with what feels stuck, hidden or hard to hold, and finding space to listen.",
+          text: "My approach is primarily person-centred, focusing on understanding each individual's unique experiences, emotional needs and personal strengths.",
         },
       ],
       values: [

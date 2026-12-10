@@ -38,10 +38,10 @@ export function AboutMe({ anchor, heading, paragraphs, values, image, highlight 
   const photo = resolveImage(image)
 
   return (
-    <section id={anchor || 'about'} className="bg-cream py-16 md:py-20 lg:py-24">
-      <Container className="grid items-center gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-12 xl:gap-16">
+    <section id={anchor || 'about'} className="bg-cream py-12 md:py-16 lg:py-20">
+      <Container className="grid gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-stretch lg:gap-10 xl:gap-12">
         {/* Text column (left on desktop, first on mobile) */}
-        <RevealGroup className="flex flex-col gap-6">
+        <RevealGroup className="flex flex-col gap-6 lg:justify-center">
           <div className="flex flex-col gap-3">
             {heading.eyebrow ? (
               <RevealItem as="p" y={12} className="font-serif text-xl text-terracotta italic">
@@ -58,7 +58,7 @@ export function AboutMe({ anchor, heading, paragraphs, values, image, highlight 
           </div>
 
           {heading.description || paragraphs?.length ? (
-            <div className="flex max-w-[60ch] flex-col gap-4 text-base text-pretty text-muted-foreground lg:text-lg">
+            <div className="flex max-w-[60ch] flex-col gap-4 text-base text-pretty text-muted-foreground lg:max-w-none lg:text-lg">
               {heading.description ? <RevealItem as="p">{heading.description}</RevealItem> : null}
               {paragraphs?.map((item, i) => (
                 <RevealItem as="p" key={item.id ?? i}>
@@ -81,9 +81,9 @@ export function AboutMe({ anchor, heading, paragraphs, values, image, highlight 
         </RevealGroup>
 
         {/* Photo frame with caption overlay */}
-        <Reveal y={28} duration={1} delay={0.1}>
-          <Card className="relative gap-0 overflow-hidden rounded-3xl p-0">
-            <div className="relative aspect-4/3 sm:aspect-16/11 lg:aspect-square 2xl:aspect-4/3">
+        <Reveal y={28} duration={1} delay={0.1} className="lg:h-full">
+          <Card className="relative gap-0 overflow-hidden rounded-3xl p-0 lg:h-full">
+            <div className="relative aspect-4/3 sm:aspect-16/11 lg:aspect-auto lg:h-full lg:min-h-[28rem]">
               {/* "Image settle": the picture eases from 1.06x down to 1x inside the clipped frame. */}
               <Reveal y={0} scale={1.06} duration={1.8} className="absolute inset-0">
                 {photo?.url ? (
