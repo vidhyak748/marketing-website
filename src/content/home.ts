@@ -307,7 +307,7 @@ export const home: Page = {
       heading: {
         before: 'Request an',
         emphasis: 'appointment',
-        description: 'Your request goes to Vidhya on WhatsApp. A session is confirmed once she replies.',
+        description: 'All sessions are held online. Your request goes to Vidhya on WhatsApp, and a session is confirmed once she replies.',
       },
       labels: {
         dayLegend: 'Choose a day',
