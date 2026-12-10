@@ -71,7 +71,7 @@ export const home: Page = {
       emphasis: 'heard, understood',
       after: '& supported',
       description:
-        'Compassionate, personalised psychological support for individuals and adolescents — in Malayalam or English, seven days a week.',
+        'A safe space to understand yourself, navigate emotions and grow at your own pace.',
     },
     links: [
       {
