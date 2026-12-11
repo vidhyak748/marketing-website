@@ -1,27 +1,10 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { cn } from '@/lib/utils'
 import type { StatTileBlock } from '@/payload-types'
 
-import { toneClasses } from '@/lib/tones'
+import { FactItem } from './FactItem'
 
-type Props = Omit<StatTileBlock, 'blockType' | 'id' | 'blockName'> & { className?: string }
+type Props = Omit<StatTileBlock, 'blockType' | 'id' | 'blockName'> & { index: number; className?: string }
 
-export function StatTile({ value, label, tone, className }: Props) {
-  return (
-    <Card className={cn('flex-auto justify-between gap-3 text-foreground', toneClasses[tone], className)}>
-      <CardHeader>
-        <CardTitle
-          className={cn(
-            'leading-none font-medium tracking-tight text-balance',
-            value.length > 8 ? 'text-3xl leading-[1.05] sm:text-4xl' : 'text-4xl sm:text-5xl',
-          )}
-        >
-          {value}
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <CardDescription className="text-sm text-foreground">{label}</CardDescription>
-      </CardContent>
-    </Card>
-  )
+/** A stat has no icon, so it renders as a fact with an empty pebble. `tone` is unused: the pebble tint cycles by position. */
+export function StatTile({ value, label, index, className }: Props) {
+  return <FactItem index={index} title={value} text={label} className={className} />
 }

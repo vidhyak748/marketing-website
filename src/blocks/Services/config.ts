@@ -38,7 +38,6 @@ export const Services = {
       admin: { initCollapsed: true, description: 'Six items fill the 3 x 2 grid evenly.' },
       fields: [
         { name: 'title', type: 'text', required: true },
-        { name: 'description', type: 'textarea', required: true },
         { name: 'icon', type: 'select', required: true, defaultValue: 'counselling', options: serviceIconOptions },
         { name: 'tone', type: 'select', required: true, defaultValue: 'blush', options: toneOptions },
         {

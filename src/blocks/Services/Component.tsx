@@ -45,7 +45,7 @@ export function Services({ anchor, heading, backgroundImage, items }: Props) {
   return (
     <section
       id={anchor || 'services'}
-      className="relative isolate overflow-hidden bg-cream pt-16 pb-10 md:pt-20 md:pb-12 lg:pt-24 lg:pb-14"
+      className="relative isolate overflow-hidden bg-cream py-16 md:py-20 lg:py-24"
     >
       <Container>
         <div className="mb-10 flex flex-col gap-3 md:mb-12 lg:mb-14">
@@ -85,7 +85,7 @@ export function Services({ anchor, heading, backgroundImage, items }: Props) {
             </Parallax>
           ) : null}
 
-          <RevealGroup as="ul" role="list" stagger={0.09} className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <RevealGroup as="ul" role="list" stagger={0.09} className="grid gap-4 md:max-[1439px]:grid-cols-2 min-[1440px]:grid-cols-4">
             {items.map((item, i) => {
               const featured = Boolean(item.featured)
               return (
@@ -95,7 +95,7 @@ export function Services({ anchor, heading, backgroundImage, items }: Props) {
                     y={24}
                     className={cn(
                       // Glass: toned translucent fill + blur/saturate of what is behind + a 1px light edge. No shadow.
-                      'w-full justify-start gap-4 rounded-3xl border border-background/70 px-6 ring-0 backdrop-blur-xl backdrop-saturate-150 [--card-spacing:--spacing(6)] md:px-7 md:[--card-spacing:--spacing(7)]',
+                      'w-full flex-row items-center justify-start gap-4 rounded-3xl border border-background/70 px-5 ring-0 backdrop-blur-xl backdrop-saturate-150 [--card-spacing:--spacing(5)] md:px-6 md:[--card-spacing:--spacing(6)]',
                       'transition-colors duration-300 ease-out motion-reduce:transition-none',
                       featured
                         ? // Featured: warm petal->coral->apricot glass, a different surface in the site palette.
@@ -103,34 +103,18 @@ export function Services({ anchor, heading, backgroundImage, items }: Props) {
                         : cn(glassClasses[item.tone], 'contrast-more:border-border contrast-more:bg-background'),
                     )}
                   >
-                    {/* Top row: icon chip left, optional featured label right (uses space the chip row already occupies). */}
-                    <div className="flex min-h-11 items-start justify-between gap-3">
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          'grid size-11 shrink-0 place-items-center rounded-full',
-                          'bg-background/70 text-terracotta',
-                        )}
-                      >
-                        <HugeiconsIcon icon={serviceIcons[item.icon]} size={22} strokeWidth={1.5} />
-                      </span>
-                      {featured && item.featuredLabel ? (
-                        <p className="self-center text-xs font-semibold tracking-wide text-foreground uppercase">
-                          {item.featuredLabel}
-                        </p>
-                      ) : null}
-                    </div>
-
-                    <div className="flex flex-col gap-2">
+                    {/* One row: icon chip left, title beside it; an optional featured label sits under the title. */}
+                    <span
+                      aria-hidden="true"
+                      className="grid size-11 shrink-0 place-items-center rounded-full bg-background/70 text-terracotta"
+                    >
+                      <HugeiconsIcon icon={serviceIcons[item.icon]} size={22} strokeWidth={1.5} />
+                    </span>
+                    <div className="flex min-w-0 flex-col gap-1">
                       <h3 className="text-lg leading-snug font-medium text-balance">{item.title}</h3>
-                      <p
-                        className={cn(
-                          'text-sm leading-relaxed md:text-[0.95rem]',
-                          featured ? 'text-foreground/80' : 'text-muted-foreground',
-                        )}
-                      >
-                        {item.description}
-                      </p>
+                      {featured && item.featuredLabel ? (
+                        <p className="text-xs font-semibold tracking-wide text-foreground uppercase">{item.featuredLabel}</p>
+                      ) : null}
                     </div>
                   </RevealCard>
                 </li>

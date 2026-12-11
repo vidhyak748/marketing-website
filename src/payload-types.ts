@@ -66,9 +66,9 @@ export interface StatTileBlock {
 }
 
 export interface FeatureChipBlock {
-  icon: 'flower' | 'heart' | 'language' | 'calendar'
+  icon: 'flower' | 'heart' | 'language' | 'calendar' | 'online' | 'person' | 'people'
   title: string
-  text: string
+  text?: string | null
   id?: string | null
   blockName?: string | null
   blockType: 'featureChip'
@@ -159,7 +159,6 @@ export interface ServicesBlock {
   backgroundImage?: (string | null) | Media
   items: {
     title: string
-    description: string
     icon: 'counselling' | 'support' | 'adolescent' | 'growth' | 'behaviour'
     tone: Tone
     featured?: boolean | null
@@ -169,20 +168,6 @@ export interface ServicesBlock {
   id?: string | null
   blockName?: string | null
   blockType: 'services'
-}
-
-export interface GettingStartedBlock {
-  /** Optional DOM id for in-page links. */
-  anchor?: string | null
-  heading: SectionHeading
-  steps: {
-    title: string
-    description: string
-    id?: string | null
-  }[]
-  id?: string | null
-  blockName?: string | null
-  blockType: 'gettingStarted'
 }
 
 export type DayValue = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun'
@@ -280,12 +265,11 @@ export type LayoutBlock =
   | AboutMeBlock
   | AreasOfSupportBlock
   | ServicesBlock
-  | GettingStartedBlock
   | SessionTimingsBlock
   | AppointmentRequestBlock
   | ContactBlock
 
-export type HeroOrnamentPlacement = 'left' | 'topRight' | 'bottomRight'
+export type HeroOrnamentPlacement = 'left' | 'topRight' | 'bottomRight' | 'baseLeft' | 'baseRight'
 
 export interface Page {
   id: string

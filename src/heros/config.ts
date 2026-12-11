@@ -32,11 +32,11 @@ export const hero = {
     {
       name: 'ornaments',
       type: 'array',
-      maxRows: 3,
+      maxRows: 5,
       admin: {
         initCollapsed: true,
         condition: notNone,
-        description: 'Small decorative symbols around the heading (transparent images). Hidden on phones.',
+        description: 'Decorative art (transparent images): small symbols around the heading, and art rooted on the bottom edge either side of the closing statement ("Base" placements; use different art left and right).',
       },
       fields: [
         { name: 'image', type: 'upload', relationTo: 'media', required: true },
@@ -49,6 +49,8 @@ export const hero = {
             { label: 'Left of heading', value: 'left' },
             { label: 'Top right', value: 'topRight' },
             { label: 'Bottom right', value: 'bottomRight' },
+            { label: 'Base left (grows from the bottom edge)', value: 'baseLeft' },
+            { label: 'Base right (sits on the bottom edge)', value: 'baseRight' },
           ],
         },
       ],

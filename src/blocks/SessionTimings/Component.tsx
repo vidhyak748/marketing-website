@@ -43,8 +43,8 @@ export function SessionTimings({ anchor, heading, schedules }: Props) {
                 )}
               >
                 <div className="flex flex-col gap-1.5">
-                  <h3 className="font-serif text-3xl leading-tight font-normal lg:text-4xl">{schedule.label}</h3>
-                  <p className="text-2xl leading-tight font-medium tracking-tight text-balance lg:text-3xl">
+                  <h3 className="font-serif text-2xl leading-tight font-normal lg:text-3xl">{schedule.label}</h3>
+                  <p className="text-xl leading-tight font-medium tracking-tight text-balance lg:text-2xl">
                     {timeRange(schedule)}
                   </p>
                   <p className="text-sm leading-relaxed text-pretty text-foreground/70 lg:text-base">{scheduleSummary(schedule)}</p>

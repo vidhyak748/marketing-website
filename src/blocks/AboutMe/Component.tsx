@@ -83,7 +83,7 @@ export function AboutMe({ anchor, heading, paragraphs, values, image, highlight 
         {/* Photo frame with caption overlay */}
         <Reveal y={28} duration={1} delay={0.1} className="lg:h-full">
           <Card className="relative gap-0 overflow-hidden rounded-3xl p-0 lg:h-full">
-            <div className="relative aspect-4/3 sm:aspect-16/11 lg:aspect-auto lg:h-full lg:min-h-[28rem]">
+            <div className="relative aspect-4/5 sm:aspect-16/11 lg:aspect-auto lg:h-full lg:min-h-[28rem]">
               {/* "Image settle": the picture eases from 1.06x down to 1x inside the clipped frame. */}
               <Reveal y={0} scale={1.06} duration={1.8} className="absolute inset-0">
                 {photo?.url ? (

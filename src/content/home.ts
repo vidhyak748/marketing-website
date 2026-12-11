@@ -65,6 +65,30 @@ export const home: Page = {
           updatedAt: '2026-12-09T00:00:00.000Z',
         },
       },
+      {
+        placement: 'baseLeft',
+        image: {
+          id: 'hero-sprig',
+          alt: '',
+          url: '/media/hero-sprig-tonal.webp',
+          width: 520,
+          height: 520,
+          createdAt: '2026-12-11T00:00:00.000Z',
+          updatedAt: '2026-12-11T00:00:00.000Z',
+        },
+      },
+      {
+        placement: 'baseRight',
+        image: {
+          id: 'hero-stones',
+          alt: '',
+          url: '/media/hero-stones-tonal.webp',
+          width: 520,
+          height: 383,
+          createdAt: '2026-12-11T00:00:00.000Z',
+          updatedAt: '2026-12-11T00:00:00.000Z',
+        },
+      },
     ],
     heading: {
       before: 'A safe space to understand yourself,',
@@ -87,40 +111,38 @@ export const home: Page = {
       {
         id: 'approach',
         blockType: 'approachTile',
-        tags: [
-          { id: 'therapy', tag: 'therapy' },
-          { id: 'wellbeing', tag: 'wellbeing' },
-        ],
         eyebrow: 'Our approach',
         title: 'You are the expert on your own life',
       },
       {
+        id: 'online',
+        blockType: 'featureChip',
+        icon: 'online',
+        title: 'Online sessions',
+      },
+      {
         id: 'one-to-one',
-        blockType: 'statTile',
-        value: 'One-to-one',
-        label: 'Personal sessions, one hour each',
-        tone: 'coral',
+        blockType: 'featureChip',
+        icon: 'person',
+        title: 'One-to-one',
       },
       {
         id: 'ages',
-        blockType: 'statTile',
-        value: 'Adolescents & adults',
-        label: 'Support for teens and grown-ups',
-        tone: 'apricot',
+        blockType: 'featureChip',
+        icon: 'people',
+        title: 'Adolescents & adults',
       },
       {
         id: 'languages',
         blockType: 'featureChip',
         icon: 'language',
         title: 'Malayalam & English',
-        text: 'Sessions in two languages',
       },
       {
         id: 'days',
         blockType: 'featureChip',
         icon: 'calendar',
         title: '7 days a week',
-        text: 'Sessions available every week',
       },
       {
         id: 'quote',
@@ -164,12 +186,12 @@ export const home: Page = {
       ],
       image: {
         id: 'about-portrait',
-        alt: 'Portrait of a smiling therapist leaning against a wall in a bright room (placeholder stock photo)',
-        url: '/media/about-portrait.webp',
+        alt: 'Vidhya K smiling, seated on a veranda in a pink floral kurta with green foliage behind her',
+        url: '/media/vidhya-k-portrait.webp',
         width: 1200,
         height: 1200,
-        createdAt: '2026-12-09T00:00:00.000Z',
-        updatedAt: '2026-12-09T00:00:00.000Z',
+        createdAt: '2026-12-11T00:00:00.000Z',
+        updatedAt: '2026-12-11T00:00:00.000Z',
       },
       highlight: {
         title: 'Vidhya K',
@@ -215,58 +237,26 @@ export const home: Page = {
         {
           id: 'individual',
           title: 'Individual Therapy',
-          description: 'One-to-one psychological support',
           icon: 'counselling',
           tone: 'coral',
         },
         {
           id: 'adolescent',
           title: 'Adolescent Support',
-          description: 'A listening space for teens navigating emotional, behavioural and adjustment concerns.',
           icon: 'adolescent',
           tone: 'apricot',
         },
         {
           id: 'coping',
           title: 'Stress & Emotional Coping',
-          description: 'Building emotional regulation and practical coping skills for stress and anxiety.',
           icon: 'support',
           tone: 'sand',
         },
         {
           id: 'growth',
           title: 'Personal Growth & Life Transitions',
-          description: 'Support with self-esteem, confidence and the changes that ask you to adjust.',
           icon: 'growth',
           tone: 'blush',
-        },
-      ],
-    },
-    {
-      id: 'getting-started',
-      blockType: 'gettingStarted',
-      heading: {
-        before: 'Getting started is',
-        emphasis: 'simple',
-      },
-      steps: [
-        {
-          id: 'reach-out',
-          title: 'Reach out',
-          description:
-            'Send a request on WhatsApp, give a call or write an email. Share a little about what you are looking for, and Vidhya will reply to plan the next step with you.',
-        },
-        {
-          id: 'choose-time',
-          title: 'Choose a time',
-          description:
-            'Pick a one-hour slot that suits you, from 11 AM to 7 PM on weekdays or until 10 PM at weekends. Sessions run every day, so choose what fits your week.',
-        },
-        {
-          id: 'begin',
-          title: 'Begin your session',
-          description:
-            'Start with a conversation. Share what you are experiencing in a supportive space where you can feel heard and understood. Sessions are available in Malayalam and English.',
         },
       ],
     },

@@ -20,10 +20,16 @@ const ornamentClasses: Record<HeroOrnamentPlacement, string> = {
   // md+: the free space beside the badge row (left, top right) and the button row (bottom right).
   left: 'top-[5.75rem] -left-5 size-10 -rotate-12 min-[400px]:size-11 md:top-0 md:left-[3%] md:size-14 lg:left-[6%] lg:size-16 xl:-top-2 xl:size-20 2xl:left-[10%] 2xl:size-24',
   topRight:
-    'top-[12.25rem] -right-4 size-10 rotate-6 md:top-6 md:right-[3%] md:size-12 lg:right-[6%] lg:size-14 xl:top-1 xl:size-16 2xl:right-[10%] 2xl:size-20',
+    'top-[9rem] -right-4 size-10 rotate-6 md:top-6 md:right-[3%] md:size-12 lg:right-[6%] lg:size-14 xl:top-1 xl:size-16 2xl:right-[10%] 2xl:size-20',
   bottomRight:
     '-top-10 right-0 size-8 rotate-12 md:top-auto md:right-[8%] md:bottom-0 md:size-10 lg:right-[14%] lg:size-12 xl:size-14 2xl:right-[18%] 2xl:size-16',
+  // Art rooted on the hero's bottom edge either side of the closing statement (positioned against the section), deliberately
+  // asymmetric: a tall sprig on the left, a smaller, lower stone stack on the right. Hidden on phones: the statement spans the width.
+  baseLeft: 'bottom-0 hidden sm:block sm:left-[2%] sm:size-36 md:size-44 lg:left-[6%] lg:size-52 xl:left-[9%] 2xl:left-[14%] 2xl:size-60',
+  baseRight: 'bottom-0 hidden sm:block sm:right-[3%] sm:size-32 md:size-40 lg:right-[7%] lg:size-48 xl:right-[10%] 2xl:right-[15%] 2xl:size-56',
 }
+
+const isBase = (placement: HeroOrnamentPlacement) => placement === 'baseLeft' || placement === 'baseRight'
 
 function pick<T extends HeroTile['blockType']>(tiles: HeroTile[], type: T) {
   return tiles.filter((tile): tile is Extract<HeroTile, { blockType: T }> => tile.blockType === type)
@@ -31,17 +37,43 @@ function pick<T extends HeroTile['blockType']>(tiles: HeroTile[], type: T) {
 
 export function BentoHero({ badge, heading, links, ornaments, tiles }: Page['hero']) {
   const all = tiles ?? []
-  const approach = pick(all, 'approachTile')
-  const stats = pick(all, 'statTile')
-  const chips = pick(all, 'featureChip')
-  const quotes = pick(all, 'quoteTile')
+  // Facts keep the editor's order (chips and stats interleaved); the closing statement is approach, then quote.
+  const facts = all.filter(
+    (tile): tile is Extract<HeroTile, { blockType: 'featureChip' | 'statTile' }> =>
+      tile.blockType === 'featureChip' || tile.blockType === 'statTile',
+  )
+  const approach = pick(all, 'approachTile')[0]
+  const quote = pick(all, 'quoteTile')[0]
 
   return (
-    <section className="isolate py-10 md:py-14 lg:py-16">
+    <section className="relative isolate py-10 md:py-14 lg:py-16">
+      {/* Base art: rooted on the bottom edge. The sprig sways from its stem (origin-bottom); the stones stay still. */}
+      {ornaments?.map(({ image, placement, id }, i) =>
+        image?.url && isBase(placement) ? (
+          <Float
+            key={id ? `${id}-${placement}` : i}
+            className={cn('pointer-events-none absolute -z-10 origin-bottom select-none [&>span]:origin-bottom', ornamentClasses[placement])}
+            duration={placement === 'baseLeft' ? 8 : 9.5}
+            delay={1.2 + (placement === 'baseLeft' ? 0 : 0.2)}
+            distance={0}
+            tilt={placement === 'baseLeft' ? 1.5 : 0}
+          >
+            <Image
+              src={image.url}
+              alt=""
+              aria-hidden="true"
+              width={image.width ?? 520}
+              height={image.height ?? 520}
+              sizes="(min-width: 1536px) 240px, (min-width: 1024px) 208px, (min-width: 768px) 176px, 144px"
+              className="size-full object-contain object-bottom"
+            />
+          </Float>
+        ) : null,
+      )}
       <Container className="flex flex-col items-center gap-10 md:gap-12">
         <div className="relative flex w-full flex-col items-center gap-6 text-center">
           {ornaments?.map(({ image, placement, id }, i) =>
-            image?.url ? (
+            image?.url && !isBase(placement) ? (
               // Positioning lives on the Float wrapper; each symbol drifts at its own tempo so they never move in step.
               <Float
                 key={id ?? i}
@@ -79,7 +111,7 @@ export function BentoHero({ badge, heading, links, ornaments, tiles }: Page['her
             <SectionHeading
               as="h1"
               heading={heading}
-              className="max-w-[16em] text-[2.2rem] sm:text-[clamp(2.25rem,1.25rem+4.5vw,4.5rem)] leading-[1.08] font-medium tracking-tight text-balance"
+              className="max-w-[16em] text-[1.875rem] sm:text-[clamp(2rem,1rem+3.75vw,4rem)] leading-[1.08] font-medium tracking-tight text-balance"
               reveal={{ on: 'mount', delay: 0.12 }}
             />
           ) : null}
@@ -99,40 +131,45 @@ export function BentoHero({ badge, heading, links, ornaments, tiles }: Page['her
           ) : null}
         </div>
 
-        {all.length ? (
-          // Tiles rise one after another; each wrapper is a grid so its card still stretches to the row/column height.
-          // On mount, not in view: on phones the stacked tiles are far taller than the screen, so the view threshold
-          // was never met at load and the first tile's visible top stayed blank until the user scrolled.
+        {facts.length || approach || quote ? (
+          // On mount, not in view: it sits right under the buttons, so waiting for a scroll threshold left it blank.
           // Delay 0.95s: after the title words (~0.72s), description (0.5s) and buttons (0.62s) have started.
-          <RevealGroup on="mount" delay={0.95} stagger={0.07} className="grid w-full gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {approach.map((tile, i) => (
-              <RevealItem key={tile.id ?? i} className="grid md:col-span-2 lg:col-span-1">
-                <ApproachTile tags={tile.tags} eyebrow={tile.eyebrow} title={tile.title} />
-              </RevealItem>
-            ))}
-
-            {stats.length ? (
-              <div className="flex flex-col gap-4">
-                {stats.map((tile, i) => (
-                  <RevealItem key={tile.id ?? i} className="grid flex-auto">
-                    <StatTile value={tile.value} label={tile.label} tone={tile.tone} />
+          <RevealGroup on="mount" delay={0.95} stagger={0.07} className="flex w-full flex-col items-center">
+            {facts.length ? (
+              <ul
+                role="list"
+                // Phones: one chip per line, centred. sm+: chips wrap in centred rows (one row on wide screens).
+                className="mx-auto flex w-full max-w-5xl flex-col items-center gap-2 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-2.5 sm:max-[1439px]:max-w-[42rem]"
+              >
+                {facts.map((tile, i) => (
+                  <RevealItem as="li" key={tile.id ?? i}>
+                    {tile.blockType === 'featureChip' ? (
+                      <FeatureChip index={i} icon={tile.icon} title={tile.title} text={tile.text} />
+                    ) : (
+                      <StatTile index={i} value={tile.value} label={tile.label} tone={tile.tone} />
+                    )}
                   </RevealItem>
                 ))}
-              </div>
+              </ul>
             ) : null}
 
-            {chips.length || quotes.length ? (
-              <div className="flex flex-col gap-4">
-                {chips.map((tile, i) => (
-                  <RevealItem key={tile.id ?? i} className="grid flex-auto">
-                    <FeatureChip icon={tile.icon} title={tile.title} text={tile.text} />
+            {approach || quote ? (
+              <div
+                className={cn(
+                  'mx-auto flex w-full max-w-2xl flex-col items-center gap-3 text-center',
+                  facts.length ? 'mt-12 md:mt-16' : null,
+                )}
+              >
+                {approach ? (
+                  <RevealItem className="w-full">
+                    <ApproachTile tags={approach.tags} eyebrow={approach.eyebrow} title={approach.title} />
                   </RevealItem>
-                ))}
-                {quotes.map((tile, i) => (
-                  <RevealItem key={tile.id ?? i} className="grid flex-auto">
-                    <QuoteTile text={tile.text} tone={tile.tone} />
+                ) : null}
+                {quote ? (
+                  <RevealItem className="w-full">
+                    <QuoteTile text={quote.text} tone={quote.tone} />
                   </RevealItem>
-                ))}
+                ) : null}
               </div>
             ) : null}
           </RevealGroup>

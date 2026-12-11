@@ -47,7 +47,7 @@ export function ContactRow({ label, value, href, copyText, icon, actionLabel, co
         <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">{label}</p>
         <a
           href={href}
-          className="w-fit rounded-md text-xl leading-tight font-medium tracking-tight [overflow-wrap:anywhere] underline decoration-terracotta/0 decoration-1 underline-offset-[0.35em] transition-colors outline-none hover:text-terracotta hover:decoration-terracotta/60 focus-visible:ring-[3px] focus-visible:ring-ring/50 min-[400px]:text-2xl sm:text-3xl md:max-lg:text-2xl lg:text-3xl 2xl:text-4xl"
+          className="w-fit rounded-md text-lg leading-tight font-medium tracking-tight [overflow-wrap:anywhere] underline decoration-terracotta/0 decoration-1 underline-offset-[0.35em] transition-colors outline-none hover:text-terracotta hover:decoration-terracotta/60 focus-visible:ring-[3px] focus-visible:ring-ring/50 min-[400px]:text-xl sm:text-2xl md:max-lg:text-2xl lg:text-3xl 2xl:text-4xl"
         >
           {value}
         </a>
