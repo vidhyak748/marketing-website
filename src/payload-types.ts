@@ -250,11 +250,6 @@ export interface ContactBlock {
     copyEmailAction: string
     copiedLabel: string
   }
-  languages: {
-    label: string
-    value: string
-    text?: string | null
-  }
   id?: string | null
   blockName?: string | null
   blockType: 'contact'

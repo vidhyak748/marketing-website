@@ -35,14 +35,5 @@ export const Contact = {
         },
       ],
     },
-    {
-      name: 'languages',
-      type: 'group',
-      fields: [
-        { name: 'label', type: 'text', required: true, defaultValue: 'Sessions in', admin: { description: 'Small label above the languages.' } },
-        { name: 'value', type: 'text', required: true, admin: { description: 'e.g. "Malayalam & English".' } },
-        { name: 'text', type: 'textarea' },
-      ],
-    },
   ],
 }

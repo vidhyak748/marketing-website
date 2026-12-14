@@ -46,7 +46,7 @@ export function BentoHero({ badge, heading, links, ornaments, tiles }: Page['her
   const quote = pick(all, 'quoteTile')[0]
 
   return (
-    <section className="relative isolate py-10 md:py-14 lg:py-16">
+    <section className="relative isolate py-10 max-md:pt-14 max-md:pb-12 md:py-14 lg:py-16">
       {/* Base art: rooted on the bottom edge. The sprig sways from its stem (origin-bottom); the stones stay still. */}
       {ornaments?.map(({ image, placement, id }, i) =>
         image?.url && isBase(placement) ? (
@@ -70,8 +70,8 @@ export function BentoHero({ badge, heading, links, ornaments, tiles }: Page['her
           </Float>
         ) : null,
       )}
-      <Container className="flex flex-col items-center gap-10 md:gap-12">
-        <div className="relative flex w-full flex-col items-center gap-6 text-center">
+      <Container className="flex flex-col items-center gap-10 max-md:gap-14 md:gap-12">
+        <div className="relative flex w-full flex-col items-center gap-6 text-center max-md:gap-9">
           {ornaments?.map(({ image, placement, id }, i) =>
             image?.url && !isBase(placement) ? (
               // Positioning lives on the Float wrapper; each symbol drifts at its own tempo so they never move in step.
@@ -111,19 +111,19 @@ export function BentoHero({ badge, heading, links, ornaments, tiles }: Page['her
             <SectionHeading
               as="h1"
               heading={heading}
-              className="max-w-[16em] text-[1.875rem] sm:text-[clamp(2rem,1rem+3.75vw,4rem)] leading-[1.08] font-medium tracking-tight text-balance"
+              className="max-w-[16em] max-md:leading-[1.15] text-[1.875rem] sm:text-[clamp(2rem,1rem+3.75vw,4rem)] leading-[1.08] font-medium tracking-tight text-balance"
               reveal={{ on: 'mount', delay: 0.12 }}
             />
           ) : null}
 
           {heading?.description ? (
-            <Reveal as="p" on="mount" delay={0.5} className="max-w-[60ch] text-base text-pretty text-muted-foreground md:text-lg">
+            <Reveal as="p" on="mount" delay={0.5} className="mt-2 max-w-[60ch] text-base text-pretty text-muted-foreground max-md:mt-3 max-md:leading-relaxed md:mt-4 md:text-lg">
               {heading.description}
             </Reveal>
           ) : null}
 
           {links?.length ? (
-            <Reveal on="mount" delay={0.62} className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <Reveal on="mount" delay={0.62} className="flex w-full flex-col gap-3 max-md:mt-3 sm:w-auto sm:flex-row">
               {links.map(({ link, id }, i) => (
                 <CMSLink key={id ?? i} link={link} size="lg" className="h-11 px-6" />
               ))}

@@ -361,12 +361,6 @@ export const home: Page = {
         // Invented: button state after copying.
         copiedLabel: 'Copied',
       },
-      languages: {
-        // "Sessions in" is invented as a small label; the value and sentence are from the design.
-        label: 'Sessions in',
-        value: 'Malayalam & English',
-        text: 'Sessions are offered in either language, whichever feels most natural for you.',
-      },
     },
   ],
 }

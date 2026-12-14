@@ -8,7 +8,7 @@ import { getGlobal } from '@/utilities/getGlobal'
 type Props = Omit<ContactBlock, 'blockType' | 'id' | 'blockName'>
 
 /** Closing section; phone and email come from the `siteSettings` global (single source). */
-export async function Contact({ anchor, heading, labels, languages }: Props) {
+export async function Contact({ anchor, heading, labels }: Props) {
   const { phone, email } = await getGlobal('siteSettings')
 
   return (
@@ -35,8 +35,8 @@ export async function Contact({ anchor, heading, labels, languages }: Props) {
             ) : null}
           </div>
 
-          {/* Ledger: hairline rules above, between and below the rows. Spans both rows on lg and stretches to the left column's height; each row centres its content. */}
-          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+          {/* Ledger: hairline rules above, between and below the rows. Centred against the heading column on lg. */}
+          <div className="lg:self-center">
             {/* The hairlines are real elements so they can draw in (borders can't be animated); same 1px rules as before. */}
             <Draw className="block h-px w-full origin-left bg-border" />
             <RevealGroup stagger={0.12} delay={0.15}>
@@ -72,14 +72,6 @@ export async function Contact({ anchor, heading, labels, languages }: Props) {
             </RevealGroup>
             <Draw delay={0.5} className="block h-px w-full origin-left bg-border" />
           </div>
-
-          <Reveal delay={0.1} className="flex max-w-md flex-col gap-2 lg:self-end">
-            <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">{languages.label}</p>
-            <p className="font-serif text-3xl leading-tight italic md:text-4xl">{languages.value}</p>
-            {languages.text ? (
-              <p className="text-base leading-relaxed text-muted-foreground">{languages.text}</p>
-            ) : null}
-          </Reveal>
         </div>
       </Container>
     </section>
