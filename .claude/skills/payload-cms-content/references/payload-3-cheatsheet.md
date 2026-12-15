@@ -1,6 +1,6 @@
-# Payload 3.95 cheat-sheet
+# Payload 3.96 cheat-sheet
 
-Everything below was checked against the `v3.95.0` tag of `payloadcms/payload` (`templates/website`) or `https://payloadcms.com/docs/v3/<path>.md`. Items marked **(verify)** come from general knowledge — confirm in the docs before relying on them. Do not copy from the repo's `main` branch: it is ahead of 3.95.
+Everything below was checked against the `v3.96.0` tag of `payloadcms/payload` (`templates/website`) or `https://payloadcms.com/docs/v3/<path>.md`. Items marked **(verify)** come from general knowledge — confirm in the docs before relying on them. Do not copy from the repo's `main` branch: it is ahead of 3.95.
 
 Contents: field types · block anatomy · collection anatomy · globals · access · versions/drafts · Local API & caching · revalidation · rich text · media · plugins in the template · localization · types
 
@@ -9,7 +9,7 @@ Docs live at `/docs/v3/fields/<type>.md` **(verify the exact list there)**. The 
 
 Every field takes `name`, `label`, `required`, `defaultValue`, `admin` (`description`, `condition`, `width`, `position: 'sidebar'`, `initCollapsed` for array/blocks), `access`, `hooks`, and `localized: true` (only when localization is configured).
 
-Slug: in 3.95 use the `slugField()` helper — `import { slugField } from 'payload'` and put `slugField()` in `fields` (the template does). Do not use `{ type: 'slug', useAsSlug }` — that is newer than 3.95.
+Slug: in 3.96 use the `slugField()` helper — `import { slugField } from 'payload'` and put `slugField()` in `fields` (the template does). Do not use `{ type: 'slug', useAsSlug }` — that is newer than 3.95.
 
 ## Block anatomy (`/docs/v3/fields/blocks.md`)
 ```ts
@@ -100,7 +100,7 @@ editor: lexicalEditor({ features: ({ rootFeatures }) => [...rootFeatures, Headin
 ```
 Stored value is serialized Lexical JSON; render with the template's `components/RichText` (wraps `@payloadcms/richtext-lexical/react`'s converter) **(verify import path at the tag)**.
 
-## Media (3.95)
+## Media (3.96)
 `media` collection with `alt`, `folders: true`, and `upload: { staticDir, adminThumbnail: 'thumbnail', focalPoint: true, imageSizes: [{ name, width, height?, crop? }] }`. `sharp` is passed to `buildConfig({ sharp })`. Next config needs `images.localPatterns: [{ pathname: '/api/media/file/**' }]`.
 
 ## Plugins the website template wires (`src/plugins/index.ts`)

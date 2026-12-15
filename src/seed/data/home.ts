@@ -1,6 +1,6 @@
 import type { AreasOfSupportBlock, Page } from '@/payload-types'
 
-/** Declared once: feeds both the Areas of support cells and the appointment form's "Main concern" options. */
+/** The Areas of support cells (their titles also become the appointment form's "Main concern" options). */
 const areasOfSupportItems: AreasOfSupportBlock['items'] = [
   { id: 'stress-anxiety', title: 'Stress & Anxiety Management', icon: 'anxiety', tone: 'blush' },
   { id: 'regulation', title: 'Emotional Regulation & Coping Skills', icon: 'mood', tone: 'sand' },
@@ -13,7 +13,7 @@ const areasOfSupportItems: AreasOfSupportBlock['items'] = [
 ]
 
 export const home: Page = {
-  id: 'home',
+  id: 1,
   title: 'Home',
   slug: 'home',
   _status: 'published',
@@ -32,8 +32,8 @@ export const home: Page = {
       {
         placement: 'left',
         image: {
-          id: 'hero-petal',
-          alt: '',
+          id: 2,
+          alt: 'Decorative petal illustration',
           url: '/media/hero-petal-tonal.webp',
           width: 320,
           height: 320,
@@ -44,8 +44,8 @@ export const home: Page = {
       {
         placement: 'topRight',
         image: {
-          id: 'hero-blossom',
-          alt: '',
+          id: 3,
+          alt: 'Decorative blossom illustration',
           url: '/media/hero-blossom-tonal.webp',
           width: 320,
           height: 320,
@@ -56,8 +56,8 @@ export const home: Page = {
       {
         placement: 'bottomRight',
         image: {
-          id: 'hero-star',
-          alt: '',
+          id: 4,
+          alt: 'Decorative star illustration',
           url: '/media/hero-star-tonal.webp',
           width: 320,
           height: 320,
@@ -68,8 +68,8 @@ export const home: Page = {
       {
         placement: 'baseLeft',
         image: {
-          id: 'hero-sprig',
-          alt: '',
+          id: 5,
+          alt: 'Decorative sprig illustration',
           url: '/media/hero-sprig-tonal.webp',
           width: 520,
           height: 520,
@@ -80,8 +80,8 @@ export const home: Page = {
       {
         placement: 'baseRight',
         image: {
-          id: 'hero-stones',
-          alt: '',
+          id: 6,
+          alt: 'Decorative illustration of stacked stones',
           url: '/media/hero-stones-tonal.webp',
           width: 520,
           height: 383,
@@ -185,7 +185,7 @@ export const home: Page = {
         { id: 'active-listening', label: 'Active listening', tone: 'blush' },
       ],
       image: {
-        id: 'about-portrait',
+        id: 7,
         alt: 'Vidhya K smiling, seated on a veranda in a pink floral kurta with green foliage behind her',
         url: '/media/vidhya-k-portrait.webp',
         width: 1200,
@@ -225,8 +225,8 @@ export const home: Page = {
         emphasis: 'offered',
       },
       backgroundImage: {
-        id: 'services-bg',
-        alt: '',
+        id: 8,
+        alt: 'Soft abstract background artwork',
         url: '/media/services-bg-tonal.webp',
         width: 1344,
         height: 768,
@@ -276,18 +276,18 @@ export const home: Page = {
           id: 'weekdays',
           label: 'Weekdays',
           days: ['mon', 'tue', 'wed', 'thu', 'fri'],
-          startHour: 11,
-          endHour: 19,
-          slotMinutes: 60,
+          startTime: '11:00',
+          endTime: '19:00',
+          slotMinutes: '60',
           tone: 'blush',
         },
         {
           id: 'weekends',
           label: 'Weekends',
           days: ['sat', 'sun'],
-          startHour: 11,
-          endHour: 22,
-          slotMinutes: 60,
+          startTime: '11:00',
+          endTime: '22:00',
+          slotMinutes: '60',
           tone: 'sand',
         },
       ],
@@ -334,7 +334,8 @@ export const home: Page = {
         { id: 'teenager', label: 'My teenager', value: 'teenager' },
         { id: 'someone-else', label: 'Someone else', value: 'someone-else' },
       ],
-      concernOptions: ['Not sure yet', ...areasOfSupportItems.map((item) => item.title)],
+      // The "Main concern" list is these extras first, then the Areas of Support titles (added by RenderBlocks).
+      extraConcernOptions: ['Not sure yet'],
       languageOptions: ['English', 'Malayalam'],
       // Invented message wording.
       messageTemplate:

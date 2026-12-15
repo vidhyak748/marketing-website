@@ -1,11 +1,11 @@
 import type { Config } from '@/payload-types'
 
 export const header: Config['globals']['header'] = {
-  id: 'header',
+  id: 9,
   brand: 'Unfolding Within',
   byline: 'by Vidhya K',
   logo: {
-    id: 'brand-mark',
+    id: 12,
     alt: 'Unfolding Within logo',
     url: '/media/brand-mark.webp',
     width: 401,
@@ -26,10 +26,10 @@ export const header: Config['globals']['header'] = {
 }
 
 export const footer: Config['globals']['footer'] = {
-  id: 'footer',
+  id: 10,
   illustration: {
-    id: 'footer-hands',
-    alt: '',
+    id: 13,
+    alt: 'Decorative illustration of open hands',
     url: '/media/footer-hands-tonal-v2.webp',
     width: 637,
     height: 640,
@@ -55,7 +55,7 @@ export const footer: Config['globals']['footer'] = {
 }
 
 export const siteSettings: Config['globals']['siteSettings'] = {
-  id: 'siteSettings',
+  id: 11,
   practitionerName: 'Vidhya',
   // International format, digits only, no "+". Same number as the phone. Leave empty to switch WhatsApp booking off.
   whatsappNumber: '918921009325',

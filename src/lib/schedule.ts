@@ -1,6 +1,9 @@
-import type { DayValue, SessionTimingsBlock } from '@/payload-types'
+import type { SessionTimingsBlock } from '@/payload-types'
 
 export type Schedule = SessionTimingsBlock['schedules'][number]
+
+/** Value of the `days` select ('mon' ... 'sun'). */
+export type DayValue = Schedule['days'][number]
 
 /** Serialisable time option handed to the appointment form. */
 export type Slot = { value: string; label: string }
@@ -25,21 +28,56 @@ export function formatMinutes(total: number): string {
   return `${h24 % 12 || 12}:${pad(m)} ${h24 < 12 ? 'AM' : 'PM'}`
 }
 
-/** Start times of every full slot that fits between `startHour` and `endHour`. */
-export function getSlots(schedule: Pick<Schedule, 'startHour' | 'endHour' | 'slotMinutes'>): Slot[] {
-  const start = Math.round(schedule.startHour * 60)
-  const end = Math.round(schedule.endHour * 60)
-  const step = schedule.slotMinutes > 0 ? schedule.slotMinutes : 60
+/** "19:00" -> 1140 minutes since midnight ("24:00" -> 1440). Unparseable values give `NaN`. */
+export function parseTime(time: string): number {
+  const match = /^(\d{1,2}):(\d{2})$/.exec(time)
+  return match ? Number(match[1]) * 60 + Number(match[2]) : Number.NaN
+}
+
+/** Minutes since midnight -> "19:00" (the stored value of the time selects). */
+function toTimeValue(total: number): string {
+  return `${pad(Math.floor(total / 60))}:${pad(total % 60)}`
+}
+
+/** Half-hour steps from `from` to `to` (inclusive), as select options: label "7:00 PM", value "19:00". */
+function halfHourOptions(from: number, to: number): { label: string; value: string }[] {
+  const options: { label: string; value: string }[] = []
+  for (let t = from; t <= to; t += 30) {
+    options.push({ label: t === 24 * 60 ? '12:00 AM (midnight)' : formatMinutes(t), value: toTimeValue(t) })
+  }
+  return options
+}
+
+/** Options of the schedule `startTime` select: 6:00 AM to 11:30 PM. */
+export const startTimeOptions = halfHourOptions(6 * 60, 23 * 60 + 30)
+
+/** Options of the schedule `endTime` select: 6:30 AM to midnight. */
+export const endTimeOptions = halfHourOptions(6 * 60 + 30, 24 * 60)
+
+/** Options of the schedule `slotMinutes` select (stored as the strings "30", "45", "60", "90"). */
+export const slotMinuteOptions = [
+  { label: '30 minutes', value: '30' },
+  { label: '45 minutes', value: '45' },
+  { label: '1 hour', value: '60' },
+  { label: '1 hour 30 minutes', value: '90' },
+]
+
+/** Start times of every full slot that fits between `startTime` and `endTime`. */
+export function getSlots(schedule: Pick<Schedule, 'startTime' | 'endTime' | 'slotMinutes'>): Slot[] {
+  const start = parseTime(schedule.startTime)
+  const end = parseTime(schedule.endTime)
+  const minutes = Number(schedule.slotMinutes)
+  const step = minutes > 0 ? minutes : 60
   const slots: Slot[] = []
   for (let t = start; t + step <= end; t += step) {
-    slots.push({ value: `${pad(Math.floor(t / 60))}:${pad(t % 60)}`, label: formatMinutes(t) })
+    slots.push({ value: toTimeValue(t), label: formatMinutes(t) })
   }
   return slots
 }
 
 /** "7:00 PM – 10:00 PM" */
-export function timeRange(schedule: Pick<Schedule, 'startHour' | 'endHour'>): string {
-  return `${formatMinutes(Math.round(schedule.startHour * 60))} – ${formatMinutes(Math.round(schedule.endHour * 60))}`
+export function timeRange(schedule: Pick<Schedule, 'startTime' | 'endTime'>): string {
+  return `${formatMinutes(parseTime(schedule.startTime))} – ${formatMinutes(parseTime(schedule.endTime))}`
 }
 
 /** "Monday to Friday", "Saturday and Sunday", "Every day", or a comma list for gaps. */
@@ -59,7 +97,7 @@ export function daysLabel(days: DayValue[]): string {
 /** "3 sessions each evening" (evening when the schedule starts at 5 PM or later, otherwise "day"). */
 export function sessionsLine(schedule: Schedule): string {
   const count = getSlots(schedule).length
-  const unit = schedule.startHour >= 17 ? 'evening' : 'day'
+  const unit = parseTime(schedule.startTime) >= 17 * 60 ? 'evening' : 'day'
   return `${count} ${count === 1 ? 'session' : 'sessions'} each ${unit}`
 }
 

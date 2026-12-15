@@ -16,9 +16,14 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-## Content is built Payload-CMS-ready
+## Payload CMS (installed)
 
-Payload CMS 3.x will be added later but is **not installed yet** — do not install it unless asked. Every page, section, hero, header/footer and piece of copy must be built as a Payload block/field/global with typed fixtures, so installing Payload later is mechanical. Before adding or changing any section or content, read `.claude/skills/payload-cms-content/SKILL.md` (it has the conventions, a new-section checklist, a proposed block map for this site's designed sections, and the install checklist).
+Payload CMS 3.96.0 is installed; all site content is edited at `/admin`.
+
+- Schema changes need a migration: `pnpm migrate:create <name>` → commit the generated migration → deploy runs `pnpm migrate`. Never enable `push` (dev and prod share one database).
+- After changing the Payload config, run `pnpm generate:types` and `pnpm generate:importmap`. Never hand-edit `src/payload-types.ts`.
+- Read data only through `src/utilities/getPage.ts` / `getGlobal.ts`.
+- Before changing any content or section, read `.claude/skills/payload-cms-content/SKILL.md`.
 
 ## UI is built with shadcn/ui, via the shadcn MCP
 

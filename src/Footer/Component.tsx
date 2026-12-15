@@ -1,6 +1,5 @@
 import { HugeiconsIcon } from '@hugeicons/react'
 import { ArrowUp02Icon, InformationCircleIcon } from '@hugeicons/core-free-icons'
-import { cacheLife } from 'next/cache'
 import Image from 'next/image'
 
 import { Container } from '@/components/container'
@@ -9,13 +8,7 @@ import { Reveal, RevealText } from '@/components/motion/reveal'
 import type { PlainLinkField } from '@/payload-types'
 import { getGlobal } from '@/utilities/getGlobal'
 import { getLinkHref } from '@/utilities/getLinkHref'
-
-/** Cached: reading the clock during prerender is only allowed inside `use cache`. */
-async function getCurrentYear() {
-  'use cache'
-  cacheLife('days')
-  return new Date().getFullYear()
-}
+import { getMedia } from '@/utilities/getMedia'
 
 function toNavLink(link: PlainLinkField) {
   const href = getLinkHref(link)
@@ -45,21 +38,22 @@ const linkClass =
 
 export async function Footer() {
   const footer = await getGlobal('footer')
-  const year = await getCurrentYear()
+  const illustration = getMedia(footer.illustration)
+  const year = new Date().getFullYear()
   const items = (footer.navItems ?? []).flatMap(({ link }) => toNavLink(link) ?? [])
 
   return (
     <footer className="border-t border-border bg-cream">
       <Container className="flex flex-col items-center pt-14 pb-8 text-center md:pt-16 lg:pt-20">
-        {footer.illustration?.url ? (
+        {illustration?.url ? (
           // Rises in once, then "breathes" (slow 1 -> 1.03 scale) while it is on screen.
           <Breathe className="mb-6 md:mb-8">
             <Image
-              src={footer.illustration.url}
+              src={illustration.url}
               alt=""
               aria-hidden="true"
-              width={footer.illustration.width ?? 637}
-              height={footer.illustration.height ?? 640}
+              width={illustration.width ?? 637}
+              height={illustration.height ?? 640}
               sizes="(min-width: 1024px) 224px, (min-width: 768px) 192px, 160px"
               className="pointer-events-none h-auto w-40 select-none md:w-48 lg:w-56"
           />

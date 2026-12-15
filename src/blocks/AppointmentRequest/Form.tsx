@@ -10,9 +10,9 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import type { Slot } from '@/lib/schedule'
+import type { DayValue, Slot } from '@/lib/schedule'
 import { cn } from '@/lib/utils'
-import type { AppointmentRequestBlock, DayValue } from '@/payload-types'
+import type { AppointmentRequestBlock } from '@/payload-types'
 
 type Props = {
   days: { value: DayValue; label: string }[]

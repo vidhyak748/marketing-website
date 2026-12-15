@@ -16,7 +16,7 @@ export async function AppointmentRequest({
   labels,
   messages,
   sessionForOptions,
-  concernOptions,
+  extraConcernOptions,
   languageOptions,
   messageTemplate,
   context,
@@ -56,7 +56,7 @@ export async function AppointmentRequest({
               labels={labels}
               messages={messages}
               sessionForOptions={sessionForOptions.map(({ label, value }) => ({ label, value }))}
-              concernOptions={concernOptions}
+              concernOptions={[...(extraConcernOptions ?? []), ...(context?.areaTitles ?? [])]}
               languageOptions={languageOptions}
               messageTemplate={messageTemplate}
               practitionerName={settings.practitionerName}

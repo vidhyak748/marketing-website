@@ -11,18 +11,14 @@ import {
   NavigationMenuList,
 } from "@/components/ui/navigation-menu"
 import { MobileNav, type MobileNavLink } from "@/Header/MobileNav"
-import type { Header as HeaderGlobal, PlainLinkField } from "@/payload-types"
+import type { PlainLinkField } from "@/payload-types"
 import { getGlobal } from "@/utilities/getGlobal"
 import { getLinkHref } from "@/utilities/getLinkHref"
+import { getMedia } from "@/utilities/getMedia"
 
 function toNavLink(link: PlainLinkField): MobileNavLink | null {
   const href = getLinkHref(link)
   return href ? { label: link.label, href, newTab: link.newTab } : null
-}
-
-/** `upload` fields are an id until populated; only render when the doc is present. */
-function resolveLogo(logo: HeaderGlobal["logo"]) {
-  return logo && typeof logo === "object" && logo.url ? logo : null
 }
 
 export async function Header() {
@@ -30,7 +26,9 @@ export async function Header() {
 
   const items = (header.navItems ?? []).flatMap(({ link }) => toNavLink(link) ?? [])
   const cta = toNavLink(header.cta)
-  const logo = resolveLogo(header.logo)
+  // `upload` fields are an id until populated; only render when the doc is present.
+  const logoMedia = getMedia(header.logo)
+  const logo = logoMedia?.url ? logoMedia : null
 
   return (
     // Soft fade-down once on load. Settles to `transform: none`, so sticky and the backdrop blur behave as before.

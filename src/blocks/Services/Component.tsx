@@ -7,7 +7,9 @@ import { Parallax } from '@/components/motion/parallax'
 import { Reveal, RevealCard, RevealGroup } from '@/components/motion/reveal'
 import { SectionHeading } from '@/components/section-heading'
 import { cn } from '@/lib/utils'
-import type { Media, ServicesBlock, Tone } from '@/payload-types'
+import type { Tone } from '@/lib/tones'
+import type { ServicesBlock } from '@/payload-types'
+import { getMedia } from '@/utilities/getMedia'
 
 type Props = Omit<ServicesBlock, 'blockType' | 'id' | 'blockName'>
 type ServiceIcon = ServicesBlock['items'][number]['icon']
@@ -34,13 +36,9 @@ const glassClasses: Record<Tone, string> = {
   apricot: 'bg-apricot/70 hover:bg-apricot/80 md:bg-apricot/50 md:hover:bg-apricot/65',
 }
 
-/** `upload` fields are an id until populated; only render when the doc is present. */
-function resolveImage(image: ServicesBlock['backgroundImage']): Media | null {
-  return image && typeof image === 'object' && image.url ? image : null
-}
-
 export function Services({ anchor, heading, backgroundImage, items }: Props) {
-  const art = resolveImage(backgroundImage)
+  // `upload` fields are an id until populated; only render when the doc is present.
+  const art = getMedia(backgroundImage)
 
   return (
     <section

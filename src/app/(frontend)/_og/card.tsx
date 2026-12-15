@@ -9,11 +9,11 @@ import { getPage } from '@/utilities/getPage'
 /*
  * Source of the link-preview card (WhatsApp, iMessage, LinkedIn, X, Slack…), built from the same content
  * as the site. It is NOT a route: next/og can only output PNG, and this artwork makes a ~650 KB PNG, too big
- * for WhatsApp previews. The site serves the 1200x630 JPEG in `src/app/opengraph-image.jpg` (~90 KB) instead.
+ * for WhatsApp previews. The site serves the 1200x630 JPEG in `src/app/(frontend)/opengraph-image.jpg` (~90 KB) instead.
  *
- * To regenerate after the name/phone/credentials change: copy this file to `src/app/opengraph-image.tsx`,
+ * To regenerate after the name/phone/credentials change: copy this file to `src/app/(frontend)/opengraph-image.tsx`,
  * open http://localhost:3000/opengraph-image, save it, convert with
- *   magick card.png -background '#FAF9ED' -flatten -quality 86 -strip src/app/opengraph-image.jpg
+ *   magick card.png -background '#FAF9ED' -flatten -quality 86 -strip 'src/app/(frontend)/opengraph-image.jpg'
  * and delete the copied .tsx again.
  */
 
@@ -32,7 +32,7 @@ const color = {
   muted: '#445946',
 }
 
-const asset = (file: string) => readFile(join(process.cwd(), 'src/app/_og', file))
+const asset = (file: string) => readFile(join(process.cwd(), 'src/app/(frontend)/_og', file))
 
 export default async function Image() {
   const [jakarta700, jakarta500, serifItalic, flower, mark, header, settings, page] = await Promise.all([

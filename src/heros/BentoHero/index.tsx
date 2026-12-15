@@ -6,13 +6,17 @@ import { Float } from '@/components/motion/float'
 import { Reveal, RevealGroup, RevealItem } from '@/components/motion/reveal'
 import { SectionHeading } from '@/components/section-heading'
 import { Badge } from '@/components/ui/badge'
-import type { HeroOrnamentPlacement, HeroTile, Page } from '@/payload-types'
+import type { Page } from '@/payload-types'
 import { cn } from '@/lib/utils'
+import { getMedia } from '@/utilities/getMedia'
 
 import { ApproachTile } from './ApproachTile'
 import { FeatureChip } from './FeatureChip'
 import { QuoteTile } from './QuoteTile'
 import { StatTile } from './StatTile'
+
+type HeroTile = NonNullable<Page['hero']['tiles']>[number]
+type HeroOrnamentPlacement = NonNullable<Page['hero']['ornaments']>[number]['placement']
 
 /** Decorative symbols sit in the empty space either side of the centred heading (md+ only). */
 const ornamentClasses: Record<HeroOrnamentPlacement, string> = {
@@ -37,6 +41,8 @@ function pick<T extends HeroTile['blockType']>(tiles: HeroTile[], type: T) {
 
 export function BentoHero({ badge, heading, links, ornaments, tiles }: Page['hero']) {
   const all = tiles ?? []
+  // `upload` fields are an id until populated; only render the artwork that is present.
+  const art = (ornaments ?? []).map((ornament) => ({ ...ornament, image: getMedia(ornament.image) }))
   // Facts keep the editor's order (chips and stats interleaved); the closing statement is approach, then quote.
   const facts = all.filter(
     (tile): tile is Extract<HeroTile, { blockType: 'featureChip' | 'statTile' }> =>
@@ -48,7 +54,7 @@ export function BentoHero({ badge, heading, links, ornaments, tiles }: Page['her
   return (
     <section className="relative isolate py-10 max-md:pt-14 max-md:pb-12 md:py-14 lg:py-16">
       {/* Base art: rooted on the bottom edge. The sprig sways from its stem (origin-bottom); the stones stay still. */}
-      {ornaments?.map(({ image, placement, id }, i) =>
+      {art.map(({ image, placement, id }, i) =>
         image?.url && isBase(placement) ? (
           <Float
             key={id ? `${id}-${placement}` : i}
@@ -72,7 +78,7 @@ export function BentoHero({ badge, heading, links, ornaments, tiles }: Page['her
       )}
       <Container className="flex flex-col items-center gap-10 max-md:gap-14 md:gap-12">
         <div className="relative flex w-full flex-col items-center gap-6 text-center max-md:gap-9">
-          {ornaments?.map(({ image, placement, id }, i) =>
+          {art.map(({ image, placement, id }, i) =>
             image?.url && !isBase(placement) ? (
               // Positioning lives on the Float wrapper; each symbol drifts at its own tempo so they never move in step.
               <Float

@@ -14,9 +14,9 @@ import { CMSLink } from '@/components/cms-link'
 import { Container } from '@/components/container'
 import { RevealGroup, RevealItem } from '@/components/motion/reveal'
 import { SectionHeading } from '@/components/section-heading'
-import { toneClasses } from '@/lib/tones'
+import { toneClasses, type Tone } from '@/lib/tones'
 import { cn } from '@/lib/utils'
-import type { AreasOfSupportBlock, Tone } from '@/payload-types'
+import type { AreasOfSupportBlock } from '@/payload-types'
 
 type Props = Omit<AreasOfSupportBlock, 'blockType' | 'id' | 'blockName'>
 type AreaIcon = AreasOfSupportBlock['items'][number]['icon']

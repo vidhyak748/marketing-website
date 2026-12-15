@@ -9,14 +9,10 @@ import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import { toneClasses } from '@/lib/tones'
 import { cn } from '@/lib/utils'
-import type { AboutMeBlock, Media } from '@/payload-types'
+import type { AboutMeBlock } from '@/payload-types'
+import { getMedia } from '@/utilities/getMedia'
 
 type Props = Omit<AboutMeBlock, 'blockType' | 'id' | 'blockName'>
-
-/** `upload` fields are an id until populated; only render when the doc is present. */
-function resolveImage(image: AboutMeBlock['image']): Media | null {
-  return image && typeof image === 'object' && image.url ? image : null
-}
 
 function PortraitPlaceholder() {
   return (
@@ -35,7 +31,8 @@ function PortraitPlaceholder() {
 }
 
 export function AboutMe({ anchor, heading, paragraphs, values, image, highlight }: Props) {
-  const photo = resolveImage(image)
+  // `upload` fields are an id until populated; only render when the doc is present.
+  const photo = getMedia(image)
 
   return (
     <section id={anchor || 'about'} className="bg-cream py-12 md:py-16 lg:py-20">

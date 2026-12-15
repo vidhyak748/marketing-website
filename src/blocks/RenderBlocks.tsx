@@ -7,7 +7,9 @@ import type { BlockContext } from '@/blocks/context'
 import { Contact } from '@/blocks/Contact/Component'
 import { Services } from '@/blocks/Services/Component'
 import { SessionTimings } from '@/blocks/SessionTimings/Component'
-import type { LayoutBlock, Page } from '@/payload-types'
+import type { Page } from '@/payload-types'
+
+type LayoutBlock = Page['layout'][number]
 
 type BlockProps<K extends LayoutBlock['blockType']> = Extract<LayoutBlock, { blockType: K }> & {
   context?: BlockContext
@@ -27,9 +29,13 @@ export function RenderBlocks({ blocks }: { blocks?: Page['layout'] | null }) {
   if (!blocks?.length) return null
 
   // Page-level data shared between blocks: the appointment form offers exactly the hours the
-  // sessionTimings block(s) on the same page show, so the schedule is stored once.
+  // sessionTimings block(s) on the same page show, and the areasOfSupport titles as its "Main concern"
+  // choices, so each is stored once.
   const context: BlockContext = {
     schedules: blocks.flatMap((block) => (block.blockType === 'sessionTimings' ? block.schedules : [])),
+    areaTitles: blocks.flatMap((block) =>
+      block.blockType === 'areasOfSupport' ? block.items.map((item) => item.title) : [],
+    ),
   }
 
   return (

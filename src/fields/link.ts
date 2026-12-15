@@ -1,3 +1,7 @@
+import type { ArrayField, Field, GroupField } from 'payload'
+
+import { rowLabelComponents } from './rowLabel'
+
 type Appearance = 'default' | 'outline'
 
 type LinkOptions = {
@@ -8,7 +12,7 @@ type LinkOptions = {
   disableLabel?: boolean
 }
 
-const appearanceOptions = {
+const appearanceOptions: Record<Appearance, { label: string; value: Appearance }> = {
   default: { label: 'Default', value: 'default' },
   outline: { label: 'Outline', value: 'outline' },
 }
@@ -17,7 +21,11 @@ const isType = (value: string) => (_data: unknown, siblingData: { type?: string 
   siblingData?.type === value
 
 /** Mirrors the Payload website template's `link` field factory (plain-object form). */
-export const link = ({ name = 'link', appearances = ['default', 'outline'], disableLabel = false }: LinkOptions = {}) => ({
+export const link = ({
+  name = 'link',
+  appearances = ['default', 'outline'],
+  disableLabel = false,
+}: LinkOptions = {}): GroupField => ({
   name,
   type: 'group',
   // Two shapes (with / without `appearance`) must not share one interface name.
@@ -30,6 +38,7 @@ export const link = ({ name = 'link', appearances = ['default', 'outline'], disa
         {
           name: 'type',
           type: 'radio',
+          label: 'Link to',
           options: [
             { label: 'Internal link', value: 'reference' },
             { label: 'Custom URL', value: 'custom' },
@@ -51,7 +60,7 @@ export const link = ({ name = 'link', appearances = ['default', 'outline'], disa
         {
           name: 'reference',
           type: 'relationship',
-          label: 'Document to link to',
+          label: 'Page to link to',
           relationTo: ['pages'],
           required: true,
           maxDepth: 1,
@@ -70,7 +79,7 @@ export const link = ({ name = 'link', appearances = ['default', 'outline'], disa
         },
         ...(disableLabel
           ? []
-          : [{ name: 'label', type: 'text', label: 'Label', required: true, admin: { width: '50%' } }]),
+          : [{ name: 'label', type: 'text', label: 'Label', required: true, admin: { width: '50%' } } satisfies Field]),
       ],
     },
     ...(appearances
@@ -78,10 +87,11 @@ export const link = ({ name = 'link', appearances = ['default', 'outline'], disa
           {
             name: 'appearance',
             type: 'select',
+            label: 'Button style',
             defaultValue: 'default',
             options: appearances.map((appearance) => appearanceOptions[appearance]),
-            admin: { description: 'Choose how the link should be rendered.' },
-          },
+            admin: { description: 'Filled for the main action, outline for a quieter one.' },
+          } satisfies Field,
         ]
       : []),
   ],
@@ -91,10 +101,15 @@ export const link = ({ name = 'link', appearances = ['default', 'outline'], disa
 export const linkGroup = ({
   appearances,
   overrides = {},
-}: { appearances?: Appearance[] | false; overrides?: Record<string, unknown> } = {}) => ({
+}: { appearances?: Appearance[] | false; overrides?: Partial<ArrayField> } = {}): ArrayField => ({
   name: 'links',
   type: 'array',
+  label: 'Buttons',
   fields: [link({ appearances })],
-  admin: { initCollapsed: true },
   ...overrides,
+  admin: {
+    initCollapsed: true,
+    components: rowLabelComponents,
+    ...overrides.admin,
+  },
 })
