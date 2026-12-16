@@ -2,6 +2,7 @@ import type { GlobalConfig } from 'payload'
 
 import { rowLabelComponents } from '@/fields/rowLabel'
 import { revalidateGlobal } from '@/hooks/revalidateGlobal'
+import { GOOGLE_TAG_ID_PATTERN } from '@/lib/analytics'
 
 /** `siteSettings` global: contact details (phone, email) used across the site, and the SEO & Google details read by search engines. */
 export const SiteSettings: GlobalConfig = {
@@ -139,6 +140,54 @@ export const SiteSettings: GlobalConfig = {
             description:
               'In Search Console choose "HTML tag" verification and paste only the content value, e.g. "abc123…" from <meta name="google-site-verification" content="abc123…">.',
           },
+        },
+      ],
+    },
+    {
+      // Read by the analytics loader and the cookie banner in the site layout (src/components/analytics).
+      name: 'analytics',
+      type: 'group',
+      label: 'Analytics & cookie banner',
+      admin: {
+        description:
+          'Google Analytics only measures visits fully after a visitor accepts the cookie banner; until then it sends anonymous, cookie-free signals. Leave the ID empty to switch analytics and the cookie banner off.',
+      },
+      fields: [
+        {
+          name: 'googleAnalyticsId',
+          type: 'text',
+          label: 'Google Tag Manager or Analytics ID',
+          validate: (value: unknown) =>
+            !value || (typeof value === 'string' && GOOGLE_TAG_ID_PATTERN.test(value.trim()))
+              ? true
+              : 'Use a Tag Manager container ID (e.g. "GTM-AB12CD3") or a Google Analytics Measurement ID (e.g. "G-AB12CD34EF").',
+          admin: {
+            description:
+              'A Tag Manager container ID ("GTM-…"), or a Google Analytics Measurement ID ("G-…") to load Analytics directly. Use one, not both.',
+          },
+        },
+        {
+          name: 'bannerText',
+          type: 'textarea',
+          label: 'Cookie banner message',
+          required: true,
+          defaultValue:
+            'This site uses Google Analytics cookies to understand how many people visit and which pages help. Nothing you type in the appointment form is ever sent to Google.',
+        },
+        {
+          type: 'row',
+          fields: [
+            { name: 'acceptLabel', type: 'text', label: 'Accept button', required: true, defaultValue: 'Accept' },
+            { name: 'declineLabel', type: 'text', label: 'Decline button', required: true, defaultValue: 'Decline' },
+            {
+              name: 'settingsLabel',
+              type: 'text',
+              label: 'Footer link',
+              required: true,
+              defaultValue: 'Cookie settings',
+              admin: { description: 'Link in the footer that reopens the banner so visitors can change their choice.' },
+            },
+          ],
         },
       ],
     },

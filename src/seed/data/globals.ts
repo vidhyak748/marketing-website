@@ -72,6 +72,15 @@ export const siteSettings: Config['globals']['siteSettings'] = {
     languages: ['English', 'Malayalam'],
     profiles: [],
   },
+  analytics: {
+    // Paste the GA4 Measurement ID (G-…) in /admin; empty keeps analytics and the cookie banner off.
+    googleAnalyticsId: null,
+    bannerText:
+      'This site uses Google Analytics cookies to understand how many people visit and which pages help. Nothing you type in the appointment form is ever sent to Google.',
+    acceptLabel: 'Accept',
+    declineLabel: 'Decline',
+    settingsLabel: 'Cookie settings',
+  },
   createdAt: '2026-12-09T00:00:00.000Z',
   updatedAt: '2026-12-09T00:00:00.000Z',
 }

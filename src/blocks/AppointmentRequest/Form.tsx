@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { trackEvent } from '@/lib/analytics'
 import type { DayValue, Slot } from '@/lib/schedule'
 import { cn } from '@/lib/utils'
 import type { AppointmentRequestBlock } from '@/payload-types'
@@ -125,6 +126,8 @@ export function AppointmentForm({
       return
     }
     window.open(`https://wa.me/${digits}?text=${encodeURIComponent(buildMessage())}`, '_blank', 'noopener,noreferrer')
+    // Conversion: only the channel is sent, never the name, concern or chosen slot.
+    trackEvent('generate_lead', { method: 'whatsapp' })
   }
 
   async function handleCopy() {
@@ -133,6 +136,7 @@ export function AppointmentForm({
     try {
       await navigator.clipboard.writeText(text)
       setCopied(true)
+      trackEvent('generate_lead', { method: 'copy_request' })
       clearTimeout(copiedTimer.current)
       copiedTimer.current = setTimeout(() => setCopied(false), COPIED_MS)
     } catch {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono, Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { Analytics } from "@/components/analytics/analytics";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { Footer } from "@/Footer/Component";
 import { Header } from "@/Header/Component";
@@ -61,6 +62,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <Footer />
         </MotionProvider>
+        {/* Google Analytics + cookie banner; renders nothing until a Measurement ID is set in Site settings. */}
+        <Analytics />
       </body>
     </html>
   );

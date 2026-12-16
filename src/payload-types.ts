@@ -1366,6 +1366,22 @@ export interface SiteSetting {
      */
     googleVerification?: string | null;
   };
+  /**
+   * Google Analytics only measures visits fully after a visitor accepts the cookie banner; until then it sends anonymous, cookie-free signals. Leave the ID empty to switch analytics and the cookie banner off.
+   */
+  analytics: {
+    /**
+     * A Tag Manager container ID ("GTM-…"), or a Google Analytics Measurement ID ("G-…") to load Analytics directly. Use one, not both.
+     */
+    googleAnalyticsId?: string | null;
+    bannerText: string;
+    acceptLabel: string;
+    declineLabel: string;
+    /**
+     * Link in the footer that reopens the banner so visitors can change their choice.
+     */
+    settingsLabel: string;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1436,6 +1452,15 @@ export interface SiteSettingsSelect<T extends boolean = true> {
               id?: T;
             };
         googleVerification?: T;
+      };
+  analytics?:
+    | T
+    | {
+        googleAnalyticsId?: T;
+        bannerText?: T;
+        acceptLabel?: T;
+        declineLabel?: T;
+        settingsLabel?: T;
       };
   updatedAt?: T;
   createdAt?: T;

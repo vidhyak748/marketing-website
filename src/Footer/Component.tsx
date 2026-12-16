@@ -2,6 +2,8 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { ArrowUp02Icon, InformationCircleIcon } from '@hugeicons/core-free-icons'
 import Image from 'next/image'
 
+import { getAnalyticsId } from '@/components/analytics/analytics'
+import { CookieSettingsButton } from '@/components/analytics/consent-banner'
 import { Container } from '@/components/container'
 import { Breathe } from '@/components/motion/float'
 import { Reveal, RevealText } from '@/components/motion/reveal'
@@ -37,7 +39,8 @@ const linkClass =
   'rounded-sm text-sm text-muted-foreground outline-none transition-colors hover:text-terracotta focus-visible:ring-[3px] focus-visible:ring-ring/50'
 
 export async function Footer() {
-  const footer = await getGlobal('footer')
+  const [footer, settings, analyticsId] = await Promise.all([getGlobal('footer'), getGlobal('siteSettings'), getAnalyticsId()])
+  const cookieSettingsLabel = analyticsId ? settings.analytics?.settingsLabel : null
   const illustration = getMedia(footer.illustration)
   const year = new Date().getFullYear()
   const items = (footer.navItems ?? []).flatMap(({ link }) => toNavLink(link) ?? [])
@@ -102,6 +105,9 @@ export async function Footer() {
               {footer.backToTopLabel}
               <HugeiconsIcon icon={ArrowUp02Icon} size={16} strokeWidth={2} aria-hidden="true" />
             </a>
+            {cookieSettingsLabel ? (
+              <CookieSettingsButton label={cookieSettingsLabel} className={`${linkClass} h-auto px-0 py-0 font-normal`} />
+            ) : null}
           </nav>
         </Reveal>
       </Container>

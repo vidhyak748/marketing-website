@@ -5,6 +5,7 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { Call02Icon, CheckmarkCircle02Icon, Copy01Icon, Mail01Icon } from '@hugeicons/core-free-icons'
 
 import { Button, buttonVariants } from '@/components/ui/button'
+import { trackEvent } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
 const COPIED_MS = 2000
@@ -29,10 +30,14 @@ export function ContactRow({ label, value, href, copyText, icon, actionLabel, co
   const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   React.useEffect(() => () => clearTimeout(timer.current), [])
 
+  // Conversion: which channel was used (phone or email), nothing else.
+  const trackContact = () => trackEvent('contact', { method: icon === 'phone' ? 'phone' : 'email' })
+
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(copyText)
       setCopied(true)
+      trackEvent('contact', { method: icon === 'phone' ? 'copy_phone' : 'copy_email' })
       clearTimeout(timer.current)
       timer.current = setTimeout(() => setCopied(false), COPIED_MS)
     } catch {
@@ -47,6 +52,7 @@ export function ContactRow({ label, value, href, copyText, icon, actionLabel, co
         <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">{label}</p>
         <a
           href={href}
+          onClick={trackContact}
           className="w-fit rounded-md text-lg leading-tight font-medium tracking-tight [overflow-wrap:anywhere] underline decoration-terracotta/0 decoration-1 underline-offset-[0.35em] transition-colors outline-none hover:text-terracotta hover:decoration-terracotta/60 focus-visible:ring-[3px] focus-visible:ring-ring/50 min-[400px]:text-xl sm:text-2xl md:max-lg:text-2xl lg:text-3xl 2xl:text-4xl"
         >
           {value}
@@ -54,7 +60,7 @@ export function ContactRow({ label, value, href, copyText, icon, actionLabel, co
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <a href={href} className={cn(buttonVariants({ size: 'lg' }), 'px-5')}>
+        <a href={href} onClick={trackContact} className={cn(buttonVariants({ size: 'lg' }), 'px-5')}>
           <HugeiconsIcon icon={icon === 'phone' ? Call02Icon : Mail01Icon} strokeWidth={2} data-icon="inline-start" />
           {actionLabel}
         </a>
