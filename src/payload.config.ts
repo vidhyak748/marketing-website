@@ -11,6 +11,7 @@ import { fileURLToPath } from 'url'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Users } from './collections/Users'
+import { siteUrl } from './lib/site-url'
 import { Footer } from './Footer/config'
 import { Header } from './Header/config'
 import type { Page } from './payload-types'
@@ -19,13 +20,12 @@ import { SiteSettings } from './SiteSettings/config'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
-const serverURL = process.env.NEXT_PUBLIC_SERVER_URL ?? ''
 
 const generateTitle: GenerateTitle<Page> = ({ doc }) =>
   doc?.title ? `${doc.title} · Unfolding Within` : 'Unfolding Within'
 
 const generateURL: GenerateURL<Page> = ({ doc }) =>
-  doc?.slug && doc.slug !== 'home' ? `${serverURL}/${doc.slug}` : serverURL
+  doc?.slug && doc.slug !== 'home' ? `${siteUrl}/${doc.slug}` : siteUrl
 
 export default buildConfig({
   admin: {

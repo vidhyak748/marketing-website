@@ -1322,6 +1322,50 @@ export interface SiteSetting {
    * Used by the Contact section (write / copy actions).
    */
   email?: string | null;
+  /**
+   * How Google describes the practice. None of this is shown on the page; it is read by search engines. Keep the name, phone and email identical wherever the practice is listed online.
+   */
+  seo?: {
+    /**
+     * Exactly as the practice is named on directories and social profiles.
+     */
+    businessName?: string | null;
+    fullName?: string | null;
+    jobTitle?: string | null;
+    /**
+     * Your degree, e.g. "MSc Applied Psychology".
+     */
+    qualification?: string | null;
+    /**
+     * Where the practice is based. No street address is published.
+     */
+    region?: string | null;
+    /**
+     * Two-letter code, e.g. "IN" for India.
+     */
+    countryCode?: string | null;
+    languages?: string[] | null;
+    /**
+     * Links to your profiles elsewhere, e.g. Instagram, LinkedIn, Practo, Justdial or a Google Business Profile. They tell Google these profiles are the same practice as this website.
+     */
+    profiles?:
+      | {
+          /**
+           * e.g. "Instagram".
+           */
+          label: string;
+          /**
+           * The full link, starting with https://
+           */
+          url: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * In Search Console choose "HTML tag" verification and paste only the content value, e.g. "abc123…" from <meta name="google-site-verification" content="abc123…">.
+     */
+    googleVerification?: string | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1374,6 +1418,25 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   whatsappNumber?: T;
   phone?: T;
   email?: T;
+  seo?:
+    | T
+    | {
+        businessName?: T;
+        fullName?: T;
+        jobTitle?: T;
+        qualification?: T;
+        region?: T;
+        countryCode?: T;
+        languages?: T;
+        profiles?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              id?: T;
+            };
+        googleVerification?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

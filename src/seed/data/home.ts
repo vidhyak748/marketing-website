@@ -21,9 +21,9 @@ export const home: Page = {
   updatedAt: '2026-12-09T00:00:00.000Z',
   publishedAt: '2026-12-09T00:00:00.000Z',
   meta: {
-    title: 'Vidhya K · Consultant Psychologist & Therapist',
+    title: 'Online Psychologist in Kerala · Malayalam Counselling | Vidhya K',
     description:
-      'Compassionate, personalised psychological support for individuals and adolescents, in Malayalam or English. Sessions available seven days a week.',
+      'Online counselling in Malayalam & English with Vidhya K, Consultant Psychologist (MSc Applied Psychology). Support for anxiety, stress, teens & adults, 7 days a week.',
   },
   hero: {
     type: 'bento',

@@ -7,6 +7,7 @@ import { getPayload } from 'payload'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { RenderHero } from '@/heros/RenderHero'
+import { generateMeta } from '@/utilities/generateMeta'
 import { getPage } from '@/utilities/getPage'
 
 type Args = {
@@ -29,11 +30,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const { slug } = await params
-  const page = await getPage(decodeURIComponent(slug))
-  return {
-    title: page?.meta?.title ?? page?.title ?? undefined,
-    description: page?.meta?.description ?? undefined,
-  }
+  return generateMeta(await getPage(decodeURIComponent(slug)))
 }
 
 export default async function Page({ params }: Args) {

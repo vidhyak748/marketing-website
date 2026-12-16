@@ -62,6 +62,16 @@ export const siteSettings: Config['globals']['siteSettings'] = {
   // Display form; the tel: link and the copied text are derived by removing the spaces.
   phone: '+91 89210 09325',
   email: 'vidhyatherapist.1@gmail.com',
+  seo: {
+    businessName: 'Unfolding Within by Vidhya K',
+    fullName: 'Vidhya K',
+    jobTitle: 'Consultant Psychologist & Therapist',
+    qualification: 'MSc Applied Psychology',
+    region: 'Kerala',
+    countryCode: 'IN',
+    languages: ['English', 'Malayalam'],
+    profiles: [],
+  },
   createdAt: '2026-12-09T00:00:00.000Z',
   updatedAt: '2026-12-09T00:00:00.000Z',
 }

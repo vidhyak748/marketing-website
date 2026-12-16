@@ -5,6 +5,9 @@ import { cn } from "@/lib/utils";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { Footer } from "@/Footer/Component";
 import { Header } from "@/Header/Component";
+import { siteUrl } from "@/lib/site-url";
+import { openGraphDefaults } from "@/utilities/generateMeta";
+import { getGlobal } from "@/utilities/getGlobal";
 
 // Sans: headings + body. Serif (italic): emphasised words in headings.
 const plusJakarta = Plus_Jakarta_Sans({
@@ -24,25 +27,28 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// Absolute base for link-preview images: explicit site URL, else Vercel's production domain, else local dev.
-const siteUrl =
-  process.env.NEXT_PUBLIC_SERVER_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000')
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getGlobal("siteSettings");
+  const googleVerification = settings.seo?.googleVerification?.trim();
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  openGraph: { type: 'website', siteName: 'Vidhya K', locale: 'en_IN' },
-  twitter: { card: 'summary_large_image' },
-  // Site-wide fallback; the home page's own title/description come from its `meta` fixture via generateMetadata.
-  title: "Vidhya K · Consultant Psychologist & Therapist",
-  description:
-    "Compassionate, personalised psychological support for individuals and adolescents, in Malayalam or English.",
-};
+  return {
+    // Absolute base for canonical URLs and link-preview images.
+    metadataBase: new URL(siteUrl),
+    openGraph: openGraphDefaults,
+    twitter: { card: "summary_large_image" },
+    // Site-wide fallback; each page's own title/description come from its SEO tab (see utilities/generateMeta).
+    title: "Vidhya K · Online Psychologist in Kerala",
+    description:
+      "Online counselling in Malayalam and English with Vidhya K, Consultant Psychologist & Therapist, for adults and adolescents.",
+    // Search Console ownership tag, from Site settings → SEO & Google.
+    ...(googleVerification && { verification: { google: googleVerification } }),
+  };
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={cn("h-full", "antialiased", plusJakarta.variable, instrumentSerif.variable, geistMono.variable)}
     >
       <body className="min-h-full flex flex-col">

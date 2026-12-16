@@ -1,8 +1,9 @@
 import type { GlobalConfig } from 'payload'
 
+import { rowLabelComponents } from '@/fields/rowLabel'
 import { revalidateGlobal } from '@/hooks/revalidateGlobal'
 
-/** `siteSettings` global: the single source for contact details (phone, email) used across the site. */
+/** `siteSettings` global: contact details (phone, email) used across the site, and the SEO & Google details read by search engines. */
 export const SiteSettings: GlobalConfig = {
   slug: 'siteSettings',
   access: { read: () => true },
@@ -40,6 +41,106 @@ export const SiteSettings: GlobalConfig = {
       type: 'email',
       label: 'Email address',
       admin: { description: 'Used by the Contact section (write / copy actions).' },
+    },
+    {
+      // Read by the structured data (JSON-LD) on the home page and the Search Console tag in the site head.
+      name: 'seo',
+      type: 'group',
+      label: 'SEO & Google',
+      admin: {
+        description:
+          'How Google describes the practice. None of this is shown on the page; it is read by search engines. Keep the name, phone and email identical wherever the practice is listed online.',
+      },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'businessName',
+              type: 'text',
+              label: 'Practice name',
+              defaultValue: 'Unfolding Within by Vidhya K',
+              admin: { description: 'Exactly as the practice is named on directories and social profiles.' },
+            },
+            {
+              name: 'fullName',
+              type: 'text',
+              label: 'Your full name',
+              defaultValue: 'Vidhya K',
+            },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'jobTitle',
+              type: 'text',
+              label: 'Job title',
+              defaultValue: 'Consultant Psychologist & Therapist',
+            },
+            {
+              name: 'qualification',
+              type: 'text',
+              label: 'Qualification',
+              defaultValue: 'MSc Applied Psychology',
+              admin: { description: 'Your degree, e.g. "MSc Applied Psychology".' },
+            },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'region',
+              type: 'text',
+              label: 'State or region',
+              defaultValue: 'Kerala',
+              admin: { description: 'Where the practice is based. No street address is published.' },
+            },
+            {
+              name: 'countryCode',
+              type: 'text',
+              label: 'Country code',
+              defaultValue: 'IN',
+              maxLength: 2,
+              admin: { description: 'Two-letter code, e.g. "IN" for India.' },
+            },
+          ],
+        },
+        {
+          name: 'languages',
+          type: 'text',
+          hasMany: true,
+          label: 'Languages sessions are offered in',
+          defaultValue: ['English', 'Malayalam'],
+        },
+        {
+          name: 'profiles',
+          type: 'array',
+          label: 'Profiles on other sites',
+          labels: { singular: 'Profile', plural: 'Profiles' },
+          admin: {
+            initCollapsed: true,
+            components: rowLabelComponents,
+            description:
+              'Links to your profiles elsewhere, e.g. Instagram, LinkedIn, Practo, Justdial or a Google Business Profile. They tell Google these profiles are the same practice as this website.',
+          },
+          fields: [
+            { name: 'label', type: 'text', label: 'Site', required: true, admin: { description: 'e.g. "Instagram".' } },
+            { name: 'url', type: 'text', label: 'Profile address', required: true, admin: { description: 'The full link, starting with https://' } },
+          ],
+        },
+        {
+          name: 'googleVerification',
+          type: 'text',
+          label: 'Google Search Console code',
+          admin: {
+            description:
+              'In Search Console choose "HTML tag" verification and paste only the content value, e.g. "abc123…" from <meta name="google-site-verification" content="abc123…">.',
+          },
+        },
+      ],
     },
   ],
 }
