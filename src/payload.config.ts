@@ -35,6 +35,17 @@ export default buildConfig({
     },
     meta: {
       titleSuffix: ' · Unfolding Within',
+      // favicon.ico comes from the app/ file convention. Replace Payload's default favicons, OG image and "Payload App" share text with the site's own.
+      icons: [
+        { rel: 'icon', type: 'image/png', url: '/icons/icon-192.png', sizes: '192x192' },
+        { rel: 'apple-touch-icon', type: 'image/png', url: '/apple-icon.png', sizes: '180x180' },
+      ],
+      defaultOGImageType: 'off',
+      openGraph: {
+        siteName: 'Unfolding Within',
+        title: 'Unfolding Within',
+        description: 'Content admin for Unfolding Within.',
+      },
     },
     livePreview: {
       breakpoints: [
