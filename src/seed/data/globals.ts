@@ -76,7 +76,7 @@ export const siteSettings: Config['globals']['siteSettings'] = {
     // Paste the GA4 Measurement ID (G-…) in /admin; empty keeps analytics and the cookie banner off.
     googleAnalyticsId: null,
     bannerText:
-      'This site uses Google Analytics cookies to understand how many people visit and which pages help. Nothing you type in the appointment form is ever sent to Google.',
+      'This site uses cookies from an external analytics service to understand how many people visit and which pages are helpful. Nothing you type in the appointment form is ever shared.',
     acceptLabel: 'Accept',
     declineLabel: 'Decline',
     settingsLabel: 'Cookie settings',

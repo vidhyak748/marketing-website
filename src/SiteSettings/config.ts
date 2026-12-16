@@ -172,7 +172,7 @@ export const SiteSettings: GlobalConfig = {
           label: 'Cookie banner message',
           required: true,
           defaultValue:
-            'This site uses Google Analytics cookies to understand how many people visit and which pages help. Nothing you type in the appointment form is ever sent to Google.',
+            'This site uses cookies from an external analytics service to understand how many people visit and which pages are helpful. Nothing you type in the appointment form is ever shared.',
         },
         {
           type: 'row',
